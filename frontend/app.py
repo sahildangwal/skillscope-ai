@@ -33,6 +33,7 @@ pages = {
     ],
     "AI tools": [
         st.Page(V / "assistant.py", title="AI Job Market Assistant", icon=":material/forum:"),
+        st.Page(V / "nl2sql.py", title="Ask the Data (SQL)", icon=":material/database:"),
     ],
     "AI tools · planned": [
         st.Page(V / "resume.py", title="Resume Analyser", icon=":material/description:"),

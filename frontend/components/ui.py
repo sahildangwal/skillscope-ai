@@ -28,7 +28,9 @@ def num(x: float | int | None) -> str:
     for div, suffix in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
         if abs(x) >= div:
             return f"{x / div:.1f}{suffix}"
-    return f"{x:,.0f}"
+    if x.is_integer():
+        return f"{x:,.0f}"
+    return f"{x:,.2f}".rstrip("0").rstrip(".")  # keep small values such as 1.45 or 0.35 readable
 
 
 # ---------------------------------------------------------------------------- scope

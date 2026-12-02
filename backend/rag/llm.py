@@ -33,13 +33,18 @@ ANTHROPIC_DEFAULT_MODEL = "claude-opus-5-5"
 
 
 _INVISIBLE = re.compile(r"[\u200b-\u200f\u2060\ufeff]")
+_GROUP_SPACE = re.compile(r"(?<=\d)[\u202f\u00a0\u2009](?=\d{3}(?!\d))")
 MAX_RETRY_WAIT_S = 10.0
+MAX_ATTEMPTS = 3
 
 
 def clean(text: str) -> str:
     """Remove zero-width characters and normalise full-width brackets (【F2】) that some
     models emit; both break citation parsing."""
-    return _INVISIBLE.sub("", text).replace("【", "[").replace("】", "]").strip()
+    text = _INVISIBLE.sub("", text).replace("【", "[").replace("】", "]")
+    # "113 118" / "113 118" (narrow or no-break space as a thousands separator) -> "113,118"
+    text = _GROUP_SPACE.sub(",", text)
+    return text.strip()
 
 
 class LLMUnavailable(RuntimeError):
@@ -62,21 +67,24 @@ class LLMProvider(Protocol):
 
 class OpenAICompatibleProvider:
     def __init__(self, name: str, base_url: str, api_key: str, model: str, timeout: float = 45.0,
-                 transport: httpx.BaseTransport | None = None) -> None:
+                 transport: httpx.BaseTransport | None = None, reasoning_effort: str | None = None) -> None:
         self.name = name
         self.model = model
+        self.reasoning_effort = reasoning_effort
         self._client = httpx.Client(base_url=base_url.rstrip("/"), timeout=timeout, transport=transport,
                                     headers={"Authorization": f"Bearer {api_key}"})
 
     def complete(self, system: str, messages: list[dict[str, str]], max_tokens: int = 800) -> LLMResult:
         body = {"model": self.model, "temperature": 0.1, "max_tokens": max_tokens,
                 "messages": [{"role": "system", "content": system}, *messages]}
-        for attempt in range(2):
+        if self.reasoning_effort:
+            body["reasoning_effort"] = self.reasoning_effort
+        for attempt in range(MAX_ATTEMPTS):
             try:
                 r = self._client.post("/chat/completions", json=body)
             except httpx.HTTPError as exc:
                 raise LLMUnavailable(f"{self.name}: network error ({type(exc).__name__})") from None
-            if r.status_code != 429 or attempt == 1:
+            if r.status_code != 429 or attempt == MAX_ATTEMPTS - 1:
                 break
             # Free tiers limit tokens per minute; wait once if the provider says it is short.
             try:
@@ -158,7 +166,8 @@ def get_provider() -> LLMProvider | None:
                                  s.llm_timeout_s)
     base = s.llm_base_url or (GROQ_BASE_URL if s.llm_provider == "groq" else None)
     return OpenAICompatibleProvider(s.llm_provider, base, s.llm_api_key.get_secret_value(),  # type: ignore[arg-type,union-attr]
-                                    s.llm_model, s.llm_timeout_s)  # type: ignore[arg-type]
+                                    s.llm_model, s.llm_timeout_s,  # type: ignore[arg-type]
+                                    reasoning_effort=s.llm_reasoning_effort)
 
 
 def provider_info() -> dict[str, str | None]:

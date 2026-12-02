@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     llm_base_url: str | None = None  # default for groq: https://api.groq.com/openai/v1
     llm_model: str | None = None  # anthropic default: claude-opus-5-5
     llm_effort: Literal["low", "medium", "high"] = "low"  # anthropic only
+    # OpenAI-compatible reasoning models (e.g. gpt-oss on Groq): "low" saves tokens and
+    # avoids answers cut off by hidden reasoning. Sent only when set.
+    llm_reasoning_effort: Literal["low", "medium", "high"] | None = None
     llm_timeout_s: float = Field(default=45.0, gt=0)
 
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"

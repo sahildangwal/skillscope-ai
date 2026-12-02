@@ -15,7 +15,7 @@ resume analysis and career recommendations.
 | 4 | Data engineering: ingestion, validation, ETL ([docs/data_engineering.md](docs/data_engineering.md), [docs/data_quality.md](docs/data_quality.md)) | ✅ |
 | 5 | Embeddings, FAISS vector index, BM25 keyword index ([docs/retrieval.md](docs/retrieval.md)) | ✅ |
 | 6 | RAG assistant: hybrid retrieval, reranking, SQL facts, verified LLM answers (Groq / Anthropic / local) ([docs/rag.md](docs/rag.md)) | ✅ |
-| 7 | NL2SQL | ⏳ |
+| 7 | NL2SQL: safe read-only SQL generation with validation, repair and verified explanations ([docs/nl2sql.md](docs/nl2sql.md)) | ✅ |
 | 8 | Resume analyser | ⏳ |
 | 9 | Forecasting | ⏳ |
 | 10 | Knowledge graph | ⏳ |
@@ -90,6 +90,7 @@ backend/            FastAPI app, configuration, database models and migrations
   embeddings/       passage building, resumable batch embedding, index build CLI
   vector_store/     FAISS vector store and BM25 keyword index
   rag/              assistant: query parsing, SQL facts, hybrid retrieval, LLM providers, verification
+  nl2sql/           natural language to SQL: generator, validator, read-only executor
 frontend/           Streamlit dashboard (calls the API only; never the database)
   components/       theme (validated colour palette), API client, chart and UI components
   views/            one file per page

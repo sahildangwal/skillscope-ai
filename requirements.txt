@@ -30,6 +30,9 @@ sentence-transformers==6.3.0
 # LLM providers (Groq / OpenAI-compatible use httpx; Anthropic uses its SDK)
 anthropic==2.16.0
 
+# NL2SQL validation
+sqlglot==30.36.0
+
 # Frontend
 streamlit==1.68.0
 plotly==7.2.0
