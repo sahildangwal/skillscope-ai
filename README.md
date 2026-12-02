@@ -16,7 +16,7 @@ resume analysis and career recommendations.
 | 5 | Embeddings, FAISS vector index, BM25 keyword index ([docs/retrieval.md](docs/retrieval.md)) | ✅ |
 | 6 | RAG assistant: hybrid retrieval, reranking, SQL facts, verified LLM answers (Groq / Anthropic / local) ([docs/rag.md](docs/rag.md)) | ✅ |
 | 7 | NL2SQL: safe read-only SQL generation with validation, repair and verified explanations ([docs/nl2sql.md](docs/nl2sql.md)) | ✅ |
-| 8 | Resume analyser | ⏳ |
+| 8 | Resume analyser: PDF/DOCX parsing, skill inventory, transparent readiness score, gap roadmap; privacy-first ([docs/resume.md](docs/resume.md)) | ✅ |
 | 9 | Forecasting | ⏳ |
 | 10 | Knowledge graph: NetworkX graph, centrality, Louvain communities, learning paths ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
 | 11 | Career recommendations: transparent compatibility score, prioritised roadmap, evidence ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
@@ -93,6 +93,7 @@ backend/            FastAPI app, configuration, database models and migrations
   nl2sql/           natural language to SQL: generator, validator, read-only executor
   knowledge_graph/  NetworkX skill/role graph, centrality, communities, learning paths
   recommendations/  role matching, compatibility scoring, learning roadmap
+  resume_analyzer/  resume parsing (PDF/DOCX), skill inventory, readiness and gap analysis
 frontend/           Streamlit dashboard (calls the API only; never the database)
   components/       theme (validated colour palette), API client, chart and UI components
   views/            one file per page

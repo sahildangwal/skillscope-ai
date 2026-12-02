@@ -16,8 +16,14 @@ st.markdown('<div class="ss-sub">Enter the skills you have. Each role is scored 
 top = safe_get("/api/analytics/skills", {"source": "lukebarousse_data_jobs", "skills_listed_only": True, "limit": 120})
 options = [s["skill"] for s in top["skills"]] if top else []
 c1, c2 = st.columns([2, 1])
-picked = c1.multiselect("Your skills", options, default=["Python", "SQL", "Pandas"])
-extra = c2.text_input("Other skills (comma-separated, any wording)", placeholder="e.g. ML, postgres, spark streaming")
+imported = st.session_state.get("resume_skills")
+if imported:
+    st.caption(f"Skills imported from your resume analysis ({len(imported)}).")
+default = [s for s in imported if s in options] if imported else ["Python", "SQL", "Pandas"]
+picked = c1.multiselect("Your skills", options, default=default)
+extra = c2.text_input("Other skills (comma-separated, any wording)",
+                      value=", ".join(s for s in (imported or []) if s not in options),
+                      placeholder="e.g. ML, postgres, spark streaming")
 dataset = st.radio("Compare against", ["real", "original_synthetic"], horizontal=True,
                    format_func=lambda d: "Real 2023 roles (10)" if d == "real" else "Original IT roles (synthetic)")
 skills = picked + [s.strip() for s in extra.split(",") if s.strip()]

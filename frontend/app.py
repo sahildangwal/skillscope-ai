@@ -36,9 +36,9 @@ pages = {
         st.Page(V / "nl2sql.py", title="Ask the Data (SQL)", icon=":material/database:"),
         st.Page(V / "graph.py", title="Knowledge Graph", icon=":material/hub:"),
         st.Page(V / "careers.py", title="Career Recommendations", icon=":material/route:"),
+        st.Page(V / "resume.py", title="Resume Analyser", icon=":material/description:"),
     ],
     "AI tools · planned": [
-        st.Page(V / "resume.py", title="Resume Analyser", icon=":material/description:"),
         st.Page(V / "forecasting.py", title="Forecasting Centre", icon=":material/insights:"),
     ],
     "Quality": [

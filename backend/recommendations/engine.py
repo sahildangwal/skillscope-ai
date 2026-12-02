@@ -142,22 +142,13 @@ def _encode(texts: list[str]) -> np.ndarray:
 
 def recommend(skills: list[str], dataset: str = "real", top_k: int = 5) -> dict[str, Any]:
     G = get_graph(dataset)
-    tax = get_taxonomy()
     norm = normalise_skills(skills)
     have = {n.skill for n in norm if n.skill}
-    have_nodes = {skill_id(s) for s in have if skill_id(s) in G}
 
     roles = [(n, d) for n, d in G.nodes(data=True) if d["kind"] == "role"]
     max_postings = max(d["postings"] for _, d in roles)
     momentum = _role_momentum(dataset)
-    profiles = {}
-    for rn, rd in roles:
-        req = sorted(((G.nodes[o]["name"], e["share"]) for _, o, e in G.edges(rn, data=True)
-                      if e["relation"] == "requires"), key=lambda t: -t[1])
-        core = [t for t in req if t[1] >= CORE_SHARE][:15] or req[:5]
-        if len(core) < 5:
-            core = req[:5]
-        profiles[rd["name"]] = (rd, req, core)
+    profiles = {rd["name"]: (rd, *role_requirements(G, rd["name"])) for rn, rd in roles}
 
     names = list(profiles)
     user_text = "Skills: " + ", ".join(sorted(have)) if have else "Skills: none"
@@ -187,38 +178,8 @@ def recommend(skills: list[str], dataset: str = "real", top_k: int = 5) -> dict[
     for res in results[:top_k]:
         r, req, core = res["role"], res.pop("_req"), res.pop("_core")
         share_of = dict(req)
-        trends = _role_trends(dataset, r)
         matching = [{"skill": s, "share_of_role_postings": share_of[s]} for s, _ in req if s in have]
-        missing = []
-        for s, sh in core:
-            if s in have:
-                continue
-            node = skill_id(s)
-            bridges = []
-            for h in have_nodes:
-                if G.has_edge(node, h) and G.edges[node, h]["relation"] == "co_occurs":
-                    e = G.edges[node, h]
-                    bridges.append({"known_skill": G.nodes[h]["name"], "lift": round(e["lift"], 2),
-                                    "share_of_known_skill_postings": round(e["p_other_given"][h], 3)})
-            bridges.sort(key=lambda b: -b["share_of_known_skill_postings"])
-            tier = next(t for thr, t in PRIORITY_TIERS if sh >= thr)
-            cat = tax.category_of(s) or ""
-            reasons = [f"named in {sh * 100:.1f}% of {r} postings"]
-            if trends.get(s) in ("emerging", "declining"):
-                reasons.append(f"{trends[s]} within {r} postings over the period")
-            if bridges:
-                b = bridges[0]
-                reasons.append(f"appears in {b['share_of_known_skill_postings'] * 100:.0f}% of postings that "
-                               f"name {b['known_skill']} (lift {b['lift']})")
-            missing.append({"skill": s, "category": cat, "share_of_role_postings": round(sh, 4), "priority": tier,
-                            "trend": trends.get(s), "related_known_skills": bridges[:2], "reasons": reasons,
-                            "project_idea": PROJECT_IDEAS.get(cat)})
-        # Learning sequence: by priority tier, then by how often the role asks for the skill; ties go to
-        # skills that often appear alongside one you already have (an association, not a prerequisite).
-        missing.sort(key=lambda m: (m["priority"], -round(m["share_of_role_postings"], 2),
-                                    0 if m["related_known_skills"] else 1))
-        for i, m in enumerate(missing, 1):
-            m["step"] = i
+        missing = build_roadmap(G, dataset, r, core, have)
         evidence = _evidence(dataset, r, missing[0]["skill"], sorted(have)) if missing else []
         out.append({**res, "matching_skills": matching, "missing_skills": missing,
                     "core_skills": [{"skill": s, "share_of_role_postings": round(sh, 4), "have": s in have}
@@ -233,6 +194,57 @@ def recommend(skills: list[str], dataset: str = "real", top_k: int = 5) -> dict[
                       "probabilities of being hired and ignore experience, seniority and location.",
         "recommendations": out,
     }
+
+
+def role_requirements(G, role: str) -> tuple[list[tuple[str, float]], list[tuple[str, float]]]:
+    """(all skills the role names in >= 5% of postings, core skills), each [(skill, share)] by share."""
+    rn = role_id(role)
+    if rn not in G:
+        raise KeyError(role)
+    req = sorted(((G.nodes[o]["name"], e["share"]) for _, o, e in G.edges(rn, data=True)
+                  if e["relation"] == "requires"), key=lambda t: -t[1])
+    core = [t for t in req if t[1] >= CORE_SHARE][:15]
+    if len(core) < 5:
+        core = req[:5]
+    return req, core
+
+
+def build_roadmap(G, dataset: str, role: str, core: list[tuple[str, float]], have: set[str]) -> list[dict[str, Any]]:
+    """Missing core skills with priority, reasons, associations to known skills and learning order."""
+    tax = get_taxonomy()
+    trends = _role_trends(dataset, role)
+    have_nodes = {skill_id(s) for s in have if skill_id(s) in G}
+    missing = []
+    for s, sh in core:
+        if s in have:
+            continue
+        node = skill_id(s)
+        bridges = []
+        for h in have_nodes:
+            if G.has_edge(node, h) and G.edges[node, h]["relation"] == "co_occurs":
+                e = G.edges[node, h]
+                bridges.append({"known_skill": G.nodes[h]["name"], "lift": round(e["lift"], 2),
+                                "share_of_known_skill_postings": round(e["p_other_given"][h], 3)})
+        bridges.sort(key=lambda b: -b["share_of_known_skill_postings"])
+        tier = next(t for thr, t in PRIORITY_TIERS if sh >= thr)
+        cat = tax.category_of(s) or ""
+        reasons = [f"named in {sh * 100:.1f}% of {role} postings"]
+        if trends.get(s) in ("emerging", "declining"):
+            reasons.append(f"{trends[s]} within {role} postings over the period")
+        if bridges:
+            b = bridges[0]
+            reasons.append(f"appears in {b['share_of_known_skill_postings'] * 100:.0f}% of postings that "
+                           f"name {b['known_skill']} (lift {b['lift']})")
+        missing.append({"skill": s, "category": cat, "share_of_role_postings": round(sh, 4), "priority": tier,
+                        "trend": trends.get(s), "related_known_skills": bridges[:2], "reasons": reasons,
+                        "project_idea": PROJECT_IDEAS.get(cat)})
+    # Learning sequence: by priority tier, then by how often the role asks for the skill; ties go to
+    # skills that often appear alongside one you already have (an association, not a prerequisite).
+    missing.sort(key=lambda m: (m["priority"], -round(m["share_of_role_postings"], 2),
+                                0 if m["related_known_skills"] else 1))
+    for i, m in enumerate(missing, 1):
+        m["step"] = i
+    return missing
 
 
 def _evidence(dataset: str, role: str, skill: str, have: list[str], limit: int = 3) -> list[dict[str, Any]]:
