@@ -33,6 +33,9 @@ anthropic==2.16.0
 # NL2SQL validation
 sqlglot==30.36.0
 
+# Knowledge graph
+networkx==3.7
+
 # Frontend
 streamlit==1.68.0
 plotly==7.2.0

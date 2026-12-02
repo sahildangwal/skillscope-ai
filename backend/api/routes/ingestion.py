@@ -81,6 +81,13 @@ def _process(source: str, path, run_id: int) -> None:
         from backend.api.cache import clear_all
 
         clear_all()  # analytics results are stale after new data
+        from backend.knowledge_graph import analysis, builder
+        from backend.recommendations import engine
+
+        builder.clear_cache()
+        analysis.metrics.cache_clear()
+        engine._role_momentum.cache_clear()
+        engine._role_trends.cache_clear()
     except Exception:  # recorded on the run by ingest_file; log the rest
         logger.exception("Background ingestion for run %s failed", run_id)
 

@@ -18,8 +18,8 @@ resume analysis and career recommendations.
 | 7 | NL2SQL: safe read-only SQL generation with validation, repair and verified explanations ([docs/nl2sql.md](docs/nl2sql.md)) | ✅ |
 | 8 | Resume analyser | ⏳ |
 | 9 | Forecasting | ⏳ |
-| 10 | Knowledge graph | ⏳ |
-| 11 | Recommendations | ⏳ |
+| 10 | Knowledge graph: NetworkX graph, centrality, Louvain communities, learning paths ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
+| 11 | Career recommendations: transparent compatibility score, prioritised roadmap, evidence ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
 | 12 | Streamlit frontend: analytics, trends, roles, evidence search and evaluation pages done; AI-tool pages are labelled *planned* until their phases are built | 🟡 partial |
 | 13 | Evaluation centre | ⏳ |
 | 14 | Docker deployment | ⏳ |
@@ -91,6 +91,8 @@ backend/            FastAPI app, configuration, database models and migrations
   vector_store/     FAISS vector store and BM25 keyword index
   rag/              assistant: query parsing, SQL facts, hybrid retrieval, LLM providers, verification
   nl2sql/           natural language to SQL: generator, validator, read-only executor
+  knowledge_graph/  NetworkX skill/role graph, centrality, communities, learning paths
+  recommendations/  role matching, compatibility scoring, learning roadmap
 frontend/           Streamlit dashboard (calls the API only; never the database)
   components/       theme (validated colour palette), API client, chart and UI components
   views/            one file per page

@@ -34,12 +34,12 @@ pages = {
     "AI tools": [
         st.Page(V / "assistant.py", title="AI Job Market Assistant", icon=":material/forum:"),
         st.Page(V / "nl2sql.py", title="Ask the Data (SQL)", icon=":material/database:"),
+        st.Page(V / "graph.py", title="Knowledge Graph", icon=":material/hub:"),
+        st.Page(V / "careers.py", title="Career Recommendations", icon=":material/route:"),
     ],
     "AI tools · planned": [
         st.Page(V / "resume.py", title="Resume Analyser", icon=":material/description:"),
         st.Page(V / "forecasting.py", title="Forecasting Centre", icon=":material/insights:"),
-        st.Page(V / "graph.py", title="Knowledge Graph", icon=":material/hub:"),
-        st.Page(V / "careers.py", title="Career Recommendations", icon=":material/route:"),
     ],
     "Quality": [
         st.Page(V / "evaluation.py", title="Model Evaluation", icon=":material/fact_check:"),
