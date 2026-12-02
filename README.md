@@ -31,6 +31,8 @@ resume analysis and career recommendations.
 | ![Overview](docs/screenshots/overview.png) | ![Trends](docs/screenshots/trends.png) |
 | **Role comparison** | **Evidence search** |
 | ![Roles](docs/screenshots/roles_compare.png) | ![Evidence](docs/screenshots/evidence.png) |
+| **Forecasting Centre** | **Model evaluation** |
+| ![Forecasting](docs/screenshots/forecasting.png) | ![Evaluation](docs/screenshots/evaluation.png) |
 
 ## Datasets
 
