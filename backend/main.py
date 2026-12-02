@@ -14,7 +14,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from backend import __version__
-from backend.api.routes import analytics, evaluation, ingestion, search, system
+from backend.api.routes import analytics, assistant, evaluation, ingestion, search, system
 from backend.config import get_settings
 from backend.logging_config import configure_logging
 
@@ -55,3 +55,4 @@ app.include_router(ingestion.router)
 app.include_router(analytics.router)
 app.include_router(search.router)
 app.include_router(evaluation.router)
+app.include_router(assistant.router)

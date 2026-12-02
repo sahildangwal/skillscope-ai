@@ -31,8 +31,10 @@ pages = {
     "Explore": [
         st.Page(V / "evidence.py", title="Research & Evidence", icon=":material/search:"),
     ],
-    "AI tools · planned": [
+    "AI tools": [
         st.Page(V / "assistant.py", title="AI Job Market Assistant", icon=":material/forum:"),
+    ],
+    "AI tools · planned": [
         st.Page(V / "resume.py", title="Resume Analyser", icon=":material/description:"),
         st.Page(V / "forecasting.py", title="Forecasting Centre", icon=":material/insights:"),
         st.Page(V / "graph.py", title="Knowledge Graph", icon=":material/hub:"),

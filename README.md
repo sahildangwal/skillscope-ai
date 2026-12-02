@@ -14,7 +14,7 @@ resume analysis and career recommendations.
 | 3 | NLP: skill taxonomy, hybrid extraction, evaluation against the original method ([docs/nlp.md](docs/nlp.md)) | ✅ |
 | 4 | Data engineering: ingestion, validation, ETL ([docs/data_engineering.md](docs/data_engineering.md), [docs/data_quality.md](docs/data_quality.md)) | ✅ |
 | 5 | Embeddings, FAISS vector index, BM25 keyword index ([docs/retrieval.md](docs/retrieval.md)) | ✅ |
-| 6 | RAG assistant | ⏳ |
+| 6 | RAG assistant: hybrid retrieval, reranking, SQL facts, verified LLM answers (Groq / Anthropic / local) ([docs/rag.md](docs/rag.md)) | ✅ |
 | 7 | NL2SQL | ⏳ |
 | 8 | Resume analyser | ⏳ |
 | 9 | Forecasting | ⏳ |
@@ -89,6 +89,7 @@ backend/            FastAPI app, configuration, database models and migrations
   analytics/        SQL aggregations (monthly skill stats, co-occurrence), data-quality report
   embeddings/       passage building, resumable batch embedding, index build CLI
   vector_store/     FAISS vector store and BM25 keyword index
+  rag/              assistant: query parsing, SQL facts, hybrid retrieval, LLM providers, verification
 frontend/           Streamlit dashboard (calls the API only; never the database)
   components/       theme (validated colour palette), API client, chart and UI components
   views/            one file per page

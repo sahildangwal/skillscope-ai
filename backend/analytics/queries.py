@@ -406,3 +406,21 @@ def document_evidence(document_id: int) -> dict[str, Any]:
                       FROM document_skills ds JOIN skills s ON s.id = ds.skill_id
                       WHERE ds.document_id = :d ORDER BY s.canonical_name, ds.method""", {"d": document_id})
     return {"document": doc[0] if doc else None, "skills": skills}
+
+
+def skills_by_role(f: Filters, skills: list[str], min_role_postings: int = 200) -> list[dict[str, Any]]:
+    """Share of each role's postings that name each of ``skills`` (one query).
+    Roles with fewer than ``min_role_postings`` postings in scope are left out."""
+    where, params = f.where()
+    params |= {"skills": skills, "min": min_role_postings}
+    return _rows(
+        f"""WITH rc AS (SELECT p.role_id, p.document_id, count(*) AS n FROM job_postings p
+                        WHERE {where} AND p.role_id IS NOT NULL GROUP BY 1, 2),
+                 totals AS (SELECT role_id, sum(n) AS total FROM rc GROUP BY 1 HAVING sum(n) >= :min)
+            SELECT r.name AS role, s.canonical_name AS skill, coalesce(sum(rc.n), 0) AS postings, t.total
+            FROM totals t JOIN job_roles r ON r.id = t.role_id
+            CROSS JOIN skills s
+            LEFT JOIN (rc JOIN document_skill_set ds ON ds.document_id = rc.document_id)
+                   ON rc.role_id = t.role_id AND ds.skill_id = s.id
+            WHERE s.canonical_name = ANY(:skills)
+            GROUP BY r.name, s.canonical_name, t.total ORDER BY r.name, s.canonical_name""", params)

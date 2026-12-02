@@ -43,3 +43,18 @@ def safe_get(path: str, params: dict[str, Any] | None = None) -> Any | None:
     except ApiError as exc:
         st.error(str(exc))
         return None
+
+
+def post(path: str, payload: dict[str, Any], timeout: float = 180) -> Any:
+    """Uncached POST (assistant answers depend on conversation state)."""
+    try:
+        r = httpx.post(f"{API_URL}{path}", json=payload, timeout=timeout)
+    except httpx.HTTPError as exc:
+        raise ApiError(f"Cannot reach the API at {API_URL} ({exc.__class__.__name__}).") from None
+    if r.status_code >= 400:
+        try:
+            detail = r.json().get("detail")
+        except ValueError:
+            detail = r.text[:200]
+        raise ApiError(f"API error {r.status_code}: {detail}")
+    return r.json()
