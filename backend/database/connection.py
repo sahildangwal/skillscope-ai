@@ -22,6 +22,12 @@ from backend.config import get_settings
 READONLY_STATEMENT_TIMEOUT_MS = 10_000
 
 
+def psycopg_dsn() -> str:
+    """libpq connection string for code that uses psycopg directly (bulk COPY)."""
+    url = get_settings().database_url.get_secret_value()
+    return url.replace("postgresql+psycopg://", "postgresql://", 1)
+
+
 @lru_cache
 def get_engine() -> Engine:
     settings = get_settings()

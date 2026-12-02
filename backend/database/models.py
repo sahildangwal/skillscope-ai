@@ -53,7 +53,10 @@ NAMING_CONVENTION = {
     "pk": "pk_%(table_name)s",
 }
 
-EXTRACTION_METHODS = ("baseline", "rule", "context", "semantic")
+# "source": skills supplied by the dataset itself (e.g. data_jobs.job_skills),
+# normalised through the taxonomy.
+EXTRACTION_METHODS = ("baseline", "rule", "context", "semantic", "source")
+SKILLS_FORMATS = ("text", "token_list")
 
 
 class Base(DeclarativeBase):
@@ -124,11 +127,21 @@ class JobDocument(Base):
     """A distinct posting text, shared by every posting with identical content."""
 
     __tablename__ = "job_documents"
+    __table_args__ = (
+        CheckConstraint(
+            "skills_format IN (" + ", ".join(f"'{f}'" for f in SKILLS_FORMATS) + ")",
+            name="skills_format_valid",
+        ),
+        Index(None, "extracted_at", postgresql_where="extracted_at IS NULL"),
+    )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     content_hash: Mapped[str] = mapped_column(String(64), unique=True)
     description_raw: Mapped[str | None] = mapped_column(Text)
     skills_raw: Mapped[str | None] = mapped_column(Text)
+    # 'text': free text to run NLP extraction on; 'token_list': a JSON list of
+    # skill tokens already extracted by the data provider.
+    skills_format: Mapped[str] = mapped_column(String(16), default="text", server_default="text")
     responsibilities_raw: Mapped[str | None] = mapped_column(Text)
     description_clean: Mapped[str | None] = mapped_column(Text)
     skills_clean: Mapped[str | None] = mapped_column(Text)

@@ -14,7 +14,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from backend import __version__
-from backend.api.routes import system
+from backend.api.routes import ingestion, system
 from backend.config import get_settings
 from backend.logging_config import configure_logging
 
@@ -51,3 +51,4 @@ async def unhandled_exception(request: Request, exc: Exception) -> JSONResponse:
 
 
 app.include_router(system.router)
+app.include_router(ingestion.router)

@@ -12,7 +12,7 @@ resume analysis and career recommendations.
 | 1 | Audit of the original project ([docs/audit.md](docs/audit.md)) | ✅ |
 | 2 | Foundation: structure, config, PostgreSQL schema and migrations, FastAPI skeleton, tests | ✅ |
 | 3 | NLP: skill taxonomy, hybrid extraction, evaluation against the original method ([docs/nlp.md](docs/nlp.md)) | ✅ |
-| 4 | Data engineering: ingestion, validation, ETL | ⏳ |
+| 4 | Data engineering: ingestion, validation, ETL ([docs/data_engineering.md](docs/data_engineering.md)) | ✅ |
 | 5 | Embeddings and vector index | ⏳ |
 | 6 | RAG assistant | ⏳ |
 | 7 | NL2SQL | ⏳ |
@@ -64,6 +64,7 @@ CREATE DATABASE skillscope_test OWNER skillscope;
 
 ```bash
 alembic upgrade head                  # create the schema
+python -m backend.ingestion.pipeline all   # load both datasets, extract skills, aggregate (~10 min)
 uvicorn backend.main:app --reload     # API docs: http://localhost:8000/docs
 pytest                                # test suite (uses skillscope_test)
 python -m backend.evaluation.nlp_evaluation   # skill extraction evaluation -> docs/evaluation/
@@ -73,6 +74,10 @@ python -m backend.evaluation.nlp_evaluation   # skill extraction evaluation -> d
 
 ```
 backend/            FastAPI app, configuration, database models and migrations
+  ingestion/        source adapters, validation, resumable loading, NLP extraction stage
+  nlp/              skill taxonomy, hybrid extractor, semantic matcher, original-method baseline
+  analytics/        SQL aggregations (monthly skill stats, co-occurrence)
+  evaluation/       gold data, evaluation scripts and measured results
 notebooks/          original_analysis.ipynb: the original notebook, unchanged
 docs/               audit and methodology documentation
 data/raw/           datasets (git-ignored); see data/raw/README.md

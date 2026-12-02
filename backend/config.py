@@ -40,7 +40,8 @@ class Settings(BaseSettings):
     )
     llm_model: str | None = None
 
-    max_upload_mb: int = Field(default=10, ge=1, le=50)
+    max_upload_mb: int = Field(default=10, ge=1, le=50)  # resumes
+    ingestion_max_upload_mb: int = Field(default=2048, ge=1)  # dataset CSVs
 
     @model_validator(mode="after")
     def _check_llm(self) -> "Settings":
