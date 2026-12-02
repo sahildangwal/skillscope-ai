@@ -1,0 +1,599 @@
+{
+  "generated_at": "2026-12-02T06:46:04+00:00",
+  "gold": {
+    "file": "backend/evaluation/data/skill_extraction_gold.yaml",
+    "review_status": "pending_human_review",
+    "documents": {
+      "dev": 41,
+      "test": 38
+    },
+    "labels_skills_field": {
+      "dev": 251,
+      "test": 217
+    },
+    "labels_full_text": {
+      "dev": 289,
+      "test": 260
+    },
+    "labels_not_in_taxonomy": [
+      "Benchmarking",
+      "Conversion Rate Optimization",
+      "Database Integration",
+      "IT Asset Management",
+      "Metadata Management",
+      "SEO",
+      "Shopping Cart Integration",
+      "Test Environment Management"
+    ]
+  },
+  "taxonomy": {
+    "skills": 403,
+    "categories": 19,
+    "aliases": 914
+  },
+  "semantic": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "threshold": 0.95,
+    "dev_curve": [
+      {
+        "threshold": 0.5,
+        "tp": 288,
+        "fp": 166,
+        "fn": 1,
+        "precision": 0.6344,
+        "recall": 0.9965,
+        "f1": 0.7752
+      },
+      {
+        "threshold": 0.525,
+        "tp": 288,
+        "fp": 148,
+        "fn": 1,
+        "precision": 0.6606,
+        "recall": 0.9965,
+        "f1": 0.7945
+      },
+      {
+        "threshold": 0.55,
+        "tp": 288,
+        "fp": 138,
+        "fn": 1,
+        "precision": 0.6761,
+        "recall": 0.9965,
+        "f1": 0.8056
+      },
+      {
+        "threshold": 0.575,
+        "tp": 288,
+        "fp": 130,
+        "fn": 1,
+        "precision": 0.689,
+        "recall": 0.9965,
+        "f1": 0.8147
+      },
+      {
+        "threshold": 0.6,
+        "tp": 288,
+        "fp": 120,
+        "fn": 1,
+        "precision": 0.7059,
+        "recall": 0.9965,
+        "f1": 0.8264
+      },
+      {
+        "threshold": 0.625,
+        "tp": 288,
+        "fp": 108,
+        "fn": 1,
+        "precision": 0.7273,
+        "recall": 0.9965,
+        "f1": 0.8409
+      },
+      {
+        "threshold": 0.65,
+        "tp": 287,
+        "fp": 94,
+        "fn": 2,
+        "precision": 0.7533,
+        "recall": 0.9931,
+        "f1": 0.8567
+      },
+      {
+        "threshold": 0.675,
+        "tp": 286,
+        "fp": 86,
+        "fn": 3,
+        "precision": 0.7688,
+        "recall": 0.9896,
+        "f1": 0.8654
+      },
+      {
+        "threshold": 0.7,
+        "tp": 286,
+        "fp": 75,
+        "fn": 3,
+        "precision": 0.7922,
+        "recall": 0.9896,
+        "f1": 0.88
+      },
+      {
+        "threshold": 0.725,
+        "tp": 286,
+        "fp": 42,
+        "fn": 3,
+        "precision": 0.872,
+        "recall": 0.9896,
+        "f1": 0.9271
+      },
+      {
+        "threshold": 0.75,
+        "tp": 286,
+        "fp": 42,
+        "fn": 3,
+        "precision": 0.872,
+        "recall": 0.9896,
+        "f1": 0.9271
+      },
+      {
+        "threshold": 0.775,
+        "tp": 286,
+        "fp": 38,
+        "fn": 3,
+        "precision": 0.8827,
+        "recall": 0.9896,
+        "f1": 0.9331
+      },
+      {
+        "threshold": 0.8,
+        "tp": 286,
+        "fp": 27,
+        "fn": 3,
+        "precision": 0.9137,
+        "recall": 0.9896,
+        "f1": 0.9502
+      },
+      {
+        "threshold": 0.825,
+        "tp": 286,
+        "fp": 14,
+        "fn": 3,
+        "precision": 0.9533,
+        "recall": 0.9896,
+        "f1": 0.9711
+      },
+      {
+        "threshold": 0.85,
+        "tp": 286,
+        "fp": 12,
+        "fn": 3,
+        "precision": 0.9597,
+        "recall": 0.9896,
+        "f1": 0.9744
+      },
+      {
+        "threshold": 0.875,
+        "tp": 285,
+        "fp": 12,
+        "fn": 4,
+        "precision": 0.9596,
+        "recall": 0.9862,
+        "f1": 0.9727
+      },
+      {
+        "threshold": 0.9,
+        "tp": 285,
+        "fp": 11,
+        "fn": 4,
+        "precision": 0.9628,
+        "recall": 0.9862,
+        "f1": 0.9744
+      },
+      {
+        "threshold": 0.925,
+        "tp": 285,
+        "fp": 11,
+        "fn": 4,
+        "precision": 0.9628,
+        "recall": 0.9862,
+        "f1": 0.9744
+      },
+      {
+        "threshold": 0.95,
+        "tp": 285,
+        "fp": 11,
+        "fn": 4,
+        "precision": 0.9628,
+        "recall": 0.9862,
+        "f1": 0.9744
+      }
+    ]
+  },
+  "skills_field_only": {
+    "original_comma_split": {
+      "dev": {
+        "tp": 27,
+        "fp": 78,
+        "fn": 224,
+        "precision": 0.2571,
+        "recall": 0.1076,
+        "f1": 0.1517
+      },
+      "test": {
+        "tp": 20,
+        "fp": 63,
+        "fn": 197,
+        "precision": 0.241,
+        "recall": 0.0922,
+        "f1": 0.1333
+      }
+    },
+    "original_tfidf_terms": {
+      "dev": {
+        "tp": 121,
+        "fp": 453,
+        "fn": 130,
+        "precision": 0.2108,
+        "recall": 0.4821,
+        "f1": 0.2933
+      },
+      "test": {
+        "tp": 88,
+        "fp": 424,
+        "fn": 129,
+        "precision": 0.1719,
+        "recall": 0.4055,
+        "f1": 0.2414
+      }
+    },
+    "hybrid_rule": {
+      "dev": {
+        "tp": 237,
+        "fp": 1,
+        "fn": 14,
+        "precision": 0.9958,
+        "recall": 0.9442,
+        "f1": 0.9693
+      },
+      "test": {
+        "tp": 196,
+        "fp": 1,
+        "fn": 21,
+        "precision": 0.9949,
+        "recall": 0.9032,
+        "f1": 0.9469
+      }
+    },
+    "hybrid_rule_context": {
+      "dev": {
+        "tp": 249,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.996,
+        "recall": 0.992,
+        "f1": 0.994
+      },
+      "test": {
+        "tp": 204,
+        "fp": 1,
+        "fn": 13,
+        "precision": 0.9951,
+        "recall": 0.9401,
+        "f1": 0.9668
+      }
+    },
+    "hybrid_rule_context_semantic": {
+      "dev": {
+        "tp": 249,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.996,
+        "recall": 0.992,
+        "f1": 0.994
+      },
+      "test": {
+        "tp": 204,
+        "fp": 1,
+        "fn": 13,
+        "precision": 0.9951,
+        "recall": 0.9401,
+        "f1": 0.9668
+      }
+    }
+  },
+  "full_text": {
+    "hybrid_rule": {
+      "dev": {
+        "tp": 273,
+        "fp": 11,
+        "fn": 16,
+        "precision": 0.9613,
+        "recall": 0.9446,
+        "f1": 0.9529
+      },
+      "test": {
+        "tp": 228,
+        "fp": 11,
+        "fn": 32,
+        "precision": 0.954,
+        "recall": 0.8769,
+        "f1": 0.9138
+      }
+    },
+    "hybrid_rule_context": {
+      "dev": {
+        "tp": 285,
+        "fp": 11,
+        "fn": 4,
+        "precision": 0.9628,
+        "recall": 0.9862,
+        "f1": 0.9744
+      },
+      "test": {
+        "tp": 237,
+        "fp": 11,
+        "fn": 23,
+        "precision": 0.9556,
+        "recall": 0.9115,
+        "f1": 0.9331
+      }
+    },
+    "hybrid_rule_context_semantic": {
+      "dev": {
+        "tp": 285,
+        "fp": 11,
+        "fn": 4,
+        "precision": 0.9628,
+        "recall": 0.9862,
+        "f1": 0.9744
+      },
+      "test": {
+        "tp": 237,
+        "fp": 11,
+        "fn": 23,
+        "precision": 0.9556,
+        "recall": 0.9115,
+        "f1": 0.9331
+      }
+    }
+  },
+  "test_per_category_recall": {
+    "Networking & Systems Administration": {
+      "gold": 33,
+      "found": 32,
+      "recall": 0.9697
+    },
+    "Cybersecurity": {
+      "gold": 30,
+      "found": 28,
+      "recall": 0.9333
+    },
+    "UX/UI Design": {
+      "gold": 28,
+      "found": 28,
+      "recall": 1.0
+    },
+    "Web Development": {
+      "gold": 27,
+      "found": 26,
+      "recall": 0.963
+    },
+    "DevOps & Infrastructure": {
+      "gold": 21,
+      "found": 20,
+      "recall": 0.9524
+    },
+    "Software Testing & QA": {
+      "gold": 21,
+      "found": 19,
+      "recall": 0.9048
+    },
+    "Programming Languages": {
+      "gold": 19,
+      "found": 19,
+      "recall": 1.0
+    },
+    "Databases": {
+      "gold": 15,
+      "found": 13,
+      "recall": 0.8667
+    },
+    "Software Engineering Practices": {
+      "gold": 15,
+      "found": 15,
+      "recall": 1.0
+    },
+    "(not in taxonomy)": {
+      "gold": 10,
+      "found": 0,
+      "recall": 0.0
+    },
+    "Data Engineering": {
+      "gold": 9,
+      "found": 9,
+      "recall": 1.0
+    },
+    "Business Analysis": {
+      "gold": 8,
+      "found": 6,
+      "recall": 0.75
+    },
+    "Cloud Platforms": {
+      "gold": 8,
+      "found": 8,
+      "recall": 1.0
+    },
+    "Data Science & Analytics": {
+      "gold": 7,
+      "found": 6,
+      "recall": 0.8571
+    },
+    "AI & Machine Learning": {
+      "gold": 4,
+      "found": 3,
+      "recall": 0.75
+    },
+    "Operating Systems": {
+      "gold": 3,
+      "found": 3,
+      "recall": 1.0
+    },
+    "Business Intelligence & Analyst Tools": {
+      "gold": 1,
+      "found": 1,
+      "recall": 1.0
+    },
+    "Governance & Compliance": {
+      "gold": 1,
+      "found": 1,
+      "recall": 1.0
+    }
+  },
+  "test_matches_by_method": {
+    "context": 9,
+    "rule": 239,
+    "semantic": 0
+  },
+  "test_semantic_matches": [],
+  "test_errors": {
+    "false_positives": [
+      {
+        "role": "Full-Stack Developer",
+        "skill": "UI Design"
+      },
+      {
+        "role": "IT Business Analyst",
+        "skill": "Technical Documentation"
+      },
+      {
+        "role": "Infrastructure Manager",
+        "skill": "Scalability"
+      },
+      {
+        "role": "Java Backend Developer",
+        "skill": "Scalability"
+      },
+      {
+        "role": "Java Web Application Developer",
+        "skill": "UI Design"
+      },
+      {
+        "role": "Java Web Application Developer",
+        "skill": "UX Design"
+      },
+      {
+        "role": "Network Engineer",
+        "skill": "Network Performance Analysis"
+      },
+      {
+        "role": "Performance Testing Specialist",
+        "skill": "Scalability"
+      },
+      {
+        "role": "QA Tester",
+        "skill": "Quality Assurance"
+      },
+      {
+        "role": "Usability Analyst",
+        "skill": "Test Planning"
+      },
+      {
+        "role": "Usability Analyst",
+        "skill": "UI Design"
+      }
+    ],
+    "false_negatives": [
+      {
+        "role": "Big Data Engineer",
+        "skill": "Data Analysis"
+      },
+      {
+        "role": "Content Writer",
+        "skill": "SEO"
+      },
+      {
+        "role": "Data Business Analyst",
+        "skill": "Metadata Management"
+      },
+      {
+        "role": "Database Developer",
+        "skill": "Backup and Recovery"
+      },
+      {
+        "role": "Desktop Support Technician",
+        "skill": "IT Asset Management"
+      },
+      {
+        "role": "E-commerce Web Designer",
+        "skill": "Conversion Rate Optimization"
+      },
+      {
+        "role": "E-commerce Web Designer",
+        "skill": "Shopping Cart Integration"
+      },
+      {
+        "role": "Frontend Web Designer",
+        "skill": "Web Performance Optimization"
+      },
+      {
+        "role": "Full-Stack Developer",
+        "skill": "Database Design"
+      },
+      {
+        "role": "Full-Stack Developer",
+        "skill": "Database Integration"
+      },
+      {
+        "role": "IT Analyst",
+        "skill": "Requirements Gathering"
+      },
+      {
+        "role": "IT Systems Administrator",
+        "skill": "Monitoring"
+      },
+      {
+        "role": "Java Backend Developer",
+        "skill": "Database Integration"
+      },
+      {
+        "role": "Java Web Application Developer",
+        "skill": "Database Integration"
+      },
+      {
+        "role": "Machine Learning Engineer",
+        "skill": "Model Deployment"
+      },
+      {
+        "role": "Network Engineer",
+        "skill": "Cisco Certification"
+      },
+      {
+        "role": "Performance Testing Specialist",
+        "skill": "Benchmarking"
+      },
+      {
+        "role": "Quality Assurance Analyst",
+        "skill": "Manual Testing"
+      },
+      {
+        "role": "Quality Assurance Analyst",
+        "skill": "Test Automation"
+      },
+      {
+        "role": "Security Consultant",
+        "skill": "Cybersecurity"
+      },
+      {
+        "role": "Security Consultant",
+        "skill": "Vulnerability Assessment"
+      },
+      {
+        "role": "Solution Architect",
+        "skill": "Requirements Gathering"
+      },
+      {
+        "role": "Test Automation Engineer",
+        "skill": "Test Environment Management"
+      }
+    ]
+  }
+}

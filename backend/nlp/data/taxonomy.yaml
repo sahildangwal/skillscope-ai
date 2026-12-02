@@ -1,0 +1,500 @@
+# SkillScope canonical skill taxonomy (curated).
+#
+# Each skill:
+#   name     canonical name (unique)
+#   cat      category key (see `categories`)
+#   aliases  case-insensitive surface forms (the lower-cased name is always included)
+#   amb      case-SENSITIVE surface forms that are ambiguous in ordinary English
+#            ("Go", "R", "Spark", "Swift"...). They are accepted only when the
+#            context validator finds technical context (see skill_extractor.py).
+#   concept  true for practices/methods (plural forms such as "data pipelines" match)
+#   cs       exact-case forms matched without context checks (e.g. 'IT support',
+#            so that 'ensuring it supports' is not matched)
+#   tokens   forms accepted ONLY when normalising skill-list tokens (e.g. data_jobs
+#            'word'), never when matching free text, because they are ambiguous in prose.
+#   desc     short description, used for semantic matching
+#
+# Sources: the 252 skill tokens of the real-world data_jobs dataset (all mapped
+# here or listed under `unmapped_source_tokens` with a reason), the technology
+# categories requested for the project, and general software-engineering knowledge.
+# Relationships in this file are curated knowledge, NOT observed in the data.
+
+version: 1
+
+categories:
+  programming: Programming Languages
+  web: Web Development
+  mobile: Mobile Development
+  data_eng: Data Engineering
+  ai_ml: AI & Machine Learning
+  data_sci: Data Science & Analytics
+  bi: Business Intelligence & Analyst Tools
+  databases: Databases
+  cloud: Cloud Platforms
+  devops: DevOps & Infrastructure
+  security: Cybersecurity
+  testing: Software Testing & QA
+  design: UX/UI Design
+  networking: Networking & Systems Administration
+  os: Operating Systems
+  se: Software Engineering Practices
+  ba: Business Analysis
+  collab: Collaboration & Productivity Tools
+  governance: Governance & Compliance
+
+# data_jobs tokens deliberately left unmapped (too ambiguous to normalise reliably).
+unmapped_source_tokens:
+  flow: "Ambiguous (Power Automate flows, data flows, Flow type checker); no reliable canonical skill."
+  gtx: "NVIDIA GPU product line, not a skill."
+  colocation: "Data-centre hosting arrangement, not a skill."
+  unify: "Ambiguous product name."
+  wire: "Ambiguous product name."
+  symphony: "Ambiguous product name."
+  esquisse: "Niche R package with 3 occurrences."
+  nuix: "Niche forensic product."
+  wimi: "Niche product (1 occurrence)."
+  dingtalk: "Niche product (1 occurrence)."
+  shogun: "Ambiguous; niche ML toolbox."
+  planner: "Ambiguous (Microsoft Planner vs. generic word)."
+
+skills:
+  # ------------------------------------------------------------------ programming
+  - {name: Python, cat: programming, aliases: [python3, python programming], desc: "Python programming language"}
+  - {name: SQL, cat: programming, aliases: [structured query language, sql queries, sql proficiency], desc: "SQL database query language"}
+  - {name: R, cat: programming, aliases: [r programming, r language, rstats], amb: [R], desc: "R statistical programming language"}
+  - {name: Java, cat: programming, aliases: [java programming, java se, core java], amb: [Java], desc: "Java programming language"}
+  - {name: Scala, cat: programming, aliases: [], desc: "Scala JVM programming language"}
+  - {name: Go, cat: programming, aliases: [golang, go programming, go language], amb: [Go], desc: "Go (Golang) programming language"}
+  - {name: JavaScript, cat: programming, aliases: [javascript programming, js, ecmascript, es6], desc: "JavaScript programming language for web"}
+  - {name: TypeScript, cat: programming, aliases: [], tokens: [ts], desc: "TypeScript typed superset of JavaScript"}
+  - {name: C++, cat: programming, aliases: [cpp, c plus plus], desc: "C++ programming language"}
+  - {name: C#, cat: programming, aliases: [c sharp, csharp], desc: "C# .NET programming language"}
+  - {name: C, cat: programming, aliases: [c programming, c language, ansi c], amb: [C], desc: "C programming language"}
+  - {name: Shell Scripting, cat: programming, aliases: [shell script, shell scripts, unix shell], tokens: [shell], desc: "Unix shell scripting"}
+  - {name: Bash, cat: programming, aliases: [bash scripting], desc: "Bash shell scripting"}
+  - {name: PowerShell, cat: programming, aliases: [], desc: "Microsoft PowerShell scripting"}
+  - {name: VBA, cat: programming, aliases: [visual basic for applications, excel vba], desc: "VBA macros for Office"}
+  - {name: Visual Basic, cat: programming, aliases: [visualbasic, vb.net, vb], desc: "Visual Basic / VB.NET"}
+  - {name: MATLAB, cat: programming, aliases: [], desc: "MATLAB numerical computing"}
+  - {name: T-SQL, cat: programming, aliases: [tsql, transact sql, transact-sql], desc: "Microsoft Transact-SQL"}
+  - {name: PL/SQL, cat: programming, aliases: [plsql, pl sql], desc: "Oracle PL/SQL"}
+  - {name: Perl, cat: programming, aliases: [], desc: "Perl scripting language"}
+  - {name: PHP, cat: programming, aliases: [], desc: "PHP server-side language"}
+  - {name: Ruby, cat: programming, aliases: [], amb: [Ruby], desc: "Ruby programming language"}
+  - {name: Kotlin, cat: programming, aliases: [], desc: "Kotlin JVM and Android language"}
+  - {name: Swift, cat: programming, aliases: [swiftui], amb: [Swift], desc: "Swift language for iOS development"}
+  - {name: Objective-C, cat: programming, aliases: [objective c, objc], desc: "Objective-C for Apple platforms"}
+  - {name: Rust, cat: programming, aliases: [rust programming, rustlang], amb: [Rust], desc: "Rust systems programming language"}
+  - {name: Julia, cat: programming, aliases: [julia programming], amb: [Julia], desc: "Julia scientific computing language"}
+  - {name: SAS, cat: programming, aliases: [sas programming, base sas], desc: "SAS statistical software and language"}
+  - {name: Groovy, cat: programming, aliases: [], desc: "Groovy JVM scripting language"}
+  - {name: Dart, cat: programming, aliases: [], amb: [Dart], desc: "Dart language used by Flutter"}
+  - {name: Elixir, cat: programming, aliases: [], desc: "Elixir functional language"}
+  - {name: Erlang, cat: programming, aliases: [], desc: "Erlang functional language"}
+  - {name: Clojure, cat: programming, aliases: [], desc: "Clojure Lisp dialect"}
+  - {name: Haskell, cat: programming, aliases: [], desc: "Haskell functional language"}
+  - {name: F#, cat: programming, aliases: [fsharp, f sharp], desc: "F# functional .NET language"}
+  - {name: OCaml, cat: programming, aliases: [], desc: "OCaml functional language"}
+  - {name: Lisp, cat: programming, aliases: [common lisp], desc: "Lisp programming language"}
+  - {name: Lua, cat: programming, aliases: [], desc: "Lua scripting language"}
+  - {name: Fortran, cat: programming, aliases: [], desc: "Fortran numerical language"}
+  - {name: COBOL, cat: programming, aliases: [], desc: "COBOL legacy business language"}
+  - {name: Assembly, cat: programming, aliases: [assembly language, asm], amb: [Assembly], desc: "Assembly language programming"}
+  - {name: Pascal, cat: programming, aliases: [], amb: [Pascal], desc: "Pascal programming language"}
+  - {name: Delphi, cat: programming, aliases: [], desc: "Delphi / Object Pascal"}
+  - {name: APL, cat: programming, aliases: [], desc: "APL array programming language"}
+  - {name: Crystal, cat: programming, aliases: [crystal language], amb: [Crystal], desc: "Crystal programming language"}
+  - {name: Solidity, cat: programming, aliases: [], desc: "Solidity smart-contract language"}
+  - {name: HTML, cat: web, aliases: [html5], desc: "HTML web markup"}
+  - {name: CSS, cat: web, aliases: [css3], desc: "CSS web styling"}
+  - {name: Sass, cat: web, aliases: [scss], desc: "Sass CSS preprocessor"}
+
+  # ------------------------------------------------------------------ web
+  - {name: React, cat: web, aliases: [react.js, reactjs, react js], amb: [React], desc: "React JavaScript UI library"}
+  - {name: React Native, cat: mobile, aliases: [], desc: "React Native cross-platform mobile framework"}
+  - {name: Angular, cat: web, aliases: [angular.js, angularjs], desc: "Angular web framework"}
+  - {name: Vue.js, cat: web, aliases: [vue, vuejs], desc: "Vue.js web framework"}
+  - {name: Svelte, cat: web, aliases: [], desc: "Svelte web framework"}
+  - {name: Next.js, cat: web, aliases: [nextjs], desc: "Next.js React framework"}
+  - {name: Nuxt.js, cat: web, aliases: [nuxt, nuxtjs], desc: "Nuxt.js Vue framework"}
+  - {name: Gatsby, cat: web, aliases: [gatsby.js], desc: "Gatsby static site framework"}
+  - {name: Ember.js, cat: web, aliases: [emberjs], desc: "Ember.js web framework"}
+  - {name: jQuery, cat: web, aliases: [], desc: "jQuery JavaScript library"}
+  - {name: Node.js, cat: web, aliases: [nodejs, node js], tokens: [node], desc: "Node.js JavaScript runtime"}
+  - {name: Deno, cat: web, aliases: [], desc: "Deno JavaScript runtime"}
+  - {name: Express, cat: web, aliases: [express.js, expressjs], amb: [Express], desc: "Express Node.js web framework"}
+  - {name: Fastify, cat: web, aliases: [], desc: "Fastify Node.js web framework"}
+  - {name: Django, cat: web, aliases: [], desc: "Django Python web framework"}
+  - {name: Flask, cat: web, aliases: [], amb: [Flask], desc: "Flask Python web framework"}
+  - {name: FastAPI, cat: web, aliases: [], desc: "FastAPI Python web framework"}
+  - {name: Ruby on Rails, cat: web, aliases: [rubyon rails, ror], tokens: [rails], desc: "Ruby on Rails web framework"}
+  - {name: Laravel, cat: web, aliases: [], desc: "Laravel PHP framework"}
+  - {name: Symfony, cat: web, aliases: [], desc: "Symfony PHP framework"}
+  - {name: Drupal, cat: web, aliases: [], desc: "Drupal CMS"}
+  - {name: Phoenix, cat: web, aliases: [phoenix framework], amb: [Phoenix], desc: "Phoenix Elixir web framework"}
+  - {name: ASP.NET, cat: web, aliases: [asp.net core, asp.netcore, asp.net mvc], desc: "ASP.NET web framework"}
+  - {name: .NET, cat: web, aliases: [dotnet, .net core, .net framework], desc: ".NET software platform"}
+  - {name: Blazor, cat: web, aliases: [], desc: "Blazor .NET web UI framework"}
+  - {name: Spring, cat: web, aliases: [spring boot, spring framework, springboot], amb: [Spring], desc: "Spring Java framework"}
+  - {name: Play Framework, cat: web, aliases: [], desc: "Play Scala/Java web framework"}
+  - {name: Java EE, cat: web, aliases: [jakarta ee, j2ee, java enterprise edition], desc: "Java Enterprise Edition platform"}
+  - {name: Java Servlets and JSP, cat: web, aliases: [servlets, servlet, jsp, java server pages], desc: "Java Servlets and JavaServer Pages"}
+  - {name: GraphQL, cat: web, aliases: [], desc: "GraphQL API query language"}
+  - {name: AJAX, cat: web, aliases: [], desc: "Asynchronous JavaScript requests"}
+  - {name: DOM Manipulation, cat: web, aliases: [dom], concept: true, desc: "Manipulating the browser Document Object Model"}
+  - {name: Electron, cat: web, aliases: [electron.js], amb: [Electron], desc: "Electron desktop app framework"}
+  - {name: Qt, cat: web, aliases: [], amb: [Qt], desc: "Qt cross-platform UI framework"}
+  - {name: npm, cat: devops, aliases: [], desc: "npm JavaScript package manager"}
+  - {name: Yarn, cat: devops, aliases: [], amb: [Yarn], desc: "Yarn JavaScript package manager"}
+  - {name: Front-End Development, cat: web, aliases: [frontend development, front end development, frontend web development, front end web development, frontend frameworks, front end frameworks, client side development], concept: true, desc: "Building client-side user interfaces for web applications"}
+  - {name: Back-End Development, cat: web, aliases: [backend development, back end development, server side programming, server side development, server side logic, backend frameworks], concept: true, desc: "Building server-side logic and services"}
+  - {name: Full-Stack Development, cat: web, aliases: [full stack development, fullstack development, frontend and backend development], concept: true, desc: "Front-end and back-end web development"}
+  - {name: Web Development, cat: web, aliases: [web application development, web app development], concept: true, desc: "Developing web applications and websites"}
+  - {name: Responsive Design, cat: web, aliases: [responsive web design, mobile responsiveness, responsive layouts, mobile friendly design, responsive], concept: true, desc: "Layouts that adapt to screen sizes"}
+  - {name: Cross-Browser Compatibility, cat: web, aliases: [cross browser compatibility, cross browser testing], concept: true, desc: "Consistent behaviour across web browsers"}
+  - {name: Web Performance Optimization, cat: web, aliases: [web performance optimization, frontend performance optimization, page load optimization], concept: true, desc: "Improving web page speed and load times"}
+  - {name: Web Accessibility, cat: web, aliases: [accessibility standards, web accessibility standards, digital accessibility], concept: true, desc: "Making web content usable by people with disabilities"}
+  - {name: WCAG, cat: web, aliases: [web content accessibility guidelines], desc: "Web Content Accessibility Guidelines standard"}
+  - {name: Assistive Technologies, cat: web, aliases: [assistive technology, screen readers], concept: true, desc: "Tools such as screen readers used by people with disabilities"}
+  - {name: ARIA, cat: web, aliases: [wai aria, accessible rich internet applications], desc: "Accessible Rich Internet Applications attributes"}
+  - {name: E-commerce Platforms, cat: web, aliases: [e commerce platforms, shopify, magento, woocommerce], concept: true, desc: "Online store platforms such as Shopify"}
+  - {name: Payment Gateway Integration, cat: web, aliases: [payment gateway integration, payment integration], concept: true, desc: "Integrating online payment providers"}
+
+  # ------------------------------------------------------------------ mobile
+  - {name: Flutter, cat: mobile, aliases: [], desc: "Flutter cross-platform mobile framework"}
+  - {name: Xamarin, cat: mobile, aliases: [], desc: "Xamarin .NET mobile framework"}
+  - {name: Ionic, cat: mobile, aliases: [], amb: [Ionic], desc: "Ionic hybrid mobile framework"}
+  - {name: Apache Cordova, cat: mobile, aliases: [cordova, phonegap], desc: "Cordova hybrid mobile framework"}
+  - {name: Capacitor, cat: mobile, aliases: [capacitorjs], amb: [Capacitor], desc: "Capacitor native runtime for web apps"}
+  - {name: iOS Development, cat: mobile, aliases: [ios development, ios], concept: true, desc: "Building apps for Apple iOS"}
+  - {name: Android Development, cat: mobile, aliases: [android development, android], concept: true, desc: "Building apps for Android"}
+  - {name: Mobile App Development, cat: mobile, aliases: [mobile development, mobile application development, mobile app design], concept: true, desc: "Designing and building mobile applications"}
+  - {name: Cross-Platform Mobile Development, cat: mobile, aliases: [cross platform development, cross platform mobile development], concept: true, desc: "Single codebase for iOS and Android"}
+
+  # ------------------------------------------------------------------ data engineering
+  - {name: Apache Spark, cat: data_eng, aliases: [apache spark, spark sql, spark streaming], amb: [Spark], desc: "Apache Spark distributed data processing engine"}
+  - {name: PySpark, cat: data_eng, aliases: [], desc: "Python API for Apache Spark"}
+  - {name: Hadoop, cat: data_eng, aliases: [apache hadoop, hdfs, mapreduce], desc: "Hadoop distributed storage and processing"}
+  - {name: Apache Kafka, cat: data_eng, aliases: [kafka, kafka streams], desc: "Kafka event streaming platform"}
+  - {name: Apache Airflow, cat: data_eng, aliases: [airflow], desc: "Airflow workflow orchestration"}
+  - {name: Databricks, cat: data_eng, aliases: [], desc: "Databricks lakehouse platform"}
+  - {name: Snowflake, cat: data_eng, aliases: [], desc: "Snowflake cloud data warehouse"}
+  - {name: dbt, cat: data_eng, aliases: [data build tool], desc: "dbt data transformation tool"}
+  - {name: Hive, cat: data_eng, aliases: [apache hive, hiveql], desc: "Apache Hive SQL on Hadoop"}
+  - {name: Apache Flink, cat: data_eng, aliases: [flink], desc: "Flink stream processing"}
+  - {name: SSIS, cat: data_eng, aliases: [sql server integration services], desc: "SQL Server Integration Services ETL"}
+  - {name: Informatica, cat: data_eng, aliases: [informatica powercenter], desc: "Informatica data integration tool"}
+  - {name: Talend, cat: data_eng, aliases: [], desc: "Talend data integration tool"}
+  - {name: ETL, cat: data_eng, aliases: [extract transform load, etl processes, etl pipelines, elt, etl workflows], concept: true, desc: "Extract, transform and load data processes"}
+  - {name: Data Pipelines, cat: data_eng, aliases: [data pipeline], concept: true, desc: "Building automated data pipelines"}
+  - {name: Data Integration, cat: data_eng, aliases: [], concept: true, desc: "Combining data from different sources"}
+  - {name: Data Warehousing, cat: data_eng, aliases: [data warehouse, data warehouses, data warehousing], concept: true, desc: "Designing and managing data warehouses"}
+  - {name: Big Data, cat: data_eng, aliases: [big data technologies, big data solutions], concept: true, desc: "Processing very large datasets with distributed tools"}
+  - {name: Distributed Computing, cat: data_eng, aliases: [distributed systems, distributed processing], concept: true, desc: "Computation across multiple machines"}
+  - {name: Data Migration, cat: data_eng, aliases: [], concept: true, desc: "Moving data between systems"}
+  - {name: Data Modeling, cat: data_eng, aliases: [data modelling, data models, database schemas, schema design], concept: true, desc: "Designing data models and schemas"}
+  - {name: Data Architecture, cat: data_eng, aliases: [data architecture design], concept: true, desc: "Designing data systems and infrastructure"}
+  - {name: Data Quality, cat: data_eng, aliases: [data quality assessment, data quality assurance, data quality standards, data quality tools, data validation, data profiling], concept: true, desc: "Ensuring accuracy and consistency of data"}
+  - {name: Data Governance, cat: governance, aliases: [data governance principles], concept: true, desc: "Policies for managing data assets"}
+
+  # ------------------------------------------------------------------ AI & ML
+  - {name: Machine Learning, cat: ai_ml, aliases: [ml, machine learning algorithms, machine learning models], concept: true, desc: "Training predictive models from data"}
+  - {name: Deep Learning, cat: ai_ml, aliases: [deep neural networks, neural networks], concept: true, desc: "Neural network based machine learning"}
+  - {name: Natural Language Processing, cat: ai_ml, aliases: [nlp, text mining], concept: true, desc: "Processing and understanding human language text"}
+  - {name: Computer Vision, cat: ai_ml, aliases: [image recognition, image processing], concept: true, desc: "Analysing images and video with ML"}
+  - {name: Generative AI, cat: ai_ml, aliases: [genai, gen ai, generative artificial intelligence], concept: true, desc: "Models that generate text, images or code"}
+  - {name: Large Language Models, cat: ai_ml, aliases: [llm, llms, large language model], concept: true, desc: "Large language models such as GPT or Claude"}
+  - {name: Artificial Intelligence, cat: ai_ml, aliases: [ai, artificial intelligence], concept: true, desc: "Artificial intelligence systems"}
+  - {name: TensorFlow, cat: ai_ml, aliases: [tensorflow], desc: "TensorFlow deep learning library"}
+  - {name: PyTorch, cat: ai_ml, aliases: [], tokens: [torch], desc: "PyTorch deep learning library"}
+  - {name: Keras, cat: ai_ml, aliases: [], desc: "Keras deep learning API"}
+  - {name: scikit-learn, cat: ai_ml, aliases: [sklearn, scikit learn], desc: "scikit-learn machine learning library"}
+  - {name: Hugging Face, cat: ai_ml, aliases: [huggingface, transformers library], desc: "Hugging Face transformers and model hub"}
+  - {name: OpenCV, cat: ai_ml, aliases: [], desc: "OpenCV computer vision library"}
+  - {name: NLTK, cat: ai_ml, aliases: [], desc: "NLTK natural language toolkit"}
+  - {name: spaCy, cat: ai_ml, aliases: [spacy], desc: "spaCy NLP library"}
+  - {name: MXNet, cat: ai_ml, aliases: [apache mxnet], desc: "MXNet deep learning framework"}
+  - {name: Theano, cat: ai_ml, aliases: [], desc: "Theano numerical/deep learning library"}
+  - {name: Chainer, cat: ai_ml, aliases: [], desc: "Chainer deep learning framework"}
+  - {name: dlib, cat: ai_ml, aliases: [], desc: "dlib C++ ML toolkit"}
+  - {name: mlpack, cat: ai_ml, aliases: [], desc: "mlpack C++ ML library"}
+  - {name: mlr, cat: ai_ml, aliases: [], desc: "mlr machine learning in R"}
+  - {name: DataRobot, cat: ai_ml, aliases: [], desc: "DataRobot automated ML platform"}
+  - {name: IBM Watson, cat: ai_ml, aliases: [], tokens: [watson], desc: "IBM Watson AI services"}
+  - {name: Model Evaluation, cat: ai_ml, aliases: [model performance evaluation, evaluate model performance], concept: true, desc: "Measuring machine learning model performance"}
+  - {name: Model Deployment, cat: ai_ml, aliases: [mlops, model serving], concept: true, desc: "Deploying ML models to production"}
+  - {name: Predictive Modeling, cat: ai_ml, aliases: [predictive models, predictive modelling, predictive analytics], concept: true, desc: "Building models that predict outcomes"}
+
+  # ------------------------------------------------------------------ data science & analytics
+  - {name: Pandas, cat: data_sci, aliases: [pandas], desc: "pandas Python data analysis library"}
+  - {name: NumPy, cat: data_sci, aliases: [], desc: "NumPy numerical computing library"}
+  - {name: Matplotlib, cat: data_sci, aliases: [], desc: "Matplotlib plotting library"}
+  - {name: Seaborn, cat: data_sci, aliases: [], desc: "Seaborn statistical visualisation library"}
+  - {name: Plotly, cat: data_sci, aliases: [], desc: "Plotly interactive charts"}
+  - {name: Jupyter, cat: data_sci, aliases: [jupyter notebook, jupyter notebooks, jupyterlab], desc: "Jupyter notebooks"}
+  - {name: ggplot2, cat: data_sci, aliases: [ggplot], desc: "ggplot2 R plotting"}
+  - {name: Tidyverse, cat: data_sci, aliases: [], desc: "Tidyverse R packages"}
+  - {name: dplyr, cat: data_sci, aliases: [], desc: "dplyr R data manipulation"}
+  - {name: tidyr, cat: data_sci, aliases: [], desc: "tidyr R data tidying"}
+  - {name: R Shiny, cat: data_sci, aliases: [rshiny], tokens: [shiny], desc: "Shiny interactive R web apps"}
+  - {name: SPSS, cat: data_sci, aliases: [ibm spss], desc: "SPSS statistics software"}
+  - {name: Statistics, cat: data_sci, aliases: [statistical analysis, statistical modeling, statistical modelling, statistical techniques, statistics], concept: true, desc: "Statistical analysis and modelling"}
+  - {name: Data Analysis, cat: data_sci, aliases: [data analytics, data analysis and interpretation, analyze data], concept: true, desc: "Analysing data to find insights"}
+  - {name: Data Visualization, cat: data_sci, aliases: [data visualisation, data visualizations, visualization tools], concept: true, desc: "Presenting data with charts and dashboards"}
+  - {name: Data Cleaning, cat: data_sci, aliases: [data preprocessing, data cleansing, data wrangling, preprocess and clean data, data preprocessing and cleaning], concept: true, desc: "Preparing and cleaning raw data"}
+  - {name: A/B Testing, cat: data_sci, aliases: [ab testing, a b testing, split testing], concept: true, desc: "Controlled experiments comparing variants"}
+
+  # ------------------------------------------------------------------ BI & analyst tools
+  - {name: Tableau, cat: bi, aliases: [], desc: "Tableau BI visualisation tool"}
+  - {name: Power BI, cat: bi, aliases: [powerbi, microsoft power bi], desc: "Microsoft Power BI"}
+  - {name: Excel, cat: bi, aliases: [microsoft excel, ms excel, spreadsheet, spreadsheets], amb: [Excel], desc: "Microsoft Excel spreadsheets"}
+  - {name: Google Sheets, cat: bi, aliases: [], tokens: [sheets], desc: "Google Sheets spreadsheets"}
+  - {name: Looker, cat: bi, aliases: [looker studio], desc: "Looker BI platform"}
+  - {name: Qlik, cat: bi, aliases: [qlikview, qlik sense], desc: "Qlik BI tools"}
+  - {name: Alteryx, cat: bi, aliases: [], desc: "Alteryx analytics automation"}
+  - {name: SSRS, cat: bi, aliases: [sql server reporting services], desc: "SQL Server Reporting Services"}
+  - {name: DAX, cat: bi, aliases: [], desc: "DAX formula language for Power BI"}
+  - {name: Cognos, cat: bi, aliases: [ibm cognos], desc: "IBM Cognos BI"}
+  - {name: MicroStrategy, cat: bi, aliases: [], desc: "MicroStrategy BI"}
+  - {name: SAP, cat: bi, aliases: [sap erp, sap hana], desc: "SAP enterprise software"}
+  - {name: Splunk, cat: security, aliases: [], desc: "Splunk log analytics and SIEM"}
+  - {name: Microsoft Word, cat: collab, aliases: [ms word], tokens: [word], desc: "Microsoft Word"}
+  - {name: PowerPoint, cat: collab, aliases: [microsoft powerpoint, ms powerpoint], desc: "Microsoft PowerPoint"}
+  - {name: Outlook, cat: collab, aliases: [microsoft outlook], desc: "Microsoft Outlook"}
+  - {name: SharePoint, cat: collab, aliases: [microsoft sharepoint], desc: "Microsoft SharePoint"}
+  - {name: Visio, cat: collab, aliases: [microsoft visio], desc: "Microsoft Visio diagramming"}
+  - {name: Microsoft Access, cat: databases, aliases: [ms access, msaccess], desc: "Microsoft Access database"}
+  - {name: Business Intelligence, cat: bi, aliases: [business intelligence concepts, bi], concept: true, desc: "Business intelligence reporting and analysis"}
+  - {name: Reporting and Dashboards, cat: bi, aliases: [dashboards, dashboard, data reporting, database reporting], concept: true, desc: "Building reports and dashboards"}
+
+  # ------------------------------------------------------------------ databases
+  - {name: PostgreSQL, cat: databases, aliases: [postgres, postgre sql], desc: "PostgreSQL relational database"}
+  - {name: MySQL, cat: databases, aliases: [], desc: "MySQL relational database"}
+  - {name: SQL Server, cat: databases, aliases: [sqlserver, microsoft sql server, ms sql server, mssql], desc: "Microsoft SQL Server database"}
+  - {name: Oracle Database, cat: databases, aliases: [oracle, oracle db], desc: "Oracle relational database"}
+  - {name: MongoDB, cat: databases, aliases: [mongo], desc: "MongoDB document database"}
+  - {name: Cassandra, cat: databases, aliases: [apache cassandra], desc: "Cassandra wide-column NoSQL database"}
+  - {name: Redis, cat: databases, aliases: [], desc: "Redis in-memory data store"}
+  - {name: Elasticsearch, cat: databases, aliases: [elastic search], desc: "Elasticsearch search engine"}
+  - {name: DynamoDB, cat: databases, aliases: [amazon dynamodb], desc: "AWS DynamoDB NoSQL database"}
+  - {name: Db2, cat: databases, aliases: [ibm db2], desc: "IBM Db2 database"}
+  - {name: Neo4j, cat: databases, aliases: [], desc: "Neo4j graph database"}
+  - {name: MariaDB, cat: databases, aliases: [], desc: "MariaDB relational database"}
+  - {name: SQLite, cat: databases, aliases: [], desc: "SQLite embedded database"}
+  - {name: Couchbase, cat: databases, aliases: [], desc: "Couchbase NoSQL database"}
+  - {name: CouchDB, cat: databases, aliases: [apache couchdb], desc: "CouchDB document database"}
+  - {name: Firebase, cat: databases, aliases: [], desc: "Google Firebase backend platform"}
+  - {name: Firestore, cat: databases, aliases: [cloud firestore], desc: "Google Cloud Firestore"}
+  - {name: NoSQL, cat: databases, aliases: [no sql, nosql databases, non relational databases], concept: true, desc: "Non-relational databases"}
+  - {name: Relational Databases, cat: databases, aliases: [rdbms, relational database], concept: true, desc: "Relational database management systems"}
+  - {name: Database Management, cat: databases, aliases: [database management systems, database administration, dbms, database maintenance], concept: true, desc: "Administering and maintaining databases"}
+  - {name: Database Design, cat: databases, aliases: [database design and development, database development], concept: true, desc: "Designing database structures"}
+  - {name: Query Optimization, cat: databases, aliases: [database tuning, database tuning and optimization, sql query optimization, optimize queries, performance tuning], concept: true, desc: "Making database queries run faster"}
+  - {name: Stored Procedures, cat: databases, aliases: [stored procedure], concept: true, desc: "Server-side database procedures"}
+  - {name: Backup and Recovery, cat: databases, aliases: [backup and restore, backups, disaster recovery, disaster recovery planning], concept: true, desc: "Backing up systems and restoring after failure"}
+
+  # ------------------------------------------------------------------ cloud
+  - {name: AWS, cat: cloud, aliases: [amazon web services], desc: "Amazon Web Services cloud"}
+  - {name: Azure, cat: cloud, aliases: [microsoft azure], desc: "Microsoft Azure cloud"}
+  - {name: Google Cloud, cat: cloud, aliases: [gcp, google cloud platform], desc: "Google Cloud Platform"}
+  - {name: BigQuery, cat: cloud, aliases: [google bigquery], desc: "Google BigQuery data warehouse"}
+  - {name: Amazon Redshift, cat: cloud, aliases: [redshift], desc: "AWS Redshift data warehouse"}
+  - {name: Amazon Aurora, cat: cloud, aliases: [], tokens: [aurora], desc: "AWS Aurora database"}
+  - {name: IBM Cloud, cat: cloud, aliases: [], desc: "IBM Cloud"}
+  - {name: Oracle Cloud, cat: cloud, aliases: [oci, oracle cloud infrastructure], desc: "Oracle Cloud Infrastructure"}
+  - {name: DigitalOcean, cat: cloud, aliases: [digital ocean], desc: "DigitalOcean cloud"}
+  - {name: Heroku, cat: cloud, aliases: [], desc: "Heroku platform as a service"}
+  - {name: OVH, cat: cloud, aliases: [ovhcloud], desc: "OVHcloud"}
+  - {name: Linode, cat: cloud, aliases: [], desc: "Linode cloud"}
+  - {name: OpenStack, cat: cloud, aliases: [], desc: "OpenStack private cloud"}
+  - {name: Cloud Computing, cat: cloud, aliases: [cloud platforms, cloud computing platforms, cloud infrastructure, cloud based solutions, cloud solutions, cloud], concept: true, desc: "Using cloud platforms for infrastructure and services"}
+  - {name: Cloud Security, cat: security, aliases: [], concept: true, desc: "Securing cloud workloads"}
+  - {name: Cloud Migration, cat: cloud, aliases: [cloud migration strategies], concept: true, desc: "Moving systems to the cloud"}
+
+  # ------------------------------------------------------------------ devops & infrastructure
+  - {name: Docker, cat: devops, aliases: [], desc: "Docker containers"}
+  - {name: Kubernetes, cat: devops, aliases: [k8s], desc: "Kubernetes container orchestration"}
+  - {name: Containerization, cat: devops, aliases: [containers], concept: true, desc: "Packaging applications in containers"}
+  - {name: Terraform, cat: devops, aliases: [], desc: "Terraform infrastructure as code"}
+  - {name: Pulumi, cat: devops, aliases: [], desc: "Pulumi infrastructure as code"}
+  - {name: Ansible, cat: devops, aliases: [], desc: "Ansible configuration management"}
+  - {name: Chef, cat: devops, aliases: [chef infra], amb: [Chef], desc: "Chef configuration management"}
+  - {name: Puppet, cat: devops, aliases: [], amb: [Puppet], desc: "Puppet configuration management"}
+  - {name: Jenkins, cat: devops, aliases: [], desc: "Jenkins CI server"}
+  - {name: Git, cat: devops, aliases: [], desc: "Git version control"}
+  - {name: GitHub, cat: devops, aliases: [], desc: "GitHub code hosting"}
+  - {name: GitLab, cat: devops, aliases: [], desc: "GitLab DevOps platform"}
+  - {name: Bitbucket, cat: devops, aliases: [], desc: "Bitbucket code hosting"}
+  - {name: SVN, cat: devops, aliases: [subversion], desc: "Apache Subversion version control"}
+  - {name: AWS CodeCommit, cat: devops, aliases: [codecommit], desc: "AWS CodeCommit"}
+  - {name: Homebrew, cat: devops, aliases: [], desc: "Homebrew package manager"}
+  - {name: VMware, cat: devops, aliases: [vsphere], desc: "VMware virtualization"}
+  - {name: Hyper-V, cat: devops, aliases: [hyper v], desc: "Microsoft Hyper-V virtualization"}
+  - {name: Virtualization, cat: devops, aliases: [virtualization technologies, virtual machines], concept: true, desc: "Running virtual machines"}
+  - {name: CI/CD, cat: devops, aliases: [ci cd, continuous integration, continuous deployment, continuous delivery, continuous integration tools, ci cd pipelines, continuous integration and continuous testing, ci ct], concept: true, desc: "Continuous integration and deployment pipelines"}
+  - {name: Infrastructure as Code, cat: devops, aliases: [iac], concept: true, desc: "Managing infrastructure with code"}
+  - {name: Version Control, cat: devops, aliases: [source control], concept: true, desc: "Tracking code changes"}
+  - {name: Monitoring, cat: devops, aliases: [system monitoring, performance monitoring], concept: true, desc: "Monitoring systems and performance"}
+  - {name: Capacity Planning, cat: devops, aliases: [], concept: true, desc: "Planning infrastructure capacity"}
+  - {name: Storage Management, cat: devops, aliases: [], concept: true, desc: "Managing storage systems"}
+  - {name: Scripting, cat: devops, aliases: [scripting languages, automation and scripting], concept: true, desc: "Writing scripts to automate tasks"}
+  - {name: Unity, cat: se, aliases: [unity3d, unity engine], amb: [Unity], desc: "Unity game engine"}
+  - {name: Unreal Engine, cat: se, aliases: [unreal], desc: "Unreal game engine"}
+
+  # ------------------------------------------------------------------ security
+  - {name: Cybersecurity, cat: security, aliases: [cyber security, it security, information security, security management, cybersecurity knowledge], concept: true, desc: "Protecting systems from cyber threats"}
+  - {name: Network Security, cat: security, aliases: [network security protocols, network security protocols and technologies], concept: true, desc: "Securing computer networks"}
+  - {name: Penetration Testing, cat: security, aliases: [pen testing, pentesting, ethical hacking, vulnerability testing], concept: true, desc: "Simulated attacks to find vulnerabilities"}
+  - {name: Vulnerability Assessment, cat: security, aliases: [vulnerability scanning, vulnerability assessments], concept: true, desc: "Identifying security weaknesses"}
+  - {name: Intrusion Detection, cat: security, aliases: [intrusion detection and prevention, intrusion detection systems, ids ips], tokens: [ids, ips], concept: true, desc: "Detecting malicious network activity"}
+  - {name: Incident Response, cat: security, aliases: [security incident response, incident response and recovery], concept: true, desc: "Responding to security incidents"}
+  - {name: SIEM, cat: security, aliases: [security information and event management], desc: "Security information and event management tools"}
+  - {name: Firewalls, cat: security, aliases: [firewall, firewall administration], concept: true, desc: "Configuring network firewalls"}
+  - {name: Security Audits, cat: security, aliases: [security audit, security assessments, security assessment, database auditing], concept: true, desc: "Auditing security controls"}
+  - {name: Risk Assessment, cat: security, aliases: [risk management], concept: true, desc: "Assessing security and business risk"}
+  - {name: Threat Detection, cat: security, aliases: [threat analysis], concept: true, desc: "Identifying security threats"}
+  - {name: Log Analysis, cat: security, aliases: [], concept: true, desc: "Analysing system and security logs"}
+  - {name: Security Policies, cat: security, aliases: [security policy development, security policies and procedures, security policy development and enforcement], concept: true, desc: "Writing and enforcing security policy"}
+  - {name: Encryption, cat: security, aliases: [data encryption], concept: true, desc: "Encrypting data"}
+  - {name: Access Control, cat: security, aliases: [access controls], concept: true, desc: "Managing permissions and access"}
+  - {name: Authentication, cat: security, aliases: [user authentication, authentication systems], concept: true, desc: "Verifying user identity"}
+  - {name: OAuth, cat: security, aliases: [oauth2, oauth 2.0], desc: "OAuth authorization protocol"}
+  - {name: JWT, cat: security, aliases: [json web token, json web tokens], desc: "JSON Web Tokens"}
+  - {name: Security Protocols, cat: security, aliases: [], concept: true, desc: "Secure communication protocols"}
+  - {name: Security Operations, cat: security, aliases: [soc operations, security operations center, soc], concept: true, desc: "Security operations centre monitoring"}
+  - {name: Wireless Security, cat: security, aliases: [wireless security protocols], concept: true, desc: "Securing wireless networks"}
+  - {name: Kali Linux, cat: os, aliases: [kali], desc: "Kali Linux security distribution"}
+
+  # ------------------------------------------------------------------ testing & QA
+  - {name: Selenium, cat: testing, aliases: [], desc: "Selenium browser test automation"}
+  - {name: Appium, cat: testing, aliases: [], desc: "Appium mobile test automation"}
+  - {name: JMeter, cat: testing, aliases: [apache jmeter], desc: "JMeter load testing tool"}
+  - {name: Test Automation, cat: testing, aliases: [automated testing, test automation tools, test automation frameworks, automated test scripts, test automation frameworks and tools, test script development], concept: true, desc: "Automating software tests"}
+  - {name: Test Framework Development, cat: testing, aliases: [test framework development], concept: true, desc: "Building test frameworks"}
+  - {name: Manual Testing, cat: testing, aliases: [manual testing], concept: true, desc: "Testing software by hand"}
+  - {name: Regression Testing, cat: testing, aliases: [], concept: true, desc: "Re-testing after changes"}
+  - {name: Performance Testing, cat: testing, aliases: [performance testing methodologies, load testing, stress testing, load and stress testing, scalability testing], concept: true, desc: "Testing speed, load and scalability"}
+  - {name: Test Planning, cat: testing, aliases: [test plans, test planning and strategy, test strategy], concept: true, desc: "Planning test activities"}
+  - {name: Test Case Design, cat: testing, aliases: [test cases, test case development, test case design and execution, test scenarios], concept: true, desc: "Designing test cases"}
+  - {name: Defect Tracking, cat: testing, aliases: [bug tracking, defect reporting, bug tracking and reporting, defect reporting and tracking], concept: true, desc: "Tracking software defects"}
+  - {name: Quality Assurance, cat: testing, aliases: [qa, quality assurance processes, software quality assurance, quality control], concept: true, desc: "Ensuring software quality"}
+  - {name: Test Reporting, cat: testing, aliases: [test reports, test reporting], concept: true, desc: "Reporting test results"}
+  - {name: Test Data Management, cat: testing, aliases: [], concept: true, desc: "Creating and managing data for tests"}
+  - {name: Accessibility Testing, cat: testing, aliases: [accessibility testing tools], concept: true, desc: "Testing products for accessibility compliance"}
+  - {name: Unit Testing, cat: testing, aliases: [unit tests], concept: true, desc: "Testing individual code units"}
+  - {name: Software Testing, cat: testing, aliases: [testing methodologies, test execution], concept: true, desc: "Testing software for defects"}
+
+  # ------------------------------------------------------------------ UX/UI design
+  - {name: UX Design, cat: design, aliases: [user experience design, ux, user experience, user experience strategy, ux strategy, user centered design, user centric design, user centered design principles], concept: true, desc: "Designing user experiences"}
+  - {name: UI Design, cat: design, aliases: [user interface design, ui, user interface, ui design principles, user interface principles], concept: true, desc: "Designing user interfaces"}
+  - {name: Interaction Design, cat: design, aliases: [interaction design principles, micro interaction design], concept: true, desc: "Designing interactive behaviour"}
+  - {name: Wireframing and Prototyping, cat: design, aliases: [wireframing, prototyping, wireframes, prototypes, prototyping and wireframing], concept: true, desc: "Creating wireframes and prototypes"}
+  - {name: Usability Testing, cat: design, aliases: [usability evaluation, usability studies, usability assessments, user testing], concept: true, desc: "Testing designs with users"}
+  - {name: User Research, cat: design, aliases: [user research methods, user interviews], concept: true, desc: "Researching user needs and behaviour"}
+  - {name: Information Architecture, cat: design, aliases: [user flows], concept: true, desc: "Structuring content and navigation"}
+  - {name: User Journey Mapping, cat: design, aliases: [user journeys, journey mapping], concept: true, desc: "Mapping user journeys"}
+  - {name: Design Thinking, cat: design, aliases: [], concept: true, desc: "Human-centred design process"}
+  - {name: Visual Design, cat: design, aliases: [visual design and layout], concept: true, desc: "Visual layout and aesthetics"}
+  - {name: Graphic Design, cat: design, aliases: [graphic design tools, graphic design software], concept: true, desc: "Creating graphics"}
+  - {name: Typography, cat: design, aliases: [], concept: true, desc: "Arranging type"}
+  - {name: Color Theory, cat: design, aliases: [colour theory], concept: true, desc: "Using colour in design"}
+  - {name: Web Design, cat: design, aliases: [web design concepts, web design principles], concept: true, desc: "Designing websites"}
+  - {name: Figma, cat: design, aliases: [], desc: "Figma design tool"}
+  - {name: Sketch, cat: design, aliases: [], amb: [Sketch], desc: "Sketch design tool"}
+  - {name: Adobe XD, cat: design, aliases: [], desc: "Adobe XD design tool"}
+  - {name: Adobe Photoshop, cat: design, aliases: [photoshop], desc: "Adobe Photoshop"}
+  - {name: Adobe Illustrator, cat: design, aliases: [illustrator], desc: "Adobe Illustrator"}
+  - {name: Adobe Creative Suite, cat: design, aliases: [adobe creative cloud], desc: "Adobe Creative Suite"}
+  - {name: Animation, cat: design, aliases: [motion design], concept: true, desc: "UI animation"}
+  - {name: Multimedia Design, cat: design, aliases: [], concept: true, desc: "Designing multimedia content"}
+  - {name: eLearning Tools, cat: design, aliases: [e learning tools, elearning, e learning], concept: true, desc: "E-learning authoring tools"}
+  - {name: Instructional Design, cat: design, aliases: [], concept: true, desc: "Designing learning experiences"}
+
+  # ------------------------------------------------------------------ networking & systems
+  - {name: Network Administration, cat: networking, aliases: [network management, network configuration, network infrastructure], concept: true, desc: "Managing computer networks"}
+  - {name: Network Design, cat: networking, aliases: [network infrastructure design, network architecture], concept: true, desc: "Designing network infrastructure"}
+  - {name: Routing and Switching, cat: networking, aliases: [routing, switching], concept: true, desc: "Network routing and switching"}
+  - {name: TCP/IP, cat: networking, aliases: [tcp ip, tcp], desc: "TCP/IP networking protocols"}
+  - {name: Network Protocols, cat: networking, aliases: [], concept: true, desc: "Network communication protocols"}
+  - {name: Network Monitoring, cat: networking, aliases: [network monitoring tools, monitor network traffic], concept: true, desc: "Monitoring network health"}
+  - {name: Network Performance Analysis, cat: networking, aliases: [network performance], concept: true, desc: "Analysing network performance"}
+  - {name: Wireless Networking, cat: networking, aliases: [wireless networks, wireless network design, wireless network], concept: true, desc: "Designing wireless networks"}
+  - {name: Wi-Fi, cat: networking, aliases: [wifi, wi fi standards, wi fi], desc: "Wi-Fi wireless standards"}
+  - {name: RF Planning, cat: networking, aliases: [radio frequency planning, rf], concept: true, desc: "Radio-frequency planning"}
+  - {name: Wireshark, cat: networking, aliases: [], desc: "Wireshark packet analyser"}
+  - {name: Cisco Certification, cat: networking, aliases: [ccna, ccnp, cisco certifications], desc: "Cisco networking certifications"}
+  - {name: Juniper, cat: networking, aliases: [juniper certifications], desc: "Juniper networking"}
+  - {name: System Administration, cat: networking, aliases: [systems administration, system and server maintenance, server maintenance, server management], concept: true, desc: "Administering servers and systems"}
+  - {name: Active Directory, cat: networking, aliases: [], desc: "Microsoft Active Directory"}
+  - {name: Troubleshooting, cat: networking, aliases: [technical troubleshooting, troubleshooting and diagnostics, troubleshoot], concept: true, desc: "Diagnosing and fixing technical problems"}
+  - {name: IT Support, cat: networking, cs: [IT support, IT Support], aliases: [technical support, desktop support, remote desktop support, hardware and software support, help desk], concept: true, desc: "Supporting end users with IT issues"}
+  - {name: Ticketing Systems, cat: networking, aliases: [ticketing system], concept: true, desc: "IT service desk ticketing"}
+  - {name: IT Infrastructure, cat: networking, aliases: [], concept: true, desc: "Managing servers, networks and data centres"}
+
+  # ------------------------------------------------------------------ operating systems
+  - {name: Linux, cat: os, aliases: [], desc: "Linux operating system"}
+  - {name: Windows, cat: os, aliases: [microsoft windows, windows server], desc: "Microsoft Windows"}
+  - {name: macOS, cat: os, aliases: [mac os, os x], desc: "Apple macOS"}
+  - {name: Unix, cat: os, aliases: [], desc: "Unix operating systems"}
+  - {name: Ubuntu, cat: os, aliases: [], desc: "Ubuntu Linux"}
+  - {name: Red Hat Linux, cat: os, aliases: [redhat, red hat, rhel], desc: "Red Hat Enterprise Linux"}
+  - {name: CentOS, cat: os, aliases: [], desc: "CentOS Linux"}
+  - {name: Debian, cat: os, aliases: [], desc: "Debian Linux"}
+  - {name: Fedora, cat: os, aliases: [], desc: "Fedora Linux"}
+  - {name: SUSE, cat: os, aliases: [opensuse], desc: "SUSE Linux"}
+  - {name: Arch Linux, cat: os, aliases: [], tokens: [arch], desc: "Arch Linux"}
+  - {name: WSL, cat: os, aliases: [windows subsystem for linux], desc: "Windows Subsystem for Linux"}
+  - {name: Command Line, cat: os, aliases: [cli], tokens: [terminal], desc: "Command-line terminal usage"}
+  - {name: Operating Systems, cat: os, aliases: [operating system expertise, operating system], concept: true, desc: "Operating system administration"}
+
+  # ------------------------------------------------------------------ software engineering practices
+  - {name: API Development, cat: se, aliases: [api, apis, api design, api design and development, api knowledge, apis and web services integration, web services], concept: true, desc: "Designing and building APIs"}
+  - {name: REST APIs, cat: se, aliases: [restful apis, restful api, rest api, restful api knowledge], tokens: [rest], concept: true, desc: "RESTful web APIs"}
+  - {name: Object-Oriented Programming, cat: se, aliases: [object oriented design, object oriented programming, oop], concept: true, desc: "Object-oriented design and programming"}
+  - {name: Debugging, cat: se, aliases: [code debugging, debug], concept: true, desc: "Finding and fixing code defects"}
+  - {name: Code Review, cat: se, aliases: [], concept: true, desc: "Reviewing code changes"}
+  - {name: Software Development, cat: se, aliases: [software engineering], concept: true, desc: "Building software applications"}
+  - {name: Software Architecture, cat: se, aliases: [technical architecture, solution design, solution architecture], concept: true, desc: "Designing software system architecture"}
+  - {name: Enterprise Architecture, cat: se, aliases: [], concept: true, desc: "Organisation-wide IT architecture"}
+  - {name: Performance Optimization, cat: se, aliases: [performance profiling, performance tuning and optimization, application performance optimization], concept: true, desc: "Improving application performance"}
+  - {name: Scalability, cat: se, aliases: [], concept: true, desc: "Designing systems that scale"}
+  - {name: Technical Documentation, cat: se, aliases: [code documentation, api documentation, documentation], concept: true, desc: "Writing technical documentation"}
+  - {name: Agile, cat: se, aliases: [agile methodology, scrum, kanban], concept: true, desc: "Agile development methods"}
+
+  # ------------------------------------------------------------------ business analysis
+  - {name: Requirements Gathering, cat: ba, aliases: [requirement gathering, requirements analysis, gather requirements, requirements elicitation], concept: true, desc: "Collecting and analysing requirements"}
+  - {name: Business Process Modeling, cat: ba, aliases: [business process modeling, process modeling, business process analysis, business process models, workflow analysis], concept: true, desc: "Modelling and analysing business processes"}
+  - {name: Business Systems Analysis, cat: ba, aliases: [it systems analysis, systems analysis], concept: true, desc: "Analysing IT systems against business needs"}
+  - {name: EMR Systems, cat: ba, aliases: [electronic medical records, ehr], concept: true, desc: "Electronic medical record systems"}
+
+  # ------------------------------------------------------------------ collaboration & productivity
+  - {name: Jira, cat: collab, aliases: [], desc: "Jira issue tracking"}
+  - {name: Confluence, cat: collab, aliases: [], desc: "Confluence wiki"}
+  - {name: Atlassian, cat: collab, aliases: [], desc: "Atlassian tool suite"}
+  - {name: Notion, cat: collab, aliases: [notion.so], amb: [Notion], desc: "Notion workspace"}
+  - {name: Trello, cat: collab, aliases: [], desc: "Trello boards"}
+  - {name: Asana, cat: collab, aliases: [], desc: "Asana project management"}
+  - {name: Airtable, cat: collab, aliases: [], desc: "Airtable database spreadsheet"}
+  - {name: Smartsheet, cat: collab, aliases: [], desc: "Smartsheet work management"}
+  - {name: Monday.com, cat: collab, aliases: [], desc: "Monday.com work management"}
+  - {name: ClickUp, cat: collab, aliases: [], desc: "ClickUp project management"}
+  - {name: Workfront, cat: collab, aliases: [], desc: "Adobe Workfront"}
+  - {name: Wrike, cat: collab, aliases: [], desc: "Wrike project management"}
+  - {name: Microsoft Lists, cat: collab, aliases: [], desc: "Microsoft Lists"}
+  - {name: Slack, cat: collab, aliases: [], desc: "Slack messaging"}
+  - {name: Microsoft Teams, cat: collab, aliases: [ms teams], desc: "Microsoft Teams"}
+  - {name: Zoom, cat: collab, aliases: [], amb: [Zoom], desc: "Zoom video meetings"}
+  - {name: Webex, cat: collab, aliases: [], desc: "Cisco Webex"}
+  - {name: Google Chat, cat: collab, aliases: [], desc: "Google Chat"}
+  - {name: Mattermost, cat: collab, aliases: [], desc: "Mattermost messaging"}
+  - {name: Rocket.Chat, cat: collab, aliases: [rocketchat], desc: "Rocket.Chat messaging"}
+  - {name: RingCentral, cat: collab, aliases: [], desc: "RingCentral communications"}
+  - {name: Twilio, cat: collab, aliases: [], desc: "Twilio communications API"}
+
+  # ------------------------------------------------------------------ governance & compliance
+  - {name: GDPR, cat: governance, aliases: [general data protection regulation], desc: "EU data protection regulation"}
+  - {name: HIPAA, cat: governance, aliases: [hipaa regulations], desc: "US health data regulation"}
+  - {name: IT Governance, cat: governance, aliases: [it governance and compliance], concept: true, desc: "Governance of IT systems"}
+  - {name: Security Compliance, cat: governance, aliases: [audit and compliance, data protection regulations], concept: true, desc: "Meeting security and regulatory requirements"}
+  - {name: Data Privacy, cat: governance, aliases: [privacy regulations], concept: true, desc: "Protecting personal data"}
+  - {name: Data Security, cat: security, aliases: [database security, database security measures], concept: true, desc: "Protecting stored data"}

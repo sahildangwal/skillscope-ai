@@ -11,7 +11,7 @@ resume analysis and career recommendations.
 |---|---|---|
 | 1 | Audit of the original project ([docs/audit.md](docs/audit.md)) | ✅ |
 | 2 | Foundation: structure, config, PostgreSQL schema and migrations, FastAPI skeleton, tests | ✅ |
-| 3 | NLP: skill taxonomy, hybrid extraction, evaluation against the original method | ⏳ |
+| 3 | NLP: skill taxonomy, hybrid extraction, evaluation against the original method ([docs/nlp.md](docs/nlp.md)) | ✅ |
 | 4 | Data engineering: ingestion, validation, ETL | ⏳ |
 | 5 | Embeddings and vector index | ⏳ |
 | 6 | RAG assistant | ⏳ |
@@ -23,6 +23,15 @@ resume analysis and career recommendations.
 | 12 | Streamlit frontend | ⏳ |
 | 13 | Evaluation centre | ⏳ |
 | 14 | Docker deployment | ⏳ |
+
+## Datasets
+
+| Source | Rows | Period | Notes |
+|---|---|---|---|
+| [Kaggle Job Description Dataset](https://www.kaggle.com/datasets/ravindrasinghrana/job-description-dataset) (original project) | 1,615,940 | Sep 2021 – Sep 2023 | Synthetic: 376 fixed role texts, no time signal |
+| [lukebarousse/data_jobs](https://huggingface.co/datasets/lukebarousse/data_jobs) (Apache-2.0) | 785,741 | Jan – Dec 2023 | Real postings for data and tech roles with extracted skills; no description text |
+
+See `data/raw/README.md` for where to place the files.
 
 ## Important: about the original dataset
 
@@ -37,7 +46,10 @@ Requirements: Python 3.12 and PostgreSQL 15 or newer.
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
+pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu   # CPU-only machines
 pip install -r requirements-dev.txt
+python -m spacy download en_core_web_sm
+python -m nltk.downloader stopwords
 cp .env.example .env          # then set your database credentials
 ```
 
@@ -54,6 +66,7 @@ CREATE DATABASE skillscope_test OWNER skillscope;
 alembic upgrade head                  # create the schema
 uvicorn backend.main:app --reload     # API docs: http://localhost:8000/docs
 pytest                                # test suite (uses skillscope_test)
+python -m backend.evaluation.nlp_evaluation   # skill extraction evaluation -> docs/evaluation/
 ```
 
 ## Project layout

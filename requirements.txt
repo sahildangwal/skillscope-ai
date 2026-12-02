@@ -15,3 +15,13 @@ psycopg[binary]==3.3.9
 # Data
 pandas==3.1.2
 numpy==2.5.5
+pyyaml==6.0.4
+
+# NLP
+spacy==3.8.18
+nltk==3.10.4
+scikit-learn==1.9.1
+# Embeddings. On CPU-only machines install torch from the CPU index first to avoid
+# ~4 GB of CUDA packages:  pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+sentence-transformers==6.3.0

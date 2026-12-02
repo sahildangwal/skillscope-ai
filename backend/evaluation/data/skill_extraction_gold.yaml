@@ -1,0 +1,361 @@
+# Gold standard for skill extraction evaluation (v1).
+#
+# Corpus: the 79 distinct role texts in the original project's IT subset
+# (Kaggle "Job Description Dataset", 32 IT job titles). Text is not copied here;
+# it is reloaded from the dataset by role name.
+#
+# Fields per role
+#   split         dev (used for development and threshold tuning) or test (held out).
+#                 Deterministic: sha256(role) % 5 < 2  ->  test.
+#   skills_field  skills stated in the `skills` column (the only column the
+#                 original notebook analysed).
+#   other_fields  ADDITIONAL skills stated only in `Job Description` / `Responsibilities`.
+#                 Full-text gold = skills_field ∪ other_fields.
+#
+# Labels are canonical taxonomy names. Test-split labels may name skills that are
+# NOT in the taxonomy (taxonomy changes were only allowed from dev examples);
+# those count as misses.
+#
+# Annotation guidelines
+#   INCLUDE  named technologies (languages, frameworks, libraries, databases, cloud,
+#            tools, standards, protocols, certifications) and explicitly named
+#            technical methods/practices (e.g. ETL, penetration testing, usability
+#            testing, data modeling, CI/CD, troubleshooting, technical documentation).
+#            A technology qualifier counts ("Java web frameworks" -> Java).
+#   EXCLUDE  soft skills (communication, collaboration, problem-solving, attention to
+#            detail), general management (leadership, budgeting, vendor/project
+#            management, strategy, process improvement), domain knowledge
+#            (healthcare industry knowledge), and vague phrases ("security best
+#            practices", "technical knowledge", "optimize performance").
+#            In descriptions/responsibilities, building UIs ("develop user
+#            interfaces") is not UI Design; designing them is.
+#
+# Provenance: labels drafted by the AI assistant that also wrote the taxonomy and
+# extractor (a known source of bias, mitigated by the dev/test split).
+# Corrections: during development (dev split only) two labels were added where the
+# stated qualifier rule had been missed: "frontend frameworks" -> Front-End Development
+# (Frontend Developer, Frontend Web Developer); and "troubleshooting issues" ->
+# Troubleshooting (Database Administrator), per the troubleshooting rule.
+#
+# Status: PENDING HUMAN REVIEW. Results based on this file must say so until reviewed.
+
+version: 1
+review_status: pending_human_review
+
+roles:
+  - role: API Developer
+    split: dev
+    skills_field: [API Development, REST APIs, Security Protocols, OAuth, JWT]
+    other_fields: [Technical Documentation]
+  - role: Accessibility Developer
+    split: dev
+    skills_field: [Web Accessibility, WCAG, Assistive Technologies, Accessibility Testing, HTML, CSS, ARIA, UX Design, Usability Testing]
+    other_fields: []
+  - role: Automation Test Engineer
+    split: dev
+    skills_field: [Test Automation, Test Framework Development, CI/CD, Scripting, Python, Test Reporting, Code Review]
+    other_fields: [Selenium, Appium]
+  - role: Automation Tester
+    split: dev
+    skills_field: [Test Automation, Selenium, Appium, Scripting, Python, Java, Test Framework Development, CI/CD, Test Data Management]
+    other_fields: [Regression Testing]
+  - role: Backend Developer
+    split: test
+    skills_field: [Back-End Development, Java, Python, Node.js, Ruby, API Development, Database Management, SQL, NoSQL, System Administration, Express, Django]
+    other_fields: [Data Security]
+  - role: Backend Web Developer
+    split: test
+    skills_field: [Back-End Development, Node.js, Python, Database Management, SQL, MongoDB]
+    other_fields: [API Development, REST APIs]
+  - role: Big Data Engineer
+    split: test
+    skills_field: [Big Data, Hadoop, Apache Spark, Data Analysis, Distributed Computing]
+    other_fields: []
+  - role: Business Intelligence Analyst
+    split: dev
+    skills_field: [Data Analysis, Data Visualization, Tableau, Power BI, SQL, Business Intelligence, Data Modeling, Reporting and Dashboards]
+    other_fields: []
+  - role: Business Systems Analyst
+    split: test
+    skills_field: [Business Systems Analysis, Requirements Gathering]
+    other_fields: [Business Process Modeling]
+  - role: Cloud Architect
+    split: dev
+    skills_field: [Cloud Computing, AWS, Azure, Cloud Security, Containerization, Docker, Kubernetes]
+    other_fields: [Cloud Migration]
+  - role: Content Writer
+    split: test
+    skills_field: [SEO]
+    other_fields: []
+  - role: Cybersecurity Analyst
+    split: dev
+    skills_field: [Cybersecurity, Security Audits, Intrusion Detection, SIEM, Incident Response, Vulnerability Assessment]
+    other_fields: [Network Monitoring]
+  - role: Data Architect
+    split: test
+    skills_field: [Data Architecture, Database Management, Data Modeling]
+    other_fields: [Data Security]
+  - role: Data Business Analyst
+    split: test
+    skills_field: [Data Analysis, Data Modeling, Data Visualization, SQL, Tableau]
+    other_fields: [Metadata Management]
+  - role: Data Engineer
+    split: dev
+    skills_field: [Data Integration, ETL, Big Data, Hadoop, Apache Spark, Database Management, Data Warehousing]
+    other_fields: [Data Pipelines]
+  - role: Data Quality Analyst
+    split: dev
+    skills_field: [Data Quality, Informatica, Talend, Data Governance, SQL, Data Analysis]
+    other_fields: []
+  - role: Data Scientist
+    split: dev
+    skills_field: [Machine Learning, scikit-learn, TensorFlow, PyTorch, Statistics, Data Cleaning, Big Data, Hadoop, Apache Spark, Data Visualization, Python, R]
+    other_fields: [Data Analysis, Predictive Modeling, A/B Testing]
+  - role: Database Administrator
+    split: dev
+    skills_field: [Database Management, MySQL, Oracle Database, SQL Server, Data Security, Query Optimization, Backup and Recovery]
+    other_fields: [Access Control, Troubleshooting]
+  - role: Database Analyst
+    split: dev
+    skills_field: [Data Analysis, Reporting and Dashboards, Data Visualization, SQL, Data Quality]
+    other_fields: [Query Optimization, Troubleshooting]
+  - role: Database Developer
+    split: test
+    skills_field: [Database Design, SQL, Data Modeling, Java, Python, Data Security, Data Privacy]
+    other_fields: [Backup and Recovery]
+  - role: Database Security Specialist
+    split: dev
+    skills_field: [Data Security, Encryption, Access Control, Security Compliance, Vulnerability Assessment, Security Audits, Monitoring]
+    other_fields: []
+  - role: Desktop Support Technician
+    split: test
+    skills_field: [Troubleshooting, IT Support, Operating Systems, Windows, macOS]
+    other_fields: [IT Asset Management]
+  - role: DevOps Engineer
+    split: test
+    skills_field: [Scripting, Python, Bash, CI/CD, Containerization, Docker, Kubernetes, Infrastructure as Code, Terraform, Ansible, Cloud Computing, AWS, Azure, Google Cloud, Monitoring, Troubleshooting]
+    other_fields: []
+  - role: Documentation Specialist
+    split: test
+    skills_field: []
+    other_fields: [Technical Documentation]
+  - role: E-commerce Web Designer
+    split: test
+    skills_field: [Web Design, UX Design, UI Design, Shopping Cart Integration, Payment Gateway Integration, Responsive Design, E-commerce Platforms]
+    other_fields: [Conversion Rate Optimization]
+  - role: ETL Developer
+    split: dev
+    skills_field: [ETL, Data Integration, SQL, Scripting]
+    other_fields: [Data Warehousing, Data Pipelines, Data Quality]
+  - role: Enterprise Architect
+    split: dev
+    skills_field: [Enterprise Architecture, IT Governance]
+    other_fields: [IT Infrastructure]
+  - role: Front-End Developer
+    split: dev
+    skills_field: [Front-End Development, HTML, CSS, JavaScript, Responsive Design, Web Performance Optimization, Cross-Browser Compatibility]
+    other_fields: []
+  - role: Frontend Developer
+    split: dev
+    skills_field: [HTML, CSS, JavaScript, React, Angular, Vue.js, Front-End Development, Responsive Design, Cross-Browser Compatibility, Version Control, Git, Web Performance Optimization]
+    other_fields: [UI Design]
+  - role: Frontend Web Designer
+    split: test
+    skills_field: [Front-End Development, HTML, CSS, Responsive Design, UI Design, Adobe Creative Suite]
+    other_fields: [JavaScript, Cross-Browser Compatibility, Web Performance Optimization]
+  - role: Frontend Web Developer
+    split: dev
+    skills_field: [HTML, CSS, JavaScript, React, Angular, Front-End Development, UX Design]
+    other_fields: [UI Design, Cross-Browser Compatibility, Responsive Design]
+  - role: Full-Stack Developer
+    split: test
+    skills_field: [Full-Stack Development, Database Integration, API Development]
+    other_fields: [Web Development, Database Design, Troubleshooting, Debugging]
+  - role: Healthcare Business Analyst
+    split: dev
+    skills_field: [Data Analysis, HIPAA, EMR Systems]
+    other_fields: []
+  - role: Help Desk Support Specialist
+    split: dev
+    skills_field: [Troubleshooting, Ticketing Systems]
+    other_fields: [IT Support]
+  - role: IT Analyst
+    split: test
+    skills_field: [Business Systems Analysis, Troubleshooting, IT Support, Technical Documentation]
+    other_fields: [Requirements Gathering]
+  - role: IT Business Analyst
+    split: test
+    skills_field: [Business Process Modeling, Requirements Gathering, Data Analysis]
+    other_fields: []
+  - role: IT Director
+    split: dev
+    skills_field: [IT Governance, Cybersecurity, Risk Assessment, Cloud Computing, Network Administration]
+    other_fields: []
+  - role: IT Support Specialist
+    split: test
+    skills_field: [Troubleshooting, IT Support]
+    other_fields: [IT Infrastructure, Technical Documentation]
+  - role: IT Systems Administrator
+    split: test
+    skills_field: [Network Administration, System Administration, Cybersecurity, Backup and Recovery]
+    other_fields: [IT Infrastructure, Monitoring]
+  - role: Infrastructure Manager
+    split: test
+    skills_field: [Network Administration, System Administration, Virtualization, VMware, Hyper-V, Storage Management, Cybersecurity, Backup and Recovery, Capacity Planning, Monitoring, Troubleshooting, Cloud Computing, AWS, Azure]
+    other_fields: [IT Infrastructure]
+  - role: Instructional Designer
+    split: dev
+    skills_field: [Instructional Design, eLearning Tools, Multimedia Design]
+    other_fields: []
+  - role: Interaction Designer
+    split: dev
+    skills_field: [Interaction Design, Wireframing and Prototyping, Animation]
+    other_fields: [UX Design]
+  - role: Java Backend Developer
+    split: test
+    skills_field: [Back-End Development, REST APIs, Database Integration, Java, Java EE, Performance Optimization, Version Control, Git]
+    other_fields: [API Development, Authentication]
+  - role: Java Software Engineer
+    split: dev
+    skills_field: [Java, Spring, Object-Oriented Programming, Debugging, Software Development]
+    other_fields: []
+  - role: Java Web Application Developer
+    split: test
+    skills_field: [Web Development, Java, Java Servlets and JSP, Authentication, Security Protocols, Technical Documentation]
+    other_fields: [Database Integration]
+  - role: JavaScript Developer
+    split: dev
+    skills_field: [JavaScript, Front-End Development, React, Angular, DOM Manipulation, AJAX, Debugging, Troubleshooting]
+    other_fields: [Responsive Design, Cross-Browser Compatibility]
+  - role: Machine Learning Engineer
+    split: test
+    skills_field: [Machine Learning, Python, Data Cleaning, Deep Learning, Model Evaluation]
+    other_fields: [Model Deployment, Data Analysis]
+  - role: Mobile App Developer
+    split: dev
+    skills_field: [Mobile App Development, Java, Swift, Kotlin, Cross-Platform Mobile Development, React Native, Flutter, API Development, Debugging, Troubleshooting]
+    other_fields: [iOS Development, Android Development]
+  - role: Network Administrator
+    split: dev
+    skills_field: [Network Administration, Troubleshooting, Network Security, Cisco Certification]
+    other_fields: [Network Monitoring]
+  - role: Network Engineer
+    split: test
+    skills_field: [Network Design, Routing and Switching, Network Protocols, TCP/IP, Cisco Certification, Juniper, Troubleshooting, Security Protocols, Wireless Networking, Network Monitoring]
+    other_fields: [Network Administration]
+  - role: Network Performance Analyst
+    split: dev
+    skills_field: [Network Performance Analysis, Network Monitoring, Wireshark, Troubleshooting, Capacity Planning, Data Analysis, Network Protocols]
+    other_fields: []
+  - role: Network Security Analyst
+    split: test
+    skills_field: [Network Security, Intrusion Detection, Incident Response, Firewalls, Vulnerability Assessment, Security Policies, Log Analysis, Penetration Testing]
+    other_fields: [Network Monitoring]
+  - role: Network Security Engineer
+    split: dev
+    skills_field: [Network Security, Firewalls, Intrusion Detection, Vulnerability Assessment, Penetration Testing, Security Policies, Incident Response]
+    other_fields: [Network Monitoring, Security Audits]
+  - role: NoSQL Database Engineer
+    split: dev
+    skills_field: [NoSQL, MongoDB, Cassandra, Data Modeling, Data Migration, Query Optimization, Scalability, Distributed Computing]
+    other_fields: []
+  - role: Performance Tester
+    split: dev
+    skills_field: [Performance Testing, JMeter, Test Automation, Performance Optimization]
+    other_fields: []
+  - role: Performance Testing Specialist
+    split: test
+    skills_field: [Performance Testing, Test Case Design, Monitoring, Benchmarking]
+    other_fields: [Test Reporting]
+  - role: QA Manager
+    split: dev
+    skills_field: [Quality Assurance]
+    other_fields: [Test Planning]
+  - role: QA Tester
+    split: test
+    skills_field: [Test Planning, Test Case Design, Defect Tracking, Test Automation, Selenium, Appium, Regression Testing]
+    other_fields: []
+  - role: Quality Assurance Analyst
+    split: test
+    skills_field: [Quality Assurance, Software Testing, Manual Testing, Test Automation, Defect Tracking, Test Case Design, Regression Testing]
+    other_fields: [Test Planning]
+  - role: Quality Assurance Manager
+    split: dev
+    skills_field: [Quality Assurance]
+    other_fields: []
+  - role: SQL Database Developer
+    split: test
+    skills_field: [SQL, Database Design, Query Optimization, Data Modeling, Database Management]
+    other_fields: [Relational Databases, Stored Procedures, Troubleshooting]
+  - role: Security Consultant
+    split: test
+    skills_field: [Cybersecurity, Risk Assessment, Security Audits, Security Policies, Penetration Testing]
+    other_fields: [Vulnerability Assessment]
+  - role: Security Operations Center (SOC) Analyst
+    split: test
+    skills_field: [Security Operations, Incident Response, Threat Detection, Log Analysis, Intrusion Detection]
+    other_fields: [Security Protocols, Technical Documentation]
+  - role: Server Developer
+    split: dev
+    skills_field: [Back-End Development, Java, Python, Database Management, API Development]
+    other_fields: []
+  - role: Software QA Tester
+    split: dev
+    skills_field: [Quality Assurance, Test Planning, Test Case Design, Software Testing, Defect Tracking, Test Automation, Selenium]
+    other_fields: [Manual Testing]
+  - role: Solution Architect
+    split: test
+    skills_field: [Software Architecture, Cloud Computing, Software Development]
+    other_fields: [Requirements Gathering]
+  - role: System Administrator
+    split: dev
+    skills_field: [System Administration, Network Administration, Troubleshooting, Cybersecurity, Backup and Recovery]
+    other_fields: [Monitoring]
+  - role: Systems Administrator
+    split: dev
+    skills_field: [System Administration, Active Directory, Backup and Recovery, Cloud Computing, AWS, Azure, Troubleshooting, Cybersecurity]
+    other_fields: [IT Infrastructure, IT Support]
+  - role: Test Automation Engineer
+    split: test
+    skills_field: [Test Automation, Scripting, Python, Java, CI/CD, Test Environment Management]
+    other_fields: [Regression Testing, Performance Testing]
+  - role: UI/UX Developer
+    split: dev
+    skills_field: [UI Design, UX Design, Web Design, Wireframing and Prototyping, Front-End Development, HTML, CSS, JavaScript, Interaction Design, Usability Testing, Responsive Design]
+    other_fields: []
+  - role: UI/UX Front-End Developer
+    split: test
+    skills_field: [UI Design, UX Design, Front-End Development, Wireframing and Prototyping, User Research, Web Accessibility, Responsive Design]
+    other_fields: [Usability Testing]
+  - role: UX Strategist
+    split: dev
+    skills_field: [UX Design, User Journey Mapping, Design Thinking]
+    other_fields: [User Research, Usability Testing]
+  - role: UX/UI Designer
+    split: dev
+    skills_field: [UX Design, UI Design, Wireframing and Prototyping, Usability Testing, Sketch, Figma]
+    other_fields: []
+  - role: Usability Analyst
+    split: test
+    skills_field: [Usability Testing]
+    other_fields: []
+  - role: User Experience Designer
+    split: test
+    skills_field: [UX Design, UI Design, Sketch, Adobe XD, Wireframing and Prototyping, Usability Testing, User Research, Information Architecture]
+    other_fields: []
+  - role: User Interface Designer
+    split: dev
+    skills_field: [UI Design, Graphic Design, Adobe Photoshop, Adobe Illustrator, Typography, Color Theory, Visual Design, Responsive Design]
+    other_fields: []
+  - role: User Researcher
+    split: test
+    skills_field: [User Research, Usability Testing, Data Analysis]
+    other_fields: []
+  - role: Web Designer
+    split: test
+    skills_field: [Web Design, Graphic Design, Adobe Creative Suite, HTML, CSS, Responsive Design, UI Design, Typography, Color Theory]
+    other_fields: [Visual Design]
+  - role: Wireless Network Engineer
+    split: test
+    skills_field: [Wireless Networking, Wi-Fi, RF Planning, Wireless Security, Troubleshooting]
+    other_fields: []
