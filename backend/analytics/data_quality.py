@@ -39,6 +39,10 @@ def collect() -> dict:
             no_skill = conn.execute(
                 """SELECT count(*) FROM job_postings p WHERE p.source_id = %s AND NOT EXISTS
                    (SELECT 1 FROM document_skills ds WHERE ds.document_id = p.document_id)""", (sid,)).fetchone()[0]
+            no_skill_it = conn.execute(
+                """SELECT count(*) FROM job_postings p WHERE p.source_id = %s AND p.is_it_original
+                   AND NOT EXISTS (SELECT 1 FROM document_skills ds WHERE ds.document_id = p.document_id)""",
+                (sid,)).fetchone()[0]
             methods = dict(conn.execute(
                 """SELECT ds.method, count(*) FROM document_skills ds
                    WHERE ds.document_id IN (SELECT DISTINCT document_id FROM job_postings WHERE source_id = %s)
@@ -54,7 +58,8 @@ def collect() -> dict:
                 "postings": post[0], "distinct_texts": post[1], "roles": post[2],
                 "date_min": str(post[3]), "date_max": str(post[4]), "missing_date": post[5],
                 "original_it_subset": post[6], "distinct_skills_found": skills[0],
-                "postings_without_skills": no_skill, "skill_rows_by_method": methods,
+                "postings_without_skills": no_skill, "it_subset_without_skills": no_skill_it,
+                "skill_rows_by_method": methods,
                 "postings_per_month": dict(months),
             }
     return out
@@ -84,6 +89,10 @@ def write_report(d: dict) -> None:
             f"| Distinct canonical skills found | {s['distinct_skills_found']:,} |",
             f"| Postings with no recognised skill | {s['postings_without_skills']:,} "
             f"({s['postings_without_skills'] / max(s['postings'], 1):.1%}) |",
+            *([f"| …of which in the IT subset | {s['it_subset_without_skills']:,} of "
+               f"{s['original_it_subset']:,} ({s['it_subset_without_skills'] / s['original_it_subset']:.1%}). "
+               "The rest are non-technical roles; the taxonomy covers technology skills only |"]
+              if s["original_it_subset"] else []),
             f"| Skill rows by extraction method | "
             + ", ".join(f"{m}: {n:,}" for m, n in s['skill_rows_by_method'].items()) + " |",
             "",

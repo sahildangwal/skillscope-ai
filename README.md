@@ -12,7 +12,7 @@ resume analysis and career recommendations.
 | 1 | Audit of the original project ([docs/audit.md](docs/audit.md)) | ✅ |
 | 2 | Foundation: structure, config, PostgreSQL schema and migrations, FastAPI skeleton, tests | ✅ |
 | 3 | NLP: skill taxonomy, hybrid extraction, evaluation against the original method ([docs/nlp.md](docs/nlp.md)) | ✅ |
-| 4 | Data engineering: ingestion, validation, ETL ([docs/data_engineering.md](docs/data_engineering.md)) | ✅ |
+| 4 | Data engineering: ingestion, validation, ETL ([docs/data_engineering.md](docs/data_engineering.md), [docs/data_quality.md](docs/data_quality.md)) | ✅ |
 | 5 | Embeddings and vector index | ⏳ |
 | 6 | RAG assistant | ⏳ |
 | 7 | NL2SQL | ⏳ |
