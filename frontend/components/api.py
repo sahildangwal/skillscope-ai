@@ -1,0 +1,45 @@
+"""HTTP client for the SkillScope API. The frontend never touches the database
+or any credentials; it only calls the FastAPI backend."""
+
+from __future__ import annotations
+
+import os
+from typing import Any
+
+import httpx
+import streamlit as st
+
+API_URL = os.environ.get("SKILLSCOPE_API_URL", "http://localhost:8000").rstrip("/")
+
+
+class ApiError(RuntimeError):
+    pass
+
+
+def _clean(params: dict[str, Any] | None) -> dict[str, Any]:
+    return {k: v for k, v in (params or {}).items() if v not in (None, False, "", [])}
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def get(path: str, params: dict[str, Any] | None = None) -> Any:
+    try:
+        r = httpx.get(f"{API_URL}{path}", params=_clean(params), timeout=60)
+    except httpx.HTTPError as exc:
+        raise ApiError(f"Cannot reach the API at {API_URL} ({exc.__class__.__name__}). "
+                       "Start it with: uvicorn backend.main:app") from None
+    if r.status_code >= 400:
+        try:
+            detail = r.json().get("detail")
+        except ValueError:
+            detail = r.text[:200]
+        raise ApiError(f"API error {r.status_code}: {detail}")
+    return r.json()
+
+
+def safe_get(path: str, params: dict[str, Any] | None = None) -> Any | None:
+    """Like ``get`` but shows the error in the page and returns None."""
+    try:
+        return get(path, params)
+    except ApiError as exc:
+        st.error(str(exc))
+        return None

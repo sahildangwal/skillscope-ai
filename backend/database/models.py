@@ -169,6 +169,9 @@ class JobPosting(Base):
         Index(None, "role_id"),
         Index(None, "document_id"),
         Index(None, "source_id", "is_it_original"),
+        # Covering index for the analytical "postings per document" aggregation.
+        Index("ix_job_postings_analytics", "source_id", "role_id", "document_id",
+              postgresql_include=["is_it_original", "posted_date"]),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
@@ -270,6 +273,18 @@ class DocumentSkill(Base):
     evidence: Mapped[str | None] = mapped_column(Text)  # matched span, for citations
 
 
+class DocumentSkillSet(Base):
+    """Distinct (document, skill) pairs regardless of extraction method.
+    Derived from document_skills during aggregation; used by analytics joins."""
+
+    __tablename__ = "document_skill_set"
+    __table_args__ = (Index(None, "skill_id"),)
+
+    document_id: Mapped[int] = mapped_column(
+        ForeignKey("job_documents.id", ondelete="CASCADE"), primary_key=True)
+    skill_id: Mapped[int] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
+
+
 class SkillCooccurrence(Base):
     __tablename__ = "skill_cooccurrences"
     __table_args__ = (
@@ -307,6 +322,10 @@ class MonthlySkillStat(Base):
     role_id: Mapped[int | None] = mapped_column(ForeignKey("job_roles.id"))
     posting_count: Mapped[int] = mapped_column(BigInteger)
     total_postings: Mapped[int] = mapped_column(BigInteger)
+    # Denominator restricted to postings that list at least one recognised skill.
+    # For sources whose provider sometimes omits skills, shares against this are
+    # not distorted by changes in how often skills are listed.
+    total_postings_with_skills: Mapped[int | None] = mapped_column(BigInteger)
     computed_at: Mapped[datetime] = _created_at()
 
 

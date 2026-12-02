@@ -78,6 +78,9 @@ def _process(source: str, path, run_id: int) -> None:
         sync_taxonomy()
         extract_pending()
         compute_all()
+        from backend.api.cache import clear_all
+
+        clear_all()  # analytics results are stale after new data
     except Exception:  # recorded on the run by ingest_file; log the rest
         logger.exception("Background ingestion for run %s failed", run_id)
 

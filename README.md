@@ -20,9 +20,17 @@ resume analysis and career recommendations.
 | 9 | Forecasting | ⏳ |
 | 10 | Knowledge graph | ⏳ |
 | 11 | Recommendations | ⏳ |
-| 12 | Streamlit frontend | ⏳ |
+| 12 | Streamlit frontend: analytics, trends, roles, evidence search and evaluation pages done; AI-tool pages are labelled *planned* until their phases are built | 🟡 partial |
 | 13 | Evaluation centre | ⏳ |
 | 14 | Docker deployment | ⏳ |
+
+## Screenshots
+
+| Executive Overview | Skill Trends |
+|---|---|
+| ![Overview](docs/screenshots/overview.png) | ![Trends](docs/screenshots/trends.png) |
+| **Role comparison** | **Evidence search** |
+| ![Roles](docs/screenshots/roles_compare.png) | ![Evidence](docs/screenshots/evidence.png) |
 
 ## Datasets
 
@@ -67,6 +75,7 @@ alembic upgrade head                  # create the schema
 python -m backend.ingestion.pipeline all   # load both datasets, extract skills, aggregate (~10 min)
 python -m backend.embeddings.indexing all  # passages, embeddings, FAISS + BM25 indexes (~15-20 min on CPU)
 uvicorn backend.main:app --reload     # API docs: http://localhost:8000/docs
+streamlit run frontend/app.py         # dashboard: http://localhost:8501 (needs the API running)
 pytest                                # test suite (uses skillscope_test)
 python -m backend.evaluation.nlp_evaluation   # skill extraction evaluation -> docs/evaluation/
 ```
@@ -80,6 +89,9 @@ backend/            FastAPI app, configuration, database models and migrations
   analytics/        SQL aggregations (monthly skill stats, co-occurrence), data-quality report
   embeddings/       passage building, resumable batch embedding, index build CLI
   vector_store/     FAISS vector store and BM25 keyword index
+frontend/           Streamlit dashboard (calls the API only; never the database)
+  components/       theme (validated colour palette), API client, chart and UI components
+  views/            one file per page
   evaluation/       gold data, evaluation scripts and measured results
 notebooks/          original_analysis.ipynb: the original notebook, unchanged
 docs/               audit and methodology documentation

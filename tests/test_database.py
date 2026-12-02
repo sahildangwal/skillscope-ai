@@ -23,6 +23,10 @@ EXPECTED_TABLES = {
 @pytest.fixture
 def session(migrated_db):
     engine = create_engine(migrated_db)
+    with engine.begin() as conn:  # start from empty tables, whatever ran before
+        conn.execute(text("""TRUNCATE data_sources, ingestion_runs, job_roles, job_documents, job_postings,
+                             skill_categories, skills, skill_aliases, document_skills, skill_cooccurrences,
+                             monthly_skill_stats RESTART IDENTITY CASCADE"""))
     with Session(engine) as s:
         yield s
         s.rollback()

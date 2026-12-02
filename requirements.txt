@@ -27,6 +27,11 @@ scikit-learn==1.9.1
 torch==2.15.0
 sentence-transformers==6.3.0
 
+# Frontend
+streamlit==1.68.0
+plotly==7.2.0
+httpx==0.29.0
+
 # Retrieval
 faiss-cpu==1.16.0
 scipy==1.18.1
