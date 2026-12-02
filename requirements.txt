@@ -26,3 +26,7 @@ scikit-learn==1.9.1
 # ~4 GB of CUDA packages:  pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0
 sentence-transformers==6.3.0
+
+# Retrieval
+faiss-cpu==1.16.0
+scipy==1.18.1

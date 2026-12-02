@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     )
     llm_model: str | None = None
 
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+
     max_upload_mb: int = Field(default=10, ge=1, le=50)  # resumes
     ingestion_max_upload_mb: int = Field(default=2048, ge=1)  # dataset CSVs
 

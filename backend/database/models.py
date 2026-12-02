@@ -374,3 +374,34 @@ class RecommendationResult(Base):
     input_skills: Mapped[list[Any]]
     results: Mapped[dict[str, Any]]
     created_at: Mapped[datetime] = _created_at()
+
+
+# --------------------------------------------------------------------------- retrieval
+
+
+class RagPassage(Base):
+    """A retrievable unit of text (a chunk of a job document) with metadata.
+
+    Vectors live in the FAISS index (keyed by this id); ``embedded_at`` and
+    ``embedding_model`` record which passages have been embedded, so embedding
+    is resumable and incremental.
+    """
+
+    __tablename__ = "rag_passages"
+    __table_args__ = (
+        UniqueConstraint("document_id", "chunk_index"),
+        Index(None, "source_id"),
+        Index(None, "embedded_at", postgresql_where="embedded_at IS NULL"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("job_documents.id", ondelete="CASCADE"))
+    source_id: Mapped[int] = mapped_column(ForeignKey("data_sources.id"))
+    chunk_index: Mapped[int] = mapped_column(SmallInteger)
+    text: Mapped[str] = mapped_column(Text)
+    # Keyword-search text: lemmatised, stop words removed (TextCleaner).
+    text_clean: Mapped[str | None] = mapped_column(Text)
+    metadata_: Mapped[dict[str, Any] | None] = mapped_column("metadata", JSONB)
+    embedding_model: Mapped[str | None] = mapped_column(String(200))
+    embedded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = _created_at()

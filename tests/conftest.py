@@ -9,6 +9,7 @@ pure unit tests still run anywhere.
 from __future__ import annotations
 
 import os
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -30,6 +31,8 @@ else:  # dummy values so Settings() can be constructed in pure unit tests
         "SKILLSCOPE_READONLY_DATABASE_URL", "postgresql+psycopg://unused@localhost/unused"
     )
 os.environ["SKILLSCOPE_ENVIRONMENT"] = "test"
+# Tests never write into the real data/ directory (uploads, embeddings, indexes).
+os.environ["SKILLSCOPE_DATA_DIR"] = tempfile.mkdtemp(prefix="skillscope-test-data-")
 os.environ["SKILLSCOPE_LLM_PROVIDER"] = "none"
 
 requires_db = pytest.mark.skipif(not TEST_DB_URL, reason="SKILLSCOPE_TEST_DATABASE_URL not set")

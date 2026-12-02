@@ -13,7 +13,7 @@ resume analysis and career recommendations.
 | 2 | Foundation: structure, config, PostgreSQL schema and migrations, FastAPI skeleton, tests | ✅ |
 | 3 | NLP: skill taxonomy, hybrid extraction, evaluation against the original method ([docs/nlp.md](docs/nlp.md)) | ✅ |
 | 4 | Data engineering: ingestion, validation, ETL ([docs/data_engineering.md](docs/data_engineering.md), [docs/data_quality.md](docs/data_quality.md)) | ✅ |
-| 5 | Embeddings and vector index | ⏳ |
+| 5 | Embeddings, FAISS vector index, BM25 keyword index ([docs/retrieval.md](docs/retrieval.md)) | ✅ |
 | 6 | RAG assistant | ⏳ |
 | 7 | NL2SQL | ⏳ |
 | 8 | Resume analyser | ⏳ |
@@ -65,6 +65,7 @@ CREATE DATABASE skillscope_test OWNER skillscope;
 ```bash
 alembic upgrade head                  # create the schema
 python -m backend.ingestion.pipeline all   # load both datasets, extract skills, aggregate (~10 min)
+python -m backend.embeddings.indexing all  # passages, embeddings, FAISS + BM25 indexes (~15-20 min on CPU)
 uvicorn backend.main:app --reload     # API docs: http://localhost:8000/docs
 pytest                                # test suite (uses skillscope_test)
 python -m backend.evaluation.nlp_evaluation   # skill extraction evaluation -> docs/evaluation/
@@ -76,7 +77,9 @@ python -m backend.evaluation.nlp_evaluation   # skill extraction evaluation -> d
 backend/            FastAPI app, configuration, database models and migrations
   ingestion/        source adapters, validation, resumable loading, NLP extraction stage
   nlp/              skill taxonomy, hybrid extractor, semantic matcher, original-method baseline
-  analytics/        SQL aggregations (monthly skill stats, co-occurrence)
+  analytics/        SQL aggregations (monthly skill stats, co-occurrence), data-quality report
+  embeddings/       passage building, resumable batch embedding, index build CLI
+  vector_store/     FAISS vector store and BM25 keyword index
   evaluation/       gold data, evaluation scripts and measured results
 notebooks/          original_analysis.ipynb: the original notebook, unchanged
 docs/               audit and methodology documentation
