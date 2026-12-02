@@ -1,0 +1,17 @@
+# Runtime dependencies (Python 3.12). Pinned to versions tested together.
+# Grouped by purpose; later phases add NLP, retrieval and ML packages here.
+
+# API
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+
+# Database
+sqlalchemy==2.1.9
+alembic==1.20.1
+psycopg[binary]==3.3.9
+
+# Data
+pandas==3.1.2
+numpy==2.5.5

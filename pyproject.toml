@@ -1,0 +1,9 @@
+[project]
+name = "skillscope-ai"
+version = "0.1.0"
+description = "Technology job market and career intelligence platform"
+requires-python = ">=3.12,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

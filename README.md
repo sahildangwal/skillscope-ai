@@ -1,0 +1,67 @@
+# SkillScope AI
+
+**Intelligent Technology Job Market & Career Intelligence Platform.** This evolves the final-year project
+[*Evolution of Tech Job Skills Using Job Postings Big Data*](https://github.com/sahildangwal/evolution-of-tech-job-skills-using-job-postings-big-data)
+into an AI platform: a data pipeline, hybrid NLP skill extraction, RAG, NL2SQL, forecasting, a knowledge graph,
+resume analysis and career recommendations.
+
+> **Status: in development.** Only what is ticked below is implemented and tested.
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1 | Audit of the original project ([docs/audit.md](docs/audit.md)) | ✅ |
+| 2 | Foundation: structure, config, PostgreSQL schema and migrations, FastAPI skeleton, tests | ✅ |
+| 3 | NLP: skill taxonomy, hybrid extraction, evaluation against the original method | ⏳ |
+| 4 | Data engineering: ingestion, validation, ETL | ⏳ |
+| 5 | Embeddings and vector index | ⏳ |
+| 6 | RAG assistant | ⏳ |
+| 7 | NL2SQL | ⏳ |
+| 8 | Resume analyser | ⏳ |
+| 9 | Forecasting | ⏳ |
+| 10 | Knowledge graph | ⏳ |
+| 11 | Recommendations | ⏳ |
+| 12 | Streamlit frontend | ⏳ |
+| 13 | Evaluation centre | ⏳ |
+| 14 | Docker deployment | ⏳ |
+
+## Important: about the original dataset
+
+The original Kaggle dataset is **synthetic**. Each role has one fixed skills and description text, and there is no
+measurable change over time. The original notebook's "growing skills" result is also affected by unnormalised partial
+years. See [docs/audit.md](docs/audit.md). SkillScope therefore treats it as one source among several and adds a
+real-world dataset for trend analysis. Every result states which source it comes from.
+
+## Local setup (development)
+
+Requirements: Python 3.12 and PostgreSQL 15 or newer.
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+cp .env.example .env          # then set your database credentials
+```
+
+Create the databases and roles (adjust the passwords to match `.env`):
+
+```sql
+CREATE ROLE skillscope LOGIN PASSWORD '...';
+CREATE ROLE skillscope_readonly LOGIN PASSWORD '...';
+CREATE DATABASE skillscope OWNER skillscope;
+CREATE DATABASE skillscope_test OWNER skillscope;
+```
+
+```bash
+alembic upgrade head                  # create the schema
+uvicorn backend.main:app --reload     # API docs: http://localhost:8000/docs
+pytest                                # test suite (uses skillscope_test)
+```
+
+## Project layout
+
+```
+backend/            FastAPI app, configuration, database models and migrations
+notebooks/          original_analysis.ipynb: the original notebook, unchanged
+docs/               audit and methodology documentation
+data/raw/           datasets (git-ignored); see data/raw/README.md
+tests/              pytest suite
+```
