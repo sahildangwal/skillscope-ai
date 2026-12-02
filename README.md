@@ -5,7 +5,8 @@
 into an AI platform: a data pipeline, hybrid NLP skill extraction, RAG, NL2SQL, forecasting, a knowledge graph,
 resume analysis and career recommendations.
 
-> **Status: in development.** Only what is ticked below is implemented and tested.
+> **Status:** all 14 phases are implemented and tested. Measured quality, limitations and how each number
+> was obtained are in [docs/evaluation](docs/evaluation/README.md).
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -22,7 +23,7 @@ resume analysis and career recommendations.
 | 11 | Career recommendations: transparent compatibility score, prioritised roadmap, evidence ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
 | 12 | Streamlit frontend: 11 pages (analytics, trends, roles, evidence, assistant, NL2SQL, graph, careers, resume, forecasting, evaluation) | ✅ |
 | 13 | Evaluation centre: retrieval, NL2SQL, assistant, recommendations, forecasting and skill extraction measured on gold sets and held-out data ([docs/evaluation](docs/evaluation/README.md)) | ✅ |
-| 14 | Docker deployment | ⏳ |
+| 14 | Docker: one CPU-only image, PostgreSQL + API + dashboard with Compose, health checks, read-only NL2SQL role ([docs/deployment.md](docs/deployment.md)) | ✅ |
 
 ## Screenshots
 
@@ -63,6 +64,37 @@ measurable change over time. The original notebook's "growing skills" result is 
 years. See [docs/audit.md](docs/audit.md). SkillScope therefore treats it as one source among several and adds a
 real-world dataset for trend analysis. Every result states which source it comes from.
 
+## Quick start with Docker
+
+```bash
+cp .env.example .env    # set POSTGRES_PASSWORD and SKILLSCOPE_READONLY_PASSWORD; an LLM key is optional
+docker compose up -d --build
+docker compose run --rm api python -m backend.ingestion.pipeline all     # load the data (datasets in data/raw)
+docker compose run --rm api python -m backend.embeddings.indexing all    # build the search indexes
+docker compose restart api
+```
+
+Dashboard: http://localhost:8501 · API docs: http://localhost:8000/docs. Details, configuration and
+operations: [docs/deployment.md](docs/deployment.md).
+
+## Architecture
+
+```
+ data/raw CSVs ─► ingestion + validation ─► PostgreSQL ◄─ SQL analytics, trend tests, forecasting
+                  hybrid skill extraction      │  ▲         knowledge graph, recommendations
+                                               │  └─ read-only role ◄─ NL2SQL (validated SELECTs)
+                  passages ─► embeddings ─► FAISS + BM25 ─► hybrid retrieval + reranker ─► RAG assistant
+                                                                          │
+ Streamlit dashboard ◄──────────── FastAPI (one API for every feature) ◄──┘     LLM: Groq / Anthropic / none
+```
+
+* **Numbers come from SQL, never from the LLM.** The assistant and NL2SQL explanations are checked: every number
+  in an answer must match a computed fact or query result, and every citation must exist; otherwise a
+  template answer built from the same facts is shown.
+* **Works without an LLM.** With `SKILLSCOPE_LLM_PROVIDER=none` everything runs locally: rule-based NL2SQL,
+  template answers, all analytics, forecasting, graph, recommendations and resume analysis.
+* **Privacy.** Resumes are parsed in memory, never stored as files, never logged and never sent to an LLM.
+
 ## Local setup (development)
 
 Requirements: Python 3.12 and PostgreSQL 15 or newer.
@@ -92,7 +124,7 @@ python -m backend.embeddings.indexing all  # passages, embeddings, FAISS + BM25 
 uvicorn backend.main:app --reload     # API docs: http://localhost:8000/docs
 streamlit run frontend/app.py         # dashboard: http://localhost:8501 (needs the API running)
 pytest                                # test suite (uses skillscope_test)
-python -m backend.evaluation.nlp_evaluation   # skill extraction evaluation -> docs/evaluation/
+python -m backend.evaluation.nlp_evaluation   # one of the evaluations; all are listed in docs/evaluation
 ```
 
 ## Project layout
@@ -110,10 +142,11 @@ backend/            FastAPI app, configuration, database models and migrations
   recommendations/  role matching, compatibility scoring, learning roadmap
   resume_analyzer/  resume parsing (PDF/DOCX), skill inventory, readiness and gap analysis
   forecasting/      SQL time series, forecasting models, rolling-origin backtesting
+  evaluation/       gold sets, evaluation scripts and measured results (results/*.json)
 frontend/           Streamlit dashboard (calls the API only; never the database)
   components/       theme (validated colour palette), API client, chart and UI components
   views/            one file per page
-  evaluation/       gold data, evaluation scripts and measured results
+docker/             container entry point, health check, database role setup
 notebooks/          original_analysis.ipynb: the original notebook, unchanged
 docs/               audit and methodology documentation
 data/raw/           datasets (git-ignored); see data/raw/README.md
