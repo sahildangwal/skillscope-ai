@@ -17,10 +17,10 @@ resume analysis and career recommendations.
 | 6 | RAG assistant: hybrid retrieval, reranking, SQL facts, verified LLM answers (Groq / Anthropic / local) ([docs/rag.md](docs/rag.md)) | ✅ |
 | 7 | NL2SQL: safe read-only SQL generation with validation, repair and verified explanations ([docs/nl2sql.md](docs/nl2sql.md)) | ✅ |
 | 8 | Resume analyser: PDF/DOCX parsing, skill inventory, transparent readiness score, gap roadmap; privacy-first ([docs/resume.md](docs/resume.md)) | ✅ |
-| 9 | Forecasting | ⏳ |
+| 9 | Forecasting: 7 models (baselines, exponential smoothing, ARIMA, Prophet) compared by rolling-origin backtests, empirical intervals ([docs/forecasting.md](docs/forecasting.md), [results](docs/evaluation/forecasting.md)) | ✅ |
 | 10 | Knowledge graph: NetworkX graph, centrality, Louvain communities, learning paths ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
 | 11 | Career recommendations: transparent compatibility score, prioritised roadmap, evidence ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
-| 12 | Streamlit frontend: analytics, trends, roles, evidence search and evaluation pages done; AI-tool pages are labelled *planned* until their phases are built | 🟡 partial |
+| 12 | Streamlit frontend: all 11 pages built (analytics, trends, roles, evidence, assistant, NL2SQL, graph, careers, resume, forecasting, evaluation); final polish with Phase 13 | 🟡 partial |
 | 13 | Evaluation centre | ⏳ |
 | 14 | Docker deployment | ⏳ |
 
@@ -94,6 +94,7 @@ backend/            FastAPI app, configuration, database models and migrations
   knowledge_graph/  NetworkX skill/role graph, centrality, communities, learning paths
   recommendations/  role matching, compatibility scoring, learning roadmap
   resume_analyzer/  resume parsing (PDF/DOCX), skill inventory, readiness and gap analysis
+  forecasting/      SQL time series, forecasting models, rolling-origin backtesting
 frontend/           Streamlit dashboard (calls the API only; never the database)
   components/       theme (validated colour palette), API client, chart and UI components
   views/            one file per page

@@ -73,9 +73,28 @@ else:
   written by the same assistant that wrote the rules. Full report: `docs/evaluation/skill_extraction.md`.
 """)
 
+fc = data.get("forecasting", {})
+if fc.get("status") == "measured":
+    st.subheader("Forecasting (rolling-origin backtest)")
+    st.markdown('<div class="ss-sub">Each model is fitted only on data before each forecast origin. Relative MAE is '
+                'the model\'s error divided by the naive (last value) error: below 1 beats naive.</div>',
+                unsafe_allow_html=True)
+    cols = st.columns(len(fc["runs"]))
+    for col, run in zip(cols, fc["runs"]):
+        with col:
+            st.markdown(f"**{run['dataset']}**: {run['skills']} most requested skills, {run['frequency']}ly shares, "
+                        f"horizon {run['horizon']}")
+            st.dataframe(pd.DataFrame([{"model": k, "best on": v["wins"],
+                                        "median relative MAE": round(v["median_relative_mae"], 3),
+                                        "beats naive on": f"{v['share_beating_naive']:.0%}"}
+                                       for k, v in sorted(run["summary"].items(),
+                                                          key=lambda kv: kv[1]["median_relative_mae"])]),
+                         hide_index=True, use_container_width=True)
+    ui.note("Full per-skill table: docs/evaluation/forecasting.md.")
+
 st.subheader("Other components")
 other = [{"component": k.replace("_", " "), "status": v["status"].replace("_", " "), "planned measurement": v.get("planned", "")}
-         for k, v in data.items() if k != "skill_extraction"]
+         for k, v in data.items() if v.get("status") != "measured"]
 st.dataframe(pd.DataFrame(other), hide_index=True, use_container_width=True)
-ui.note("These components are not built yet, so there is nothing to measure. Their metrics will appear here once "
-        "they are evaluated.")
+ui.note("These components are built but have no formal evaluation yet (Phase 13). Their metrics will appear here once "
+        "they are measured.")

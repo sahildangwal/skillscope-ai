@@ -15,8 +15,8 @@ from fastapi.responses import JSONResponse
 
 from backend import __version__
 from backend.api.routes import (
-    analytics, assistant, evaluation, ingestion, knowledge_graph, nl2sql, recommendations, resume, search,
-    system,
+    analytics, assistant, evaluation, forecasting, ingestion, knowledge_graph, nl2sql, recommendations, resume,
+    search, system,
 )
 from backend.config import get_settings
 from backend.logging_config import configure_logging
@@ -63,3 +63,4 @@ app.include_router(nl2sql.router)
 app.include_router(knowledge_graph.router)
 app.include_router(recommendations.router)
 app.include_router(resume.router)
+app.include_router(forecasting.router)
