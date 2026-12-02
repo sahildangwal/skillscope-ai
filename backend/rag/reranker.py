@@ -18,6 +18,9 @@ os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 def _model():
     from sentence_transformers import CrossEncoder
 
+    from backend.nlp.semantic_matcher import configure_torch_threads
+
+    configure_torch_threads()
     return CrossEncoder(get_settings().reranker_model, device="cpu")
 
 

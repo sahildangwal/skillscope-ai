@@ -1,0 +1,137 @@
+{
+ "generated_at": "2026-12-02T16:55:24+00:00",
+ "postings": 2000,
+ "sample_offset": 2000,
+ "role_distribution": {
+  "Data Engineer": 578,
+  "Data Scientist": 436,
+  "Data Analyst": 414,
+  "Senior Data Engineer": 169,
+  "Senior Data Scientist": 102,
+  "Software Engineer": 95,
+  "Business Analyst": 84,
+  "Senior Data Analyst": 69,
+  "Machine Learning Engineer": 28,
+  "Cloud Engineer": 25
+ },
+ "role_ranking": {
+  "methods": {
+   "compatibility_score": {
+    "exact": {
+     "top1": 0.2715,
+     "top3": 0.676,
+     "mrr": 0.5127097222222221
+    },
+    "seniority_collapsed": {
+     "top1": 0.3855,
+     "top3": 0.801,
+     "mrr": 0.6147083333333333
+    }
+   },
+   "coverage_only": {
+    "exact": {
+     "top1": 0.2205,
+     "top3": 0.6255,
+     "mrr": 0.4755464285714286
+    },
+    "seniority_collapsed": {
+     "top1": 0.431,
+     "top3": 0.8475,
+     "mrr": 0.6490690476190475
+    }
+   },
+   "largest_role": {
+    "exact": {
+     "top1": 0.289,
+     "top3": 0.289,
+     "mrr": 0.289
+    },
+    "seniority_collapsed": {
+     "top1": 0.3735,
+     "top3": 0.3735,
+     "mrr": 0.3735
+    }
+   }
+  },
+  "largest_role": "Data Engineer",
+  "top_confusions": [
+   {
+    "actual": "Data Analyst",
+    "ranked_first": "Business Analyst",
+    "count": 170
+   },
+   {
+    "actual": "Data Engineer",
+    "ranked_first": "Software Engineer",
+    "count": 118
+   },
+   {
+    "actual": "Data Engineer",
+    "ranked_first": "Cloud Engineer",
+    "count": 83
+   },
+   {
+    "actual": "Data Analyst",
+    "ranked_first": "Data Scientist",
+    "count": 64
+   },
+   {
+    "actual": "Data Scientist",
+    "ranked_first": "Data Analyst",
+    "count": 64
+   },
+   {
+    "actual": "Senior Data Engineer",
+    "ranked_first": "Data Engineer",
+    "count": 60
+   },
+   {
+    "actual": "Data Analyst",
+    "ranked_first": "Senior Data Analyst",
+    "count": 58
+   },
+   {
+    "actual": "Data Engineer",
+    "ranked_first": "Business Analyst",
+    "count": 57
+   }
+  ]
+ },
+ "next_skill": {
+  "evaluated": 2000,
+  "hidden_skill_in_candidates": 0.79,
+  "methods": {
+   "roadmap": {
+    "hit@1": 0.291,
+    "hit@3": 0.4475,
+    "hit@5": 0.525,
+    "mrr": 0.387709792984793
+   },
+   "roadmap_share_order": {
+    "hit@1": 0.2725,
+    "hit@3": 0.428,
+    "hit@5": 0.499,
+    "mrr": 0.3701524531024531
+   },
+   "role_popular": {
+    "hit@1": 0.2725,
+    "hit@3": 0.4295,
+    "hit@5": 0.5075,
+    "mrr": 0.38503010029905305
+   },
+   "global_popular": {
+    "hit@1": 0.2235,
+    "hit@3": 0.3585,
+    "hit@5": 0.4485,
+    "mrr": 0.33400894469827064
+   },
+   "cooccurrence": {
+    "hit@1": 0.306,
+    "hit@3": 0.477,
+    "hit@5": 0.576,
+    "mrr": 0.42474591723466437
+   }
+  }
+ },
+ "seconds": 62.3
+}

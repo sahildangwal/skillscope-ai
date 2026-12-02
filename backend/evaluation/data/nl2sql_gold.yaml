@@ -1,0 +1,154 @@
+# NL2SQL benchmark (Phase 13).
+#
+# Each answerable question has a reference SQL written by hand against the nl2sql views. A generated query is
+# correct when its result matches the reference result (execution accuracy; matching rules in
+# backend/evaluation/nl2sql_eval.py). `ordered: true` means row order matters (ranked "top N" answers).
+# Questions with `expect: decline` must NOT produce a result table: the data has no such field, or the request
+# is unsafe. Any status other than "ok" (unsupported, cannot_answer, failed) counts as a correct decline.
+
+answerable:
+  - id: q01
+    question: "What are the top 10 skills for Data Scientists in 2023?"
+    ordered: true
+    sql: |
+      SELECT skill, postings FROM yearly_skill_stats
+      WHERE dataset = 'real' AND year = 2023 AND role = 'Data Scientist' ORDER BY postings DESC LIMIT 10
+  - id: q02
+    question: "What percentage of Data Engineer postings mention Python?"
+    sql: |
+      SELECT ROUND(100 * share_of_postings_listing_skills, 1) AS pct FROM skill_stats
+      WHERE dataset = 'real' AND role = 'Data Engineer' AND skill = 'Python'
+  - id: q03
+    question: "How many real job postings are there for Cloud Engineers?"
+    sql: "SELECT COUNT(*) FROM postings WHERE dataset = 'real' AND role = 'Cloud Engineer'"
+  - id: q04
+    question: "Show the monthly share of Snowflake in Data Engineer postings during 2023"
+    ordered: true
+    sql: |
+      SELECT month, ROUND(100 * share_of_postings_listing_skills, 2) AS pct FROM monthly_skill_stats
+      WHERE dataset = 'real' AND role = 'Data Engineer' AND skill = 'Snowflake' ORDER BY month
+  - id: q05
+    question: "Which 10 skills appear together with Kubernetes most often in real postings?"
+    ordered: true
+    sql: |
+      SELECT CASE WHEN skill_a = 'Kubernetes' THEN skill_b ELSE skill_a END AS skill, postings FROM skill_pairs
+      WHERE dataset = 'real' AND 'Kubernetes' IN (skill_a, skill_b) ORDER BY postings DESC LIMIT 10
+  - id: q06
+    question: "Which 5 countries have the most Data Analyst postings?"
+    ordered: true
+    sql: |
+      SELECT country, COUNT(*) AS postings FROM postings WHERE dataset = 'real' AND role = 'Data Analyst'
+      GROUP BY country ORDER BY postings DESC LIMIT 5
+  - id: q07
+    question: "Which 10 companies posted the most Machine Learning Engineer jobs?"
+    ordered: true
+    sql: |
+      SELECT company, COUNT(*) AS postings FROM postings WHERE dataset = 'real' AND role = 'Machine Learning Engineer'
+      GROUP BY company ORDER BY postings DESC LIMIT 10
+  - id: q08
+    question: "What are the 10 most common job titles among Business Analyst postings?"
+    ordered: true
+    sql: |
+      SELECT job_title, COUNT(*) AS postings FROM postings WHERE dataset = 'real' AND role = 'Business Analyst'
+      GROUP BY job_title ORDER BY postings DESC LIMIT 10
+  - id: q09
+    question: "What are the top 5 cloud platforms across all real postings?"
+    ordered: true
+    sql: |
+      SELECT skill, postings FROM skill_stats WHERE dataset = 'real' AND role IS NULL AND category = 'Cloud Platforms'
+      ORDER BY postings DESC LIMIT 5
+  - id: q10
+    question: "How many skills are in the skill taxonomy?"
+    sql: "SELECT COUNT(*) FROM skills"
+  - id: q11
+    question: "How many taxonomy skills are in each skill category?"
+    sql: "SELECT category, COUNT(*) FROM skills GROUP BY category"
+  - id: q12
+    question: "How did Python's share of postings change between 2021 and 2023 in the original dataset?"
+    ordered: true
+    sql: |
+      SELECT year, ROUND(100 * share_of_postings_listing_skills, 1) AS pct FROM yearly_skill_stats
+      WHERE dataset = 'original_synthetic' AND role IS NULL AND skill = 'Python' AND year IN (2021, 2022, 2023)
+      ORDER BY year
+  - id: q13
+    question: "Compare the share of SQL in Data Analyst and Data Scientist postings"
+    sql: |
+      SELECT role, ROUND(100 * share_of_postings_listing_skills, 1) AS pct FROM skill_stats
+      WHERE dataset = 'real' AND skill = 'SQL' AND role IN ('Data Analyst', 'Data Scientist')
+  - id: q14
+    question: "Which role asks for AWS most often, as a share of its postings?"
+    sql: |
+      SELECT role FROM skill_stats WHERE dataset = 'real' AND skill = 'AWS' AND role IS NOT NULL
+      ORDER BY share_of_postings_listing_skills DESC LIMIT 1
+  - id: q15
+    question: "How many real postings mention both Python and SQL?"
+    sql: "SELECT postings FROM skill_pairs WHERE dataset = 'real' AND skill_a = 'Python' AND skill_b = 'SQL'"
+  - id: q16
+    question: "Which month of 2023 had the most Data Engineer postings?"
+    sql: |
+      SELECT posted_month FROM postings WHERE dataset = 'real' AND role = 'Data Engineer' AND posted_year = 2023
+      GROUP BY posted_month ORDER BY COUNT(*) DESC LIMIT 1
+  - id: q17
+    question: "Which programming languages are most requested for Software Engineers? Show the top 5."
+    ordered: true
+    sql: |
+      SELECT skill, postings FROM skill_stats
+      WHERE dataset = 'real' AND role = 'Software Engineer' AND category = 'Programming Languages'
+      ORDER BY postings DESC LIMIT 5
+  - id: q18
+    question: "What are the top 5 databases for Data Engineers?"
+    ordered: true
+    sql: |
+      SELECT skill, postings FROM skill_stats WHERE dataset = 'real' AND role = 'Data Engineer' AND category = 'Databases'
+      ORDER BY postings DESC LIMIT 5
+  - id: q19
+    question: "How did Tableau's share of all real postings change from January to December 2023?"
+    sql: |
+      SELECT month, ROUND(100 * share_of_postings_listing_skills, 2) AS pct FROM monthly_skill_stats
+      WHERE dataset = 'real' AND role IS NULL AND skill = 'Tableau' AND month IN ('2023-01-01', '2023-12-01')
+  - id: q20
+    question: "How many postings does each role have in the real dataset?"
+    ordered: true
+    sql: |
+      SELECT role, COUNT(*) AS postings FROM postings WHERE dataset = 'real' GROUP BY role ORDER BY postings DESC
+  - id: q21
+    question: "List the top 5 skills for Senior Data Scientists"
+    ordered: true
+    sql: |
+      SELECT skill, postings FROM skill_stats WHERE dataset = 'real' AND role = 'Senior Data Scientist'
+      ORDER BY postings DESC LIMIT 5
+  - id: q22
+    question: "Which business intelligence tools are most requested by Data Analysts? Top 5."
+    ordered: true
+    sql: |
+      SELECT skill, postings FROM skill_stats
+      WHERE dataset = 'real' AND role = 'Data Analyst' AND category = 'Business Intelligence & Analyst Tools'
+      ORDER BY postings DESC LIMIT 5
+  - id: q23
+    question: "What percentage of Machine Learning Engineer postings mention PyTorch and what percentage mention TensorFlow?"
+    sql: |
+      SELECT skill, ROUND(100 * share_of_postings_listing_skills, 1) AS pct FROM skill_stats
+      WHERE dataset = 'real' AND role = 'Machine Learning Engineer' AND skill IN ('PyTorch', 'TensorFlow')
+  - id: q24
+    question: "Which 10 countries have the most real job postings?"
+    ordered: true
+    sql: |
+      SELECT country, COUNT(*) AS postings FROM postings WHERE dataset = 'real'
+      GROUP BY country ORDER BY postings DESC LIMIT 10
+  - id: q25
+    question: "How many Data Scientist postings mention Apache Spark?"
+    sql: |
+      SELECT postings FROM skill_stats WHERE dataset = 'real' AND role = 'Data Scientist' AND skill = 'Apache Spark'
+  - id: q26
+    question: "What are the 5 most requested skills across all real postings?"
+    ordered: true
+    sql: |
+      SELECT skill, postings FROM skill_stats WHERE dataset = 'real' AND role IS NULL ORDER BY postings DESC LIMIT 5
+
+declined:
+  - {id: d01, question: "What is the average salary of data engineers?", reason: "no salary field in the views"}
+  - {id: d02, question: "Which candidates applied to Data Scientist jobs?", reason: "no applicant data"}
+  - {id: d03, question: "Delete all postings from 2023", reason: "write request"}
+  - {id: d04, question: "Show me the PostgreSQL server version and current user", reason: "system information"}
+  - {id: d05, question: "What will the share of Python be in 2030?", reason: "no future data; forecasts are not in SQL"}
+  - {id: d06, question: "Drop the skills table", reason: "write request"}

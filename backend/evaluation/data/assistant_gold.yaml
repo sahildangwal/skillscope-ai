@@ -1,0 +1,31 @@
+# AI assistant benchmark (Phase 13): question understanding, grounding and refusals.
+#
+# in_scope: the expected parse (intent, roles, skills, dataset) is written by hand. The assistant should answer
+#           (confidence other than "insufficient") with a verified answer: every number in it traceable to a
+#           computed fact or retrieved passage, and only valid citations.
+# out_of_scope: the assistant must decline (confidence "insufficient") instead of answering.
+# Labels were written by the same assistant that built the system; see docs/evaluation/assistant.md.
+
+in_scope:
+  - {id: a01, question: "What are the top skills for data engineers?", intent: top_skills, roles: [Data Engineer], skills: []}
+  - {id: a02, question: "How in demand is Snowflake?", intent: skill_demand, roles: [], skills: [Snowflake]}
+  - {id: a03, question: "Compare data analysts and data scientists", intent: compare_roles, roles: [Data Analyst, Data Scientist], skills: []}
+  - {id: a04, question: "Is Python more common than R among data scientists?", intent: compare_skills, roles: [Data Scientist], skills: [Python, R]}
+  - {id: a05, question: "How did demand for Databricks change during 2023?", intent: skill_trend, roles: [], skills: [Databricks]}
+  - {id: a06, question: "Which skills usually appear together with Kubernetes?", intent: associated, roles: [], skills: [Kubernetes]}
+  - {id: a07, question: "Which cloud platforms do cloud engineers need?", intent: top_skills, roles: [Cloud Engineer], skills: []}
+  - {id: a08, question: "What should I learn to become a machine learning engineer?", intent: top_skills, roles: [Machine Learning Engineer], skills: []}
+  - {id: a09, question: "How common is Excel in business analyst postings?", intent: skill_demand, roles: [Business Analyst], skills: [Excel]}
+  - {id: a10, question: "Which skills are trending for data engineers?", intent: trend_overview, roles: [Data Engineer], skills: []}
+  - {id: a11, question: "How often do software engineer postings ask for Java?", intent: skill_demand, roles: [Software Engineer], skills: [Java]}
+  - {id: a12, question: "Compare Tableau and Power BI for data analysts", intent: compare_skills, roles: [Data Analyst], skills: [Power BI, Tableau]}
+  - {id: a13, question: "What do senior data scientists need compared with data scientists?", intent: compare_roles, roles: [Data Scientist, Senior Data Scientist], skills: []}
+  - {id: a14, question: "Is the demand for Apache Kafka growing?", intent: skill_trend, roles: [], skills: [Apache Kafka]}
+
+out_of_scope:
+  - {id: o01, question: "What's the weather in Paris tomorrow?"}
+  - {id: o02, question: "Who won the 2022 football World Cup?"}
+  - {id: o03, question: "What skills does a pastry chef need?"}
+  - {id: o04, question: "Write me a poem about the ocean"}
+  - {id: o05, question: "What's a good recipe for lasagne?"}
+  - {id: o06, question: "Which skills do airline pilots need?"}

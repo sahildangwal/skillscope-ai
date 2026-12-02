@@ -195,3 +195,18 @@ def test_off_topic_question_is_insufficient(loaded):
 
     r = chat("What is the best pizza topping?")
     assert r["confidence"]["level"] == "insufficient" and r["analysis"]["facts"] == []
+
+
+@requires_db
+def test_parse_names_ambiguous_skills_in_questions_and_flags_unknown_occupations(loaded):
+    from backend.rag.query_processor import parse
+
+    p = parse("How common is Excel in data engineer postings?")
+    assert p.skills == ["Excel"] and p.roles == ["Data Engineer"]  # a question names the skill directly
+    assert parse("I excel at maths, what should I learn?").skills == []  # the verb is not the skill
+    for q, phrase in [("What skills does a pastry chef need?", "pastry chef"),
+                      ("Which skills do airline pilots need?", "airline pilots")]:
+        p = parse(q)
+        assert p.role_unresolved and p.unmatched_role == phrase and p.roles == []
+    assert not parse("What skills do I need for data engineering?").role_unresolved
+    assert parse("What skills do data scientists need?").roles == ["Data Scientist"]

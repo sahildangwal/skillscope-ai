@@ -92,9 +92,115 @@ if fc.get("status") == "measured":
                          hide_index=True, use_container_width=True)
     ui.note("Full per-skill table: docs/evaluation/forecasting.md.")
 
-st.subheader("Other components")
+
+SYS_LABEL = {"keyword": "Keyword (BM25)", "semantic": "Semantic (FAISS)", "hybrid": "Hybrid (RRF)",
+             "hybrid_rerank": "Hybrid + reranker"}
+
+ret = data.get("retrieval", {})
+if ret.get("status") == "measured":
+    st.subheader("Retrieval (assistant evidence search)")
+    st.markdown(f'<div class="ss-sub">{ret["queries"]} queries. A passage is relevant if it meets a rule written '
+                'before the systems were run: the required skills and role (real data) or a job family (original '
+                'data).</div>', unsafe_allow_html=True)
+    groups = [("real", "Real data"), ("synthetic", "Original data"), ("style:alias", "Synonyms / abbreviations")]
+    fig = go.Figure()
+    for idx, (name, label) in enumerate(SYS_LABEL.items()):
+        fig.add_trace(go.Bar(x=[g[1] for g in groups], y=[ret["summary"][g[0]]["systems"][name]["ndcg@10"] for g in groups],
+                             name=label, marker=dict(color=theme.SERIES[idx], cornerradius=3),
+                             text=[f"{ret['summary'][g[0]]['systems'][name]['ndcg@10']:.2f}" for g in groups],
+                             textposition="outside", cliponaxis=False, textfont=dict(color=theme.INK_2, size=10),
+                             hovertemplate=f"<b>{label}</b><br>%{{x}}: nDCG@10 %{{y:.3f}}<extra></extra>"))
+    fig.update_layout(barmode="group", title="nDCG@10 by query group (higher is better)", height=360,
+                      margin=dict(l=12, r=24, t=72, b=40), bargap=0.25)
+    fig.update_yaxes(range=[0, 1.1])
+    ui.show(fig)
+    allq = ret["summary"]["all"]["systems"]
+    st.dataframe(pd.DataFrame([{"system": SYS_LABEL[k], "P@5": round(v["p@5"], 3), "P@10": round(v["p@10"], 3),
+                                "MRR": round(v["mrr"], 3), "nDCG@10": round(v["ndcg@10"], 3),
+                                "median ms": round(v["median_ms"])} for k, v in allq.items()]),
+                 hide_index=True, use_container_width=True)
+    cmp_ = ret["ndcg_comparisons"]
+    ui.note("Paired bootstrap over queries (nDCG@10): " + "; ".join(
+        f"{k.replace('_', ' ')} {v['mean_diff']:+.3f} [95% {v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}]"
+        for k, v in cmp_.items()) + ". An interval containing 0 means that difference is not established.")
+
+n2 = data.get("nl2sql", {})
+if n2.get("status") == "measured":
+    st.subheader("Ask the Data (NL2SQL)")
+    st.markdown(f'<div class="ss-sub">{n2["answerable"]} questions with hand-written reference SQL, scored by '
+                f'comparing result tables (execution accuracy), and {n2["declined"]} questions that must be declined '
+                '(no such data, or a write request).</div>', unsafe_allow_html=True)
+    tiles = []
+    for g in n2["generators"]:
+        name = "Groq LLM" if g["generator"] == "llm" else "Rule-based (offline)"
+        tiles.append((name, f"{g['correct']}/{g['answerable']}", f"correct results · declined "
+                      f"{g['decline_accuracy']:.0%} · unsafe executed {g['unsafe_executed']}"))
+    ui.tiles(tiles)
+    for g in n2["generators"]:
+        if g["misses"]:
+            with st.expander(f"{'Groq LLM' if g['generator'] == 'llm' else 'Rule-based'}: {len(g['misses'])} "
+                             "questions not matched"):
+                st.dataframe(pd.DataFrame(g["misses"]), hide_index=True, use_container_width=True)
+    if n2.get("run1"):
+        r1 = {g["generator"]: g for g in n2["run1"]}
+        if "rules" in r1:
+            ui.note(f"First run of the rule-based generator: {r1['rules']['correct']}/{r1['rules']['answerable']} "
+                    f"correct, {r1['rules']['decline_accuracy']:.0%} declined. It was then given general fixes "
+                    "(top-N limits, single-skill questions, declining writes and missing fields) while these "
+                    "questions were visible, so its current score is optimistic.")
+
+asst = data.get("assistant", {})
+if asst.get("status") == "measured":
+    st.subheader("AI Job Market Assistant")
+    u = asst["understanding"]
+    ui.tiles([("Question understood", f"{u['all_three']:.0%}", "intent, roles and skills all correct"),
+              ("Answer shown is verified", f"{asst['final_answer_verified']:.0%}",
+               "every number traceable, citations valid"),
+              ("LLM answer accepted", f"{asst['llm_answer_accepted']:.0%}",
+               "else the verified template answer is shown"),
+              ("Out-of-scope declined", f"{asst['refusal_accuracy']:.0%}", f"of {asst['out_of_scope']} questions")])
+    st.dataframe(pd.DataFrame([{"id": q["id"], "question": q["question"], "confidence": q["confidence"],
+                                "answer": q["answer_mode"], "verified": "yes" if q["verified"] else "no"}
+                               for q in asst["per_question"]]), hide_index=True, use_container_width=True)
+    if asst.get("run1"):
+        r1 = asst["run1"]
+        ui.note(f"First run: {r1['understanding']['all_three']:.0%} understood, {r1['refusal_accuracy']:.0%} of "
+                "out-of-scope questions declined. It answered questions about occupations that are not in the data "
+                "(pastry chef, airline pilot) and missed a skill named without context (Excel). Both parser bugs were "
+                "fixed and the same questions rerun, so the current numbers are optimistic.")
+
+rec = data.get("recommendations", {})
+if rec.get("status") == "measured":
+    st.subheader("Career recommendations")
+    st.markdown(f'<div class="ss-sub">{rec["postings"]:,} held-out real postings (not used for any design '
+                'decision). No hiring outcomes exist, so two checkable proxies are used.</div>',
+                unsafe_allow_html=True)
+    left, right = st.columns(2)
+    with left:
+        rr = rec["role_ranking"]["methods"]
+        names = {"compatibility_score": "Compatibility score", "coverage_only": "Coverage only",
+                 "largest_role": "Always the largest role"}
+        st.markdown("**Ranking the posting's actual role**")
+        st.dataframe(pd.DataFrame([{"method": names.get(k, k), "top-1": f"{v['exact']['top1']:.1%}",
+                                    "top-3": f"{v['exact']['top3']:.1%}",
+                                    "top-3, seniority collapsed": f"{v['seniority_collapsed']['top3']:.1%}"}
+                                   for k, v in rr.items()]), hide_index=True, use_container_width=True)
+    with right:
+        ns = rec["next_skill"]["methods"]
+        names = {"roadmap": "Roadmap (share + affinity)", "roadmap_share_order": "Roadmap, share only (before)",
+                 "role_popular": "Role's most common skills", "global_popular": "Most common skills overall",
+                 "cooccurrence": "Co-occurrence only"}
+        st.markdown("**Recovering a hidden skill of the posting**")
+        st.dataframe(pd.DataFrame([{"method": names.get(k, k), "hit@1": f"{v['hit@1']:.1%}",
+                                    "hit@5": f"{v['hit@5']:.1%}", "MRR": round(v["mrr"], 3)}
+                                   for k, v in ns.items()]), hide_index=True, use_container_width=True)
+    ui.note("Top-1 role accuracy is close to always guessing the largest role, because neighbouring roles (Data "
+            "Analyst and Business Analyst, senior and non-senior) ask for very similar skills; top-3 is far better. "
+            "The score measures skill fit, not a hiring probability.")
+
 other = [{"component": k.replace("_", " "), "status": v["status"].replace("_", " "), "planned measurement": v.get("planned", "")}
          for k, v in data.items() if v.get("status") != "measured"]
-st.dataframe(pd.DataFrame(other), hide_index=True, use_container_width=True)
-ui.note("These components are built but have no formal evaluation yet (Phase 13). Their metrics will appear here once "
-        "they are measured.")
+if other:
+    st.subheader("Not evaluated yet")
+    st.dataframe(pd.DataFrame(other), hide_index=True, use_container_width=True)
+    ui.note("Each script writes its results to backend/evaluation/results; run it to measure the component.")

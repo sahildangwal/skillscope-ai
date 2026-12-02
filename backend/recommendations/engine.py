@@ -140,11 +140,21 @@ def _encode(texts: list[str]) -> np.ndarray:
     return np.vstack([encode_query(t) for t in texts])
 
 
-def recommend(skills: list[str], dataset: str = "real", top_k: int = 5) -> dict[str, Any]:
-    G = get_graph(dataset)
-    norm = normalise_skills(skills)
-    have = {n.skill for n in norm if n.skill}
+@lru_cache(maxsize=8)
+def _encode_profiles(texts: tuple[str, ...]) -> np.ndarray:
+    """Role-profile embeddings, cached: they change only when the graph is rebuilt (the texts then differ)."""
+    from backend.config import get_settings
+    from backend.nlp.semantic_matcher import load_model
 
+    model = load_model(get_settings().embedding_model)
+    return np.asarray(model.encode(list(texts), normalize_embeddings=True, batch_size=32, show_progress_bar=False),
+                      dtype=np.float32)
+
+
+def score_roles(have: set[str], dataset: str = "real", weights: dict[str, float] | None = None) -> list[dict[str, Any]]:
+    """Every role with its compatibility score and components, best first (private keys _req/_core)."""
+    G = get_graph(dataset)
+    weights = weights or WEIGHTS
     roles = [(n, d) for n, d in G.nodes(data=True) if d["kind"] == "role"]
     max_postings = max(d["postings"] for _, d in roles)
     momentum = _role_momentum(dataset)
@@ -152,8 +162,9 @@ def recommend(skills: list[str], dataset: str = "real", top_k: int = 5) -> dict[
 
     names = list(profiles)
     user_text = "Skills: " + ", ".join(sorted(have)) if have else "Skills: none"
-    vecs = _encode([user_text] + [f"Role: {r}. Skills: " + ", ".join(s for s, _ in profiles[r][2]) for r in names])
-    sims = (vecs[1:] @ vecs[0]).tolist()
+    role_vecs = _encode_profiles(tuple(f"Role: {r}. Skills: " + ", ".join(s for s, _ in profiles[r][2])
+                                       for r in names))
+    sims = (role_vecs @ _encode([user_text])[0]).tolist()
 
     results = []
     for r, sim in zip(names, sims):
@@ -169,11 +180,18 @@ def recommend(skills: list[str], dataset: str = "real", top_k: int = 5) -> dict[
             "demand": math.log(rd["postings"]) / math.log(max_postings) if max_postings > 1 else 1.0,
             "momentum": float(min(max(0.5 + momentum.get(r, 0.0), 0.0), 1.0)),
         }
-        score = 100 * sum(WEIGHTS[k] * v for k, v in comp.items())
+        score = 100 * sum(weights.get(k, 0.0) * v for k, v in comp.items())
         results.append({"role": r, "score": round(score, 1), "components": {k: round(v, 3) for k, v in comp.items()},
                         "role_postings": rd["postings"], "_req": req, "_core": core})
-
     results.sort(key=lambda x: -x["score"])
+    return results
+
+
+def recommend(skills: list[str], dataset: str = "real", top_k: int = 5) -> dict[str, Any]:
+    G = get_graph(dataset)
+    norm = normalise_skills(skills)
+    have = {n.skill for n in norm if n.skill}
+    results = score_roles(have, dataset)
     out = []
     for res in results[:top_k]:
         r, req, core = res["role"], res.pop("_req"), res.pop("_core")
@@ -226,6 +244,8 @@ def build_roadmap(G, dataset: str, role: str, core: list[tuple[str, float]], hav
                 bridges.append({"known_skill": G.nodes[h]["name"], "lift": round(e["lift"], 2),
                                 "share_of_known_skill_postings": round(e["p_other_given"][h], 3)})
         bridges.sort(key=lambda b: -b["share_of_known_skill_postings"])
+        # Mean P(this skill | a known skill) over all known skills (0 where the graph has no positive association).
+        affinity = sum(b["share_of_known_skill_postings"] for b in bridges) / len(have_nodes) if have_nodes else 0.0
         tier = next(t for thr, t in PRIORITY_TIERS if sh >= thr)
         cat = tax.category_of(s) or ""
         reasons = [f"named in {sh * 100:.1f}% of {role} postings"]
@@ -237,11 +257,12 @@ def build_roadmap(G, dataset: str, role: str, core: list[tuple[str, float]], hav
                            f"name {b['known_skill']} (lift {b['lift']})")
         missing.append({"skill": s, "category": cat, "share_of_role_postings": round(sh, 4), "priority": tier,
                         "trend": trends.get(s), "related_known_skills": bridges[:2], "reasons": reasons,
-                        "project_idea": PROJECT_IDEAS.get(cat)})
-    # Learning sequence: by priority tier, then by how often the role asks for the skill; ties go to
-    # skills that often appear alongside one you already have (an association, not a prerequisite).
-    missing.sort(key=lambda m: (m["priority"], -round(m["share_of_role_postings"], 2),
-                                0 if m["related_known_skills"] else 1))
+                        "affinity_to_known_skills": round(affinity, 4), "project_idea": PROJECT_IDEAS.get(cat)})
+    # Learning sequence: by priority tier (how much the role demands the skill), then by share of the role's
+    # postings plus affinity: how often the skill appears in postings alongside the ones you already have (an
+    # association, not a prerequisite). Adding affinity recovered held-out skills of real postings better than
+    # share alone, while a skill nearly every posting names still comes first (docs/evaluation/recommendations.md).
+    missing.sort(key=lambda m: (m["priority"], -(m["share_of_role_postings"] + m["affinity_to_known_skills"])))
     for i, m in enumerate(missing, 1):
         m["step"] = i
     return missing

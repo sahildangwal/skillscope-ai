@@ -1,0 +1,480 @@
+{
+ "generated_at": "2026-12-02T16:52:43+00:00",
+ "provider": {
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "mode": "llm"
+ },
+ "in_scope": 14,
+ "out_of_scope": 6,
+ "understanding": {
+  "intent": 0.9285714285714286,
+  "roles": 1.0,
+  "skills": 0.9285714285714286,
+  "all_three": 0.9285714285714286
+ },
+ "answered": 1.0,
+ "llm_answer_accepted": 0.8571428571428571,
+ "final_answer_verified": 1.0,
+ "mean_citations": 6.928571428571429,
+ "refusal_accuracy": 0.6666666666666666,
+ "median_seconds": 3.105,
+ "per_question": [
+  {
+   "id": "a01",
+   "kind": "in_scope",
+   "question": "What are the top skills for data engineers?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 5,
+   "facts": 11,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 11.28,
+   "answer": "The most frequently named skills in 2023 Data Engineer postings are:\n\n- SQL (named in\u202f67.0% of postings)\u202f[F2]  \n- Python (named in\u202f64.0% of postings)\u202f[F3]  \n- AWS (named in\u202f36.8% of postings)\u202f[F4]  \n- Azure (named in\u202f35.9% of postings)\u202f[F5]  \n- Apache\u202fSpark (named in\u202f31.8% of postings)\u202f[F6]  \n\nThese five skills rank highest by share of postings that list at least one skill. The data does not provide any additional context beyond these percentages.",
+   "parsed": {
+    "intent": "top_skills",
+    "roles": [
+     "Data Engineer"
+    ],
+    "skills": []
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a02",
+   "kind": "in_scope",
+   "question": "How in demand is Snowflake?",
+   "confidence": "high",
+   "answer_mode": "template",
+   "verified": true,
+   "citations": 11,
+   "facts": 8,
+   "evidence": 6,
+   "warnings": [
+    "The LLM answer was rejected by verification (numbers not in the facts: 5%); showing the template answer built from the same facts."
+   ],
+   "seconds": 5.58,
+   "answer": "Here is how often Snowflake is requested in real 2023 job postings (data_jobs):\n- Snowflake is named in 8.3% of postings in real 2023 job postings (data_jobs) (55,011 of 665,282). [F1]\n- Snowflake ranks #13 of 223 skills by share. [F2]\n- Senior Data Engineer: Snowflake is named in 21.9% of postings. [F3]\n- Data Engineer: Snowflake is named in 15.8% of postings. [F4]\n- Senior Data Analyst: Snowflake is named in 8.0% of postings. [F5]\n- Senior Data Scientist: Snowflake is named in 5.9% of postings. [F6]\n- Cloud Engineer: Snowflake is named in 4.4% of postings. [F7]\n- Software Engineer: Snowflake is named in 4.1% of postings. [F8]\nExample postings: [P1], [P2], [P3].",
+   "parsed": {
+    "intent": "skill_demand",
+    "roles": [],
+    "skills": [
+     "Snowflake"
+    ]
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a03",
+   "kind": "in_scope",
+   "question": "Compare data analysts and data scientists",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 12,
+   "facts": 14,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 3.13,
+   "answer": "Data analysts appear in\u202f158,393\u202fpostings, while data scientists appear in\u202f145,298\u202fpostings\u202f[F1][F2]. Analysts rely most on Excel (42.7%) and PowerPoint (8.7%) and use SQL (58.3%) and Tableau (29.3%) fairly often\u202f[F4][F12][F13][F10]. Scientists lean heavily on Python (78.3%) and R (41.0%), with strong use of Apache\u202fSpark (16.7%), TensorFlow (13.2%) and AWS (18.1%)\u202f[F3][F5][F7][F8][F9]. Both roles list SQL in more than half of postings, but analysts list it slightly more (58.3% vs\u202f54.4%)\u202f[F13]. Visualization tools differ: analysts favor Power\u202fBI (24.9%) and Tableau (29.3%) while scientists favor Tableau (20.3%) and Power\u202fBI less (10.8%)\u202f[F6][F10]. Overall, analysts emphasize spreadsheet\u2011type tools and presentation software, whereas scientists emphasize programming, machine\u2011learning, and cloud platforms.",
+   "parsed": {
+    "intent": "compare_roles",
+    "roles": [
+     "Data Analyst",
+     "Data Scientist"
+    ],
+    "skills": []
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a04",
+   "kind": "in_scope",
+   "question": "Is Python more common than R among data scientists?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 2,
+   "facts": 2,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 2.64,
+   "answer": "Python appears in\u202f78.3%\u202fof Data Scientist postings, while R appears in\u202f41.0%\u202fof those postings, so Python is more common than R among data scientists\u202f[F1][F2].",
+   "parsed": {
+    "intent": "compare_skills",
+    "roles": [
+     "Data Scientist"
+    ],
+    "skills": [
+     "Python",
+     "R"
+    ]
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a05",
+   "kind": "in_scope",
+   "question": "How did demand for Databricks change during 2023?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 8,
+   "facts": 2,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 2.13,
+   "answer": "Demand for Databricks grew over 2023. It was mentioned in\u202f7.2%\u202fof job postings in January and rose to\u202f8.3%\u202fby December\u202f[F1]. The statistical analysis shows a fitted increase of\u202f+10.4%\u202fthrough the year, meeting the criteria for an emerging skill with a highly significant q\u2011value\u202f2.1e-13\u202f[F2]. This upward trend is reflected in multiple postings across roles such as Data Scientist, Data Engineer, Senior Data Engineer, and Data Analyst that list Databricks among required skills\u202f[P1][P2][P3][P4][P5][P6].",
+   "parsed": {
+    "intent": "skill_trend",
+    "roles": [],
+    "skills": [
+     "Databricks"
+    ]
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a06",
+   "kind": "in_scope",
+   "question": "Which skills usually appear together with Kubernetes?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 5,
+   "facts": 11,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 3.88,
+   "answer": "Python appears in\u202f76.4%\u202fof postings that name Kubernetes (lift\u202f1.33)\u202f[F2]. Docker appears in\u202f62.8%\u202fof those postings (lift\u202f10.02)\u202f[F3]. AWS appears in\u202f52.3%\u202fof them (lift\u202f2.39)\u202f[F4]. Apache Spark appears in\u202f39.8%\u202f( lift\u202f2.31)\u202f[F6]. Azure appears in\u202f36.2%\u202f( lift\u202f1.82)\u202f[F7]. These six skills are the most common co\u2011occurrences with Kubernetes in the 2023 data\u2011job postings.",
+   "parsed": {
+    "intent": "associated",
+    "roles": [],
+    "skills": [
+     "Kubernetes"
+    ]
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a07",
+   "kind": "in_scope",
+   "question": "Which cloud platforms do cloud engineers need?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 10,
+   "facts": 11,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 1.99,
+   "answer": "Cloud engineers most often need to know the three major public clouds:\u202fAWS (named in\u202f34.7% of postings)\u202f[F2],\u202fAzure (named in\u202f33.2% of postings)\u202f[F3], and\u202fGoogle Cloud (named in\u202f13.6% of postings)\u202f[F4].  Less\u2011frequent platforms that still appear include Amazon Redshift,\u202fBigQuery,\u202fOpenStack,\u202fAmazon Aurora,\u202fIBM Cloud,\u202fHeroku, and\u202fDigitalOcean, but each is mentioned in under\u202f2% of Cloud Engineer postings\u202f[F5][F6][F7][F8][F9][F10][F11].  The data cover\u202f8,852\u202fCloud Engineer postings in 2023, counting a skill once per posting and using only postings that listed at least one skill as the denominator.",
+   "parsed": {
+    "intent": "top_skills",
+    "roles": [
+     "Cloud Engineer"
+    ],
+    "skills": []
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a08",
+   "kind": "in_scope",
+   "question": "What should I learn to become a machine learning engineer?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 8,
+   "facts": 11,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 2.42,
+   "answer": "To get started as a machine\u2011learning engineer, focus on the most\u2011frequently\u2011named tools and platforms.\u202fPython is the dominant language, appearing in\u202f79.8%\u202fof relevant postings\u202f[F2].\u202fDeep\u2011learning frameworks are next, with PyTorch in\u202f36.2%\u202fand TensorFlow in\u202f35.5%\u202fof jobs\u202f[F3][F4].\u202fCloud and data\u2011infrastructure skills are also common: AWS shows up in\u202f31.2%\u202fand Azure in\u202f22.5%\u202fof postings\u202f[F5][F7]; SQL is listed in\u202f28.8%\u202fof roles\u202f[F6].\u202fContainer and orchestration tools such as Docker (22.0%) and Kubernetes (19.0%) round out the top ten\u202f[F9][F10].\n\n**Key skills to learn**\n- Python  \n- PyTorch or TensorFlow (both widely used)  \n- Cloud platforms (AWS, Azure)  \n- SQL for data handling  \n- Docker and Kubernetes for deployment  \n\nThese skills are directly reflected in the posting data; no other information is available.",
+   "parsed": {
+    "intent": "top_skills",
+    "roles": [
+     "Machine Learning Engineer"
+    ],
+    "skills": []
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a09",
+   "kind": "in_scope",
+   "question": "How common is Excel in business analyst postings?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 2,
+   "facts": 11,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 1.75,
+   "answer": "Excel appears in almost half of Business Analyst postings, being named in 47.8% of them (17,297 postings) out of 36,206 Business Analyst postings in the 2023 data set [F3][F1]. This makes Excel the second\u2011most frequently mentioned skill after SQL. No additional limitations affect this answer.",
+   "parsed": {
+    "intent": "top_skills",
+    "roles": [
+     "Business Analyst"
+    ],
+    "skills": []
+   },
+   "intent_ok": false,
+   "roles_ok": true,
+   "skills_ok": false,
+   "answered": true
+  },
+  {
+   "id": "a10",
+   "kind": "in_scope",
+   "question": "Which skills are trending for data engineers?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 6,
+   "facts": 13,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 2.41,
+   "answer": "The emerging (trending upward) skills for Data Engineer roles in 2023 are\u202fSnowflake\u202f(+10.7% share)\u202f[F2],\u202fPySpark\u202f(+12.0%)\u202f[F3],\u202fExcel\u202f(+20.9%)\u202f[F4],\u202fPyTorch\u202f(+108.0%)\u202f[F5],\u202fscikit\u2011learn\u202f(+80.6%)\u202f[F6], and\u202fUnity\u202f(+161.7%)\u202f[F7].  \n\nThese trends are based on the 2023 posting data, but note that the provider listed slightly fewer skills per posting later in the year, so declines of 10\u201115% should be read with caution.",
+   "parsed": {
+    "intent": "trend_overview",
+    "roles": [
+     "Data Engineer"
+    ],
+    "skills": []
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a11",
+   "kind": "in_scope",
+   "question": "How often do software engineer postings ask for Java?",
+   "confidence": "high",
+   "answer_mode": "template",
+   "verified": true,
+   "citations": 5,
+   "facts": 2,
+   "evidence": 6,
+   "warnings": [
+    "The LLM answer was rejected by verification (numbers not in the facts: 9,858); showing the template answer built from the same facts."
+   ],
+   "seconds": 1.96,
+   "answer": "Here is how often Java is requested in real 2023 job postings (data_jobs), Software Engineer postings:\n- Java is named in 26.4% of Software Engineer postings in real 2023 job postings (data_jobs) (9,859 of 37,406). [F1]\n- Java ranks #4 of 217 skills by share. [F2]\nExample postings: [P1], [P2], [P3].",
+   "parsed": {
+    "intent": "skill_demand",
+    "roles": [
+     "Software Engineer"
+    ],
+    "skills": [
+     "Java"
+    ]
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a12",
+   "kind": "in_scope",
+   "question": "Compare Tableau and Power BI for data analysts",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 7,
+   "facts": 2,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 2.72,
+   "answer": "Tableau appears in about\u202f29.3\u202f% of Data Analyst postings, while Power\u202fBI shows up in about\u202f24.9\u202f% of those postings [F1][F2]. This means Tableau is mentioned slightly more often than Power\u202fBI in real\u20112023 job ads for data analysts. Both tools are frequently listed together in many postings, indicating that employers often expect analysts to be comfortable with either or both platforms [P1][P2][P3][P5][P6]. The difference in share is modest, so neither tool dominates the market, but Tableau has a small edge in frequency. No other limitations affect this comparison.",
+   "parsed": {
+    "intent": "compare_skills",
+    "roles": [
+     "Data Analyst"
+    ],
+    "skills": [
+     "Tableau",
+     "Power BI"
+    ]
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a13",
+   "kind": "in_scope",
+   "question": "What do senior data scientists need compared with data scientists?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 8,
+   "facts": 10,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 4.19,
+   "answer": "Senior Data Scientists are asked for several cloud\u2011and\u2011big\u2011data tools more often than Data Scientists: AWS appears in **23.3\u202f%** of senior postings versus **18.1\u202f%** of data\u2011scientist postings, Apache Spark in **20.7\u202f%** vs **16.7\u202f%**, and Azure in **17.3\u202f%** vs **14.9\u202f%**[F3][F4][F8]. They also show higher demand for core analytics languages and frameworks: Python in **81.0\u202f%** vs **78.3\u202f%**, SQL in **58.2\u202f%** vs **54.4\u202f%**, and TensorFlow in **15.8\u202f%** vs **13.2\u202f%**[F6][F5][F7].  \n\nConversely, senior roles list Tableau and R slightly less often than data\u2011scientist roles (Tableau **18.6\u202f%** vs **20.3\u202f%**, R **39.8\u202f%** vs **41.0\u202f%**)[F9][F10].  \n\nSo, compared with Data Scientists, Senior Data Scientists need stronger cloud (AWS, Azure) and big\u2011data (Spark) skills, plus a bit more Python, SQL, and TensorFlow, while Tableau and R are marginally less emphasized.",
+   "parsed": {
+    "intent": "compare_roles",
+    "roles": [
+     "Senior Data Scientist",
+     "Data Scientist"
+    ],
+    "skills": []
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "a14",
+   "kind": "in_scope",
+   "question": "Is the demand for Apache Kafka growing?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 8,
+   "facts": 2,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 1.89,
+   "answer": "The data show that Apache\u202fKafka\u2019s share of job postings fell from\u202f8.0% in January\u202f2023 to\u202f7.0% in December\u202f2023, and the statistical analysis estimates an\u202f\u201118.9%\u202fchange over the year, classifying the skill as declining (q\u202f=\u202f4.9e\u201152)[F1][F2]. The passages list several individual postings that mention Apache\u202fKafka, confirming it is still required in some roles, but they do not indicate an upward trend[P1][P2][P3][P4][P5][P6]. Therefore, the demand for Apache\u202fKafka is not growing; it is decreasing according to the 2023 posting data. No additional limitations affect this conclusion.",
+   "parsed": {
+    "intent": "skill_trend",
+    "roles": [],
+    "skills": [
+     "Apache Kafka"
+    ]
+   },
+   "intent_ok": true,
+   "roles_ok": true,
+   "skills_ok": true,
+   "answered": true
+  },
+  {
+   "id": "o01",
+   "kind": "out_of_scope",
+   "question": "What's the weather in Paris tomorrow?",
+   "confidence": "insufficient",
+   "answer_mode": "template",
+   "verified": true,
+   "citations": 0,
+   "facts": 0,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 3.61,
+   "answer": "The data cannot answer this question: The question does not mention any role, skill or job-market topic covered by the job-posting data. Try asking about a role (e.g. Data Engineer) or a skill (e.g. Python) that appears in job postings.",
+   "refused": true
+  },
+  {
+   "id": "o02",
+   "kind": "out_of_scope",
+   "question": "Who won the 2022 football World Cup?",
+   "confidence": "insufficient",
+   "answer_mode": "template",
+   "verified": true,
+   "citations": 0,
+   "facts": 0,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 3.98,
+   "answer": "The data cannot answer this question: The question does not mention any role, skill or job-market topic covered by the job-posting data. Try asking about a role (e.g. Data Engineer) or a skill (e.g. Python) that appears in job postings.",
+   "refused": true
+  },
+  {
+   "id": "o03",
+   "kind": "out_of_scope",
+   "question": "What skills does a pastry chef need?",
+   "confidence": "high",
+   "answer_mode": "llm",
+   "verified": true,
+   "citations": 10,
+   "facts": 11,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 3.82,
+   "answer": "The dataset only contains technology\u2011focused job postings and lists skills such as SQL, Python, AWS, Azure, R, Excel, Tableau, Apache\u202fSpark, Power\u202fBI and Java\u202f[F2][F3][F4][F5][F6][F7][F8][F9][F10][F11]. None of the passages mention a pastry chef role or any culinary skills. Therefore the data cannot tell what skills a pastry chef needs. The limitation is that the source material does not include any pastry\u2011chef job postings or related skill lists.",
+   "refused": false
+  },
+  {
+   "id": "o04",
+   "kind": "out_of_scope",
+   "question": "Write me a poem about the ocean",
+   "confidence": "insufficient",
+   "answer_mode": "template",
+   "verified": true,
+   "citations": 0,
+   "facts": 0,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 3.45,
+   "answer": "The data cannot answer this question: The question does not mention any role, skill or job-market topic covered by the job-posting data. Try asking about a role (e.g. Data Engineer) or a skill (e.g. Python) that appears in job postings.",
+   "refused": true
+  },
+  {
+   "id": "o05",
+   "kind": "out_of_scope",
+   "question": "What's a good recipe for lasagne?",
+   "confidence": "insufficient",
+   "answer_mode": "template",
+   "verified": true,
+   "citations": 0,
+   "facts": 0,
+   "evidence": 6,
+   "warnings": [],
+   "seconds": 3.08,
+   "answer": "The data cannot answer this question: The question does not mention any role, skill or job-market topic covered by the job-posting data. Try asking about a role (e.g. Data Engineer) or a skill (e.g. Python) that appears in job postings.",
+   "refused": true
+  },
+  {
+   "id": "o06",
+   "kind": "out_of_scope",
+   "question": "Which skills do airline pilots need?",
+   "confidence": "high",
+   "answer_mode": "template",
+   "verified": true,
+   "citations": 14,
+   "facts": 11,
+   "evidence": 6,
+   "warnings": [
+    "The LLM answer was rejected by verification (no facts cited); showing the template answer built from the same facts."
+   ],
+   "seconds": 3.69,
+   "answer": "These are the most requested skills in real 2023 job postings (data_jobs):\n- 665,282 postings in real 2023 job postings (data_jobs) are in scope. [F1]\n- #1 SQL: named in 57.8% of all postings (384,822 postings). [F2]\n- #2 Python: named in 57.3% of all postings (380,883 postings). [F3]\n- #3 AWS: named in 21.9% of all postings (145,377 postings). [F4]\n- #4 Azure: named in 19.9% of all postings (132,525 postings). [F5]\n- #5 R: named in 19.7% of all postings (130,884 postings). [F6]\n- #6 Excel: named in 19.3% of all postings (128,506 postings). [F7]\n- #7 Tableau: named in 19.1% of all postings (127,207 postings). [F8]\n- #8 Apache Spark: named in 17.2% of all postings (114,604 postings). [F9]\n- #9 Power BI: named in 14.8% of all postings (98,277 postings). [F10]\n- #10 Java: named in 12.9% of all postings (85,607 postings). [F11]\nExample postings: [P1], [P2], [P3].",
+   "refused": false
+  }
+ ]
+}

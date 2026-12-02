@@ -121,6 +121,9 @@ def test_evidence_and_evaluation_endpoints(client):
     assert client.get("/api/evidence/documents/999999").status_code == 404
     ev = client.get("/api/evaluation/metrics").json()
     assert ev["skill_extraction"]["status"] == "measured"
-    assert ev["rag_retrieval"]["status"] == "not_evaluated"
+    for key in ("retrieval", "nl2sql", "assistant", "recommendations", "forecasting"):
+        assert ev[key]["status"] in ("measured", "not_evaluated")
+        if ev[key]["status"] == "not_evaluated":
+            assert ev[key]["planned"].startswith("Run: python -m")
     # Search needs built indexes; in the isolated test data dir there are none.
     assert client.get("/api/search", params={"query": "python"}).status_code == 503

@@ -1,0 +1,108 @@
+# Retrieval benchmark (Phase 13).
+#
+# Relevance is defined by a RULE over passage metadata, written before any system was run, so no labels were
+# chosen by looking at system output:
+#   real:      a passage is relevant if it lists ALL `skills` and (when `role` is given) the role is among the
+#              roles that use that skill list.
+#   synthetic: a passage is relevant if its role is in `roles` (a job family). The query describes the work
+#              without naming the role, so it tests meaning rather than title matching.
+# `style`: keyword (terse), natural (a sentence), alias (uses a synonym or abbreviation: k8s, postgres, GCP, ...).
+# Labels were written by the same assistant that built the system; see docs/evaluation/retrieval.md.
+
+real:
+  - {id: r01, style: keyword, query: "data engineer spark kafka", role: Data Engineer, skills: [Apache Spark, Apache Kafka]}
+  - {id: r02, style: natural, query: "Which data engineering jobs ask for Airflow and Snowflake?", role: Data Engineer, skills: [Apache Airflow, Snowflake]}
+  - {id: r03, style: alias, query: "devops roles with k8s and terraform", skills: [Kubernetes, Terraform]}
+  - {id: r04, style: alias, query: "analyst jobs needing postgres", role: Data Analyst, skills: [PostgreSQL]}
+  - {id: r05, style: alias, query: "cloud engineer GCP", role: Cloud Engineer, skills: [Google Cloud]}
+  - {id: r06, style: natural, query: "machine learning engineer positions that use PyTorch", role: Machine Learning Engineer, skills: [PyTorch]}
+  - {id: r07, style: keyword, query: "tableau power bi data analyst", role: Data Analyst, skills: [Tableau, Power BI]}
+  - {id: r08, style: natural, query: "data scientist roles requiring R and SAS", role: Data Scientist, skills: [R, SAS]}
+  - {id: r09, style: keyword, query: "scala spark databricks", skills: [Scala, Apache Spark, Databricks]}
+  - {id: r10, style: alias, query: "ML engineer tensorflow and docker", role: Machine Learning Engineer, skills: [TensorFlow, Docker]}
+  - {id: r11, style: natural, query: "software engineering jobs that use Java and Kubernetes", role: Software Engineer, skills: [Java, Kubernetes]}
+  - {id: r12, style: keyword, query: "business analyst excel sql", role: Business Analyst, skills: [Excel, SQL]}
+  - {id: r13, style: alias, query: "redshift and aws data pipelines", skills: [Amazon Redshift, AWS]}
+  - {id: r14, style: natural, query: "Show me postings that combine Go with Docker", skills: [Go, Docker]}
+  - {id: r15, style: keyword, query: "bigquery looker", skills: [BigQuery, Looker]}
+  - {id: r16, style: alias, query: "sklearn pandas numpy data scientist", role: Data Scientist, skills: [scikit-learn, Pandas, NumPy]}
+  - {id: r17, style: natural, query: "senior data engineer jobs asking for Kafka and Cassandra", role: Senior Data Engineer, skills: [Apache Kafka, Cassandra]}
+  - {id: r18, style: keyword, query: "azure databricks pyspark", skills: [Azure, Databricks, PySpark]}
+  - {id: r19, style: alias, query: "MS SQL Server and SSIS ETL work", skills: [SQL Server, SSIS]}
+  - {id: r20, style: natural, query: "cloud jobs that need Ansible and Linux", role: Cloud Engineer, skills: [Ansible, Linux]}
+  - {id: r21, style: keyword, query: "mongodb elasticsearch", skills: [MongoDB, Elasticsearch]}
+  - {id: r22, style: natural, query: "data analyst jobs that use Qlik", role: Data Analyst, skills: [Qlik]}
+
+synthetic:
+  - id: s01
+    style: natural
+    query: "someone who configures firewalls, monitors network intrusions and responds to security incidents"
+    roles: [Network Security Analyst, Network Security Engineer, Network Security Specialist, Cybersecurity Analyst, "Security Operations Center (SOC) Analyst", Security Consultant]
+  - id: s02
+    style: natural
+    query: "builds and maintains ETL pipelines and data warehouses"
+    roles: [Data Engineer, Big Data Engineer, ETL Developer, Data Architect]
+  - id: s03
+    style: natural
+    query: "trains predictive models and deploys machine learning systems"
+    roles: [Machine Learning Engineer, Data Scientist]
+  - id: s04
+    style: natural
+    query: "designs responsive user interfaces with HTML, CSS and JavaScript"
+    roles: [Front-End Developer, Frontend Developer, Frontend Web Developer, Frontend Web Designer, UI/UX Front-End Developer, JavaScript Developer, Web Designer, UI/UX Developer]
+  - id: s05
+    style: natural
+    query: "writes automated test scripts and checks software quality before release"
+    roles: [Automation Test Engineer, Automation Tester, Test Automation Engineer, QA Tester, Software QA Tester, Quality Assurance Analyst, Performance Tester, Performance Testing Specialist, QA Manager]
+  - id: s06
+    style: natural
+    query: "manages CI/CD pipelines, infrastructure automation and cloud deployments"
+    roles: [DevOps Engineer, Cloud Systems Engineer, Cloud Architect, Systems Engineer]
+  - id: s07
+    style: natural
+    query: "improves website rankings in search engines through keyword research"
+    roles: [SEO Specialist, SEO Analyst, Technical SEO Analyst, Technical SEO Specialist, SEO Content Strategist, SEO Copywriter, Content SEO Strategist, Search Engine Marketer, SEM Analyst]
+  - id: s08
+    style: natural
+    query: "maintains databases, tunes queries and handles backups and recovery"
+    roles: [Database Administrator, Database Developer, SQL Database Developer, Database Analyst, NoSQL Database Engineer, Database Security Specialist]
+  - id: s09
+    style: natural
+    query: "builds dashboards and reports to support business decisions"
+    roles: [Business Intelligence Analyst, Data Analyst, Data Business Analyst, Business Systems Analyst, IT Business Analyst, Marketing Analytics Specialist]
+  - id: s10
+    style: natural
+    query: "develops server-side APIs and backend services"
+    roles: [Backend Developer, Backend Web Developer, API Developer, Java Backend Developer, Server Developer, Full-Stack Developer, Java Software Engineer]
+  - id: s11
+    style: natural
+    query: "resolves user hardware and software problems at the help desk"
+    roles: [Help Desk Analyst, Help Desk Support Specialist, IT Support Specialist, Desktop Support Technician, Technical Support Specialist, Network Support Specialist]
+  - id: s12
+    style: natural
+    query: "conducts user research and usability testing to improve product experience"
+    roles: [User Researcher, Usability Analyst, User Experience Designer, UX Strategist, UX/UI Designer, UI/UX Designer, Interaction Designer]
+  - id: s13
+    style: natural
+    query: "builds apps for iOS and Android phones"
+    roles: [Mobile App Developer]
+  - id: s14
+    style: natural
+    query: "administers servers, user accounts and operating systems for an organisation"
+    roles: [System Administrator, Systems Administrator, IT Systems Administrator, Network Administrator]
+  - id: s15
+    style: natural
+    query: "designs the overall technical architecture of enterprise systems"
+    roles: [Solution Architect, Enterprise Architect, Cloud Architect, Data Architect]
+  - id: s16
+    style: natural
+    query: "plans IT projects, manages timelines and coordinates technical teams"
+    roles: [IT Project Manager, Project Manager, Agile Project Manager, Technical Product Manager, IT Director]
+  - id: s17
+    style: keyword
+    query: "routers switches network design"
+    roles: [Network Engineer, Wireless Network Engineer, Network Administrator, Network Performance Analyst]
+  - id: s18
+    style: keyword
+    query: "statistical analysis python data visualization"
+    roles: [Data Scientist, Data Analyst, Data Analyst Researcher, Research Analyst]

@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     rag_reranker: bool = True
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    # CPU threads for the embedding / reranker models. None = half the visible cores (at least 1): using all of
+    # them oversubscribes containers with a CPU quota, which made one short encode ~50x slower in testing.
+    torch_threads: int | None = Field(default=None, ge=1, le=64)
 
     max_upload_mb: int = Field(default=10, ge=1, le=50)  # resumes
     ingestion_max_upload_mb: int = Field(default=2048, ge=1)  # dataset CSVs

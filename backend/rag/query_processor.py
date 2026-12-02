@@ -165,6 +165,27 @@ _STOP_LEAD = {"the", "a", "an", "for", "of", "and", "between", "are", "is", "to"
               "what", "which", "how", "do", "does", "become", "being", "be", "most", "common", "skills"}
 
 
+# "What skills does a pastry chef need?", "Which skills do airline pilots require?": an occupation that is not a
+# known role and has no tech suffix (engineer, analyst, ...).
+_NEEDS_PHRASE = re.compile(r"\b(?:does|do|would|should)\s+(?:an?\s+|the\s+)?((?:[A-Za-z+#./-]+\s){0,2}[A-Za-z+#./-]+)\s+"
+                           r"(?:need|require|use|have|know|learn)\b", re.I)
+_NOT_OCCUPATIONS = {"i", "you", "we", "they", "he", "she", "it", "people", "employers", "companies", "jobs",
+                    "postings", "roles", "recruiters", "most", "skills", "candidates", "beginners", "students",
+                    "freshers", "graduates", "these", "those", "both", "all", "employers", "firms", "teams"}
+
+
+def _occupation_phrase(q: str, spans: list[tuple[int, int]]) -> tuple[str, tuple[int, int]] | None:
+    m = _NEEDS_PHRASE.search(q)
+    if not m or any(m.start(1) < e and m.end(1) > s for s, e in spans):
+        return None
+    phrase = m.group(1).strip()
+    if phrase.lower() in _NOT_OCCUPATIONS or phrase.split()[0].lower() in _NOT_OCCUPATIONS or len(phrase) < 3:
+        return None
+    if _extractor().extract(phrase):  # "Python users" names a skill, not an occupation
+        return None
+    return phrase, (m.start(1), m.end(1))
+
+
 def _unknown_role_phrase(q: str, spans: list[tuple[int, int]]) -> tuple[str, tuple[int, int]] | None:
     """A role-like phrase ("AI engineer", "prompt engineers") that matched no known role."""
     for m in re.finditer(r"\b((?:[A-Za-z+#./-]+\s){1,2})" + _ROLE_SUFFIX + r"\b", q, re.I):
@@ -186,7 +207,7 @@ def parse(question: str, history: list[dict] | None = None) -> ParsedQuery:
     tax = get_taxonomy()
 
     pq.roles, role_spans = _find_roles(q)
-    found_unknown = _unknown_role_phrase(q, role_spans) if not pq.roles else None
+    found_unknown = (_unknown_role_phrase(q, role_spans) or _occupation_phrase(q, role_spans)) if not pq.roles else None
     if found_unknown:
         unknown, span = found_unknown
         role_spans.append(span)  # "AI" in "AI engineer" is part of the role, not a skill
@@ -206,11 +227,17 @@ def parse(question: str, history: list[dict] | None = None) -> ParsedQuery:
             pq.notes.append(f"There is no '{unknown}' role in the data, and no role is close enough to stand in "
                             f"for it. The nearest roles are {', '.join(pq.role_suggestions)}.")
 
-    for m in _extractor().extract(q):
-        if any(m.start < e and m.end > s for s, e in role_spans):
+    ext = _extractor()
+    found = [(m.start, m.end, m.skill) for m in ext.extract(q)]
+    if ext.context is not None:  # questions name skills directly: "How common is Excel?" needs no cue word
+        taken = [(s, e) for s, e, _ in found]
+        extra = [c for c in ext.context.candidates(q) if not any(c[0] < e and c[1] > s for s, e in taken)]
+        found += ext.context.validate_named(q, extra)
+    for start, end, skill in sorted(found):
+        if any(start < e and end > s for s, e in role_spans):
             continue  # "machine learning" inside "machine learning jobs" is the role, not a skill
-        if m.skill not in pq.skills:
-            pq.skills.append(m.skill)
+        if skill not in pq.skills:
+            pq.skills.append(skill)
 
     for pat, cat in CATEGORY_WORDS.items():
         if re.search(pat, q, re.I) and cat not in pq.categories:

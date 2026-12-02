@@ -33,10 +33,23 @@ os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 _MAX_PHRASE_TOKENS = 8
 
 
+def configure_torch_threads() -> int:
+    """Apply SKILLSCOPE_TORCH_THREADS (default: half the visible cores). Returns the thread count used."""
+    import torch
+
+    from backend.config import get_settings
+
+    n = get_settings().torch_threads or max(1, (os.cpu_count() or 2) // 2)
+    if torch.get_num_threads() != n:
+        torch.set_num_threads(n)
+    return n
+
+
 @lru_cache
 def load_model(name: str = DEFAULT_MODEL):
     from sentence_transformers import SentenceTransformer
 
+    configure_torch_threads()
     logger.info("Loading sentence-transformer %s", name)
     return SentenceTransformer(name, device="cpu")
 

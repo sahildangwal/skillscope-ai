@@ -1,0 +1,3828 @@
+{
+ "generated_at": "2026-12-02T17:03:30+00:00",
+ "k": 10,
+ "queries": 40,
+ "summary": {
+  "all": {
+   "queries": 40,
+   "systems": {
+    "keyword": {
+     "p@5": 0.71,
+     "p@10": 0.58,
+     "mrr": 0.8354166666666666,
+     "ndcg@10": 0.7574530132085894,
+     "recall@10": 0.7896164021164022,
+     "median_ms": 28.8
+    },
+    "semantic": {
+     "p@5": 0.7550000000000001,
+     "p@10": 0.6,
+     "mrr": 0.95,
+     "ndcg@10": 0.7971259527087741,
+     "recall@10": 0.804805996472663,
+     "median_ms": 55.599999999999994
+    },
+    "hybrid": {
+     "p@5": 0.78,
+     "p@10": 0.6575,
+     "mrr": 0.9291666666666666,
+     "ndcg@10": 0.8470896225156668,
+     "recall@10": 0.8583553791887125,
+     "median_ms": 85.2
+    },
+    "hybrid_rerank": {
+     "p@5": 0.8049999999999999,
+     "p@10": 0.7024999999999999,
+     "mrr": 0.9625,
+     "ndcg@10": 0.8839178570691455,
+     "recall@10": 0.819620811287478,
+     "median_ms": 561.3
+    }
+   }
+  },
+  "real": {
+   "queries": 22,
+   "systems": {
+    "keyword": {
+     "p@5": 0.7272727272727273,
+     "p@10": 0.7136363636363636,
+     "mrr": 0.731060606060606,
+     "ndcg@10": 0.7065759302202828,
+     "recall@10": null,
+     "median_ms": 33.4
+    },
+    "semantic": {
+     "p@5": 0.8090909090909091,
+     "p@10": 0.740909090909091,
+     "mrr": 0.9090909090909091,
+     "ndcg@10": 0.7623306535475678,
+     "recall@10": null,
+     "median_ms": 64.3
+    },
+    "hybrid": {
+     "p@5": 0.8545454545454546,
+     "p@10": 0.8227272727272726,
+     "mrr": 0.8939393939393938,
+     "ndcg@10": 0.8299176692622047,
+     "recall@10": null,
+     "median_ms": 101.7
+    },
+    "hybrid_rerank": {
+     "p@5": 0.9090909090909091,
+     "p@10": 0.9181818181818181,
+     "mrr": 0.9318181818181818,
+     "ndcg@10": 0.9104342435208737,
+     "recall@10": null,
+     "median_ms": 487.95
+    }
+   }
+  },
+  "style:keyword": {
+   "queries": 9,
+   "systems": {
+    "keyword": {
+     "p@5": 0.911111111111111,
+     "p@10": 0.8,
+     "mrr": 0.9444444444444444,
+     "ndcg@10": 0.9243508612957068,
+     "recall@10": 0.875,
+     "median_ms": 30.3
+    },
+    "semantic": {
+     "p@5": 0.6888888888888888,
+     "p@10": 0.6111111111111112,
+     "mrr": 1.0,
+     "ndcg@10": 0.7350127631852409,
+     "recall@10": 0.625,
+     "median_ms": 57.0
+    },
+    "hybrid": {
+     "p@5": 0.8666666666666666,
+     "p@10": 0.7888888888888889,
+     "mrr": 0.9444444444444444,
+     "ndcg@10": 0.9076272354282319,
+     "recall@10": 0.875,
+     "median_ms": 97.4
+    },
+    "hybrid_rerank": {
+     "p@5": 0.7777777777777778,
+     "p@10": 0.7777777777777778,
+     "mrr": 0.9444444444444444,
+     "ndcg@10": 0.875154009817912,
+     "recall@10": 0.75,
+     "median_ms": 547.4
+    }
+   }
+  },
+  "style:natural": {
+   "queries": 24,
+   "systems": {
+    "keyword": {
+     "p@5": 0.6916666666666668,
+     "p@10": 0.5291666666666667,
+     "mrr": 0.8576388888888888,
+     "ndcg@10": 0.7732331630073005,
+     "recall@10": 0.7789434523809524,
+     "median_ms": 9.350000000000001
+    },
+    "semantic": {
+     "p@5": 0.775,
+     "p@10": 0.5625,
+     "mrr": 0.9583333333333334,
+     "ndcg@10": 0.8405606376427195,
+     "recall@10": 0.827281746031746,
+     "median_ms": 23.0
+    },
+    "hybrid": {
+     "p@5": 0.7583333333333334,
+     "p@10": 0.6,
+     "mrr": 0.9513888888888888,
+     "ndcg@10": 0.8660695945256878,
+     "recall@10": 0.8562748015873016,
+     "median_ms": 33.05
+    },
+    "hybrid_rerank": {
+     "p@5": 0.8000000000000002,
+     "p@10": 0.6375000000000001,
+     "mrr": 1.0,
+     "ndcg@10": 0.9053533058130915,
+     "recall@10": 0.8283234126984127,
+     "median_ms": 742.4000000000001
+    }
+   }
+  },
+  "style:alias": {
+   "queries": 7,
+   "systems": {
+    "keyword": {
+     "p@5": 0.5142857142857143,
+     "p@10": 0.4714285714285714,
+     "mrr": 0.619047619047619,
+     "ndcg@10": 0.48876669492957076,
+     "recall@10": null,
+     "median_ms": 34.3
+    },
+    "semantic": {
+     "p@5": 0.7714285714285714,
+     "p@10": 0.7142857142857143,
+     "mrr": 0.8571428571428571,
+     "ndcg@10": 0.7280668480369324,
+     "recall@10": null,
+     "median_ms": 65.0
+    },
+    "hybrid": {
+     "p@5": 0.7428571428571429,
+     "p@10": 0.6857142857142858,
+     "mrr": 0.8333333333333333,
+     "ndcg@10": 0.7041813590222967,
+     "recall@10": null,
+     "median_ms": 106.4
+    },
+    "hybrid_rerank": {
+     "p@5": 0.8571428571428571,
+     "p@10": 0.8285714285714285,
+     "mrr": 0.8571428571428571,
+     "ndcg@10": 0.8216926935557755,
+     "recall@10": null,
+     "median_ms": 490.5
+    }
+   }
+  },
+  "synthetic": {
+   "queries": 18,
+   "systems": {
+    "keyword": {
+     "p@5": 0.6888888888888889,
+     "p@10": 0.4166666666666667,
+     "mrr": 0.9629629629629629,
+     "ndcg@10": 0.8196361146387416,
+     "recall@10": 0.7896164021164022,
+     "median_ms": 8.0
+    },
+    "semantic": {
+     "p@5": 0.6888888888888889,
+     "p@10": 0.42777777777777776,
+     "mrr": 1.0,
+     "ndcg@10": 0.8396535405724708,
+     "recall@10": 0.804805996472663,
+     "median_ms": 21.6
+    },
+    "hybrid": {
+     "p@5": 0.6888888888888889,
+     "p@10": 0.4555555555555556,
+     "mrr": 0.9722222222222222,
+     "ndcg@10": 0.8680775653810096,
+     "recall@10": 0.8583553791887125,
+     "median_ms": 29.9
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6777777777777778,
+     "p@10": 0.4388888888888889,
+     "mrr": 1.0,
+     "ndcg@10": 0.8515089402948115,
+     "recall@10": 0.819620811287478,
+     "median_ms": 832.05
+    }
+   }
+  }
+ },
+ "ndcg_comparisons": {
+  "hybrid_rerank vs hybrid": {
+   "mean_diff": 0.03682823455347896,
+   "ci95": [
+    -0.012158077635956022,
+    0.08698780444194201
+   ]
+  },
+  "hybrid vs keyword": {
+   "mean_diff": 0.08963660930707748,
+   "ci95": [
+    0.04213385006543509,
+    0.14489636266114891
+   ]
+  },
+  "hybrid vs semantic": {
+   "mean_diff": 0.049963669806892694,
+   "ci95": [
+    -0.013587205846873984,
+    0.11531909402749915
+   ]
+  },
+  "hybrid_rerank vs keyword": {
+   "mean_diff": 0.12646484386055643,
+   "ci95": [
+    0.05463078434069193,
+    0.20316004102880733
+   ]
+  },
+  "hybrid_rerank vs semantic": {
+   "mean_diff": 0.08679190436037165,
+   "ci95": [
+    0.016337848542060888,
+    0.15786780743209033
+   ]
+  }
+ },
+ "per_query": [
+  {
+   "id": "r01",
+   "dataset": "real",
+   "style": "keyword",
+   "query": "data engineer spark kafka",
+   "relevant_in_corpus": 9291,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.8701249883466592,
+     "recall@10": null,
+     "ms": 29.4,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.7093753650484099,
+     "recall@10": null,
+     "ms": 55.4,
+     "relevant": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.8521705090845474,
+     "recall@10": null,
+     "ms": 84.4,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.8200685179888282,
+     "recall@10": null,
+     "ms": 551.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r02",
+   "dataset": "real",
+   "style": "natural",
+   "query": "Which data engineering jobs ask for Airflow and Snowflake?",
+   "relevant_in_corpus": 3033,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.933745776545611,
+     "recall@10": null,
+     "ms": 28.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.7421246259355072,
+     "recall@10": null,
+     "ms": 69.0,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.8,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.914856882358379,
+     "recall@10": null,
+     "ms": 97.6,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 544.1,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r03",
+   "dataset": "real",
+   "style": "alias",
+   "query": "devops roles with k8s and terraform",
+   "relevant_in_corpus": 4189,
+   "systems": {
+    "keyword": {
+     "p@5": 0.6,
+     "p@10": 0.6,
+     "mrr": 0.3333333333333333,
+     "ndcg@10": 0.4990267326507382,
+     "recall@10": null,
+     "ms": 34.3,
+     "relevant": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 65.0,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.6,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.8048109992093389,
+     "recall@10": null,
+     "ms": 106.4,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 505.1,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r04",
+   "dataset": "real",
+   "style": "alias",
+   "query": "analyst jobs needing postgres",
+   "relevant_in_corpus": 968,
+   "systems": {
+    "keyword": {
+     "p@5": 0.0,
+     "p@10": 0.0,
+     "mrr": 0.0,
+     "ndcg@10": 0.0,
+     "recall@10": null,
+     "ms": 30.9,
+     "relevant": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.7,
+     "mrr": 0.5,
+     "ndcg@10": 0.642923523403608,
+     "recall@10": null,
+     "ms": 63.6,
+     "relevant": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.4,
+     "p@10": 0.4,
+     "mrr": 0.3333333333333333,
+     "ndcg@10": 0.33480714634441017,
+     "recall@10": null,
+     "ms": 131.0,
+     "relevant": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6,
+     "p@10": 0.6,
+     "mrr": 0.5,
+     "ndcg@10": 0.5278432933752526,
+     "recall@10": null,
+     "ms": 561.6,
+     "relevant": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "r05",
+   "dataset": "real",
+   "style": "alias",
+   "query": "cloud engineer GCP",
+   "relevant_in_corpus": 822,
+   "systems": {
+    "keyword": {
+     "p@5": 0.6,
+     "p@10": 0.5,
+     "mrr": 1.0,
+     "ndcg@10": 0.58874982024632,
+     "recall@10": null,
+     "ms": 30.8,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.6,
+     "p@10": 0.6,
+     "mrr": 0.5,
+     "ndcg@10": 0.5519699720241614,
+     "recall@10": null,
+     "ms": 57.0,
+     "relevant": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.8,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.7721596254947202,
+     "recall@10": null,
+     "ms": 98.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 522.8,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r06",
+   "dataset": "real",
+   "style": "natural",
+   "query": "machine learning engineer positions that use PyTorch",
+   "relevant_in_corpus": 2294,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.9216017310213246,
+     "recall@10": null,
+     "ms": 42.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 65.6,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 108.0,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 480.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r07",
+   "dataset": "real",
+   "style": "keyword",
+   "query": "tableau power bi data analyst",
+   "relevant_in_corpus": 5612,
+   "systems": {
+    "keyword": {
+     "p@5": 0.8,
+     "p@10": 0.8,
+     "mrr": 0.5,
+     "ndcg@10": 0.7104770117651426,
+     "recall@10": null,
+     "ms": 30.4,
+     "relevant": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.9305687780632227,
+     "recall@10": null,
+     "ms": 54.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.4,
+     "p@10": 0.7,
+     "mrr": 0.5,
+     "ndcg@10": 0.575073986183329,
+     "recall@10": null,
+     "ms": 85.2,
+     "relevant": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.8,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.8611375561264454,
+     "recall@10": null,
+     "ms": 546.4,
+     "relevant": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r08",
+   "dataset": "real",
+   "style": "natural",
+   "query": "data scientist roles requiring R and SAS",
+   "relevant_in_corpus": 3191,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 47.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.8572048559638626,
+     "recall@10": null,
+     "ms": 122.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 108.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 446.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r09",
+   "dataset": "real",
+   "style": "keyword",
+   "query": "scala spark databricks",
+   "relevant_in_corpus": 3252,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 28.6,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 61.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 115.3,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 792.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r10",
+   "dataset": "real",
+   "style": "alias",
+   "query": "ML engineer tensorflow and docker",
+   "relevant_in_corpus": 669,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.8643145546088337,
+     "recall@10": null,
+     "ms": 42.6,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 0.4,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.4422195942380129,
+     "recall@10": null,
+     "ms": 67.6,
+     "relevant": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.8603818544462508,
+     "recall@10": null,
+     "ms": 111.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 490.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r11",
+   "dataset": "real",
+   "style": "natural",
+   "query": "software engineering jobs that use Java and Kubernetes",
+   "relevant_in_corpus": 1823,
+   "systems": {
+    "keyword": {
+     "p@5": 0.4,
+     "p@10": 0.5,
+     "mrr": 0.5,
+     "ndcg@10": 0.44270017573363163,
+     "recall@10": null,
+     "ms": 41.0,
+     "relevant": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.7,
+     "mrr": 0.5,
+     "ndcg@10": 0.6281460426238844,
+     "recall@10": null,
+     "ms": 67.2,
+     "relevant": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.6,
+     "p@10": 0.6,
+     "mrr": 0.3333333333333333,
+     "ndcg@10": 0.4990267326507382,
+     "recall@10": null,
+     "ms": 85.2,
+     "relevant": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 472.1,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r12",
+   "dataset": "real",
+   "style": "keyword",
+   "query": "business analyst excel sql",
+   "relevant_in_corpus": 2940,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 30.3,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.6871952210980248,
+     "recall@10": null,
+     "ms": 57.0,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.9266360779006398,
+     "recall@10": null,
+     "ms": 102.0,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 467.0,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r13",
+   "dataset": "real",
+   "style": "alias",
+   "query": "redshift and aws data pipelines",
+   "relevant_in_corpus": 10523,
+   "systems": {
+    "keyword": {
+     "p@5": 0.8,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.7818048722226499,
+     "recall@10": null,
+     "ms": 29.8,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.9305687780632227,
+     "recall@10": null,
+     "ms": 55.8,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 87.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 446.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r14",
+   "dataset": "real",
+   "style": "natural",
+   "query": "Show me postings that combine Go with Docker",
+   "relevant_in_corpus": 2514,
+   "systems": {
+    "keyword": {
+     "p@5": 0.4,
+     "p@10": 0.7,
+     "mrr": 0.25,
+     "ndcg@10": 0.5309999066793252,
+     "recall@10": null,
+     "ms": 32.5,
+     "relevant": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.933745776545611,
+     "recall@10": null,
+     "ms": 63.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 89.1,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 390.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r15",
+   "dataset": "real",
+   "style": "keyword",
+   "query": "bigquery looker",
+   "relevant_in_corpus": 1841,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 32.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.7183627972686238,
+     "recall@10": null,
+     "ms": 73.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 97.4,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 459.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r16",
+   "dataset": "real",
+   "style": "alias",
+   "query": "sklearn pandas numpy data scientist",
+   "relevant_in_corpus": 1968,
+   "systems": {
+    "keyword": {
+     "p@5": 0.0,
+     "p@10": 0.0,
+     "mrr": 0.0,
+     "ndcg@10": 0.0,
+     "recall@10": null,
+     "ms": 41.7,
+     "relevant": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.5,
+     "mrr": 1.0,
+     "ndcg@10": 0.623574432899073,
+     "recall@10": null,
+     "ms": 95.6,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.4,
+     "p@10": 0.4,
+     "mrr": 0.5,
+     "ndcg@10": 0.3783033006761697,
+     "recall@10": null,
+     "ms": 141.1,
+     "relevant": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.4,
+     "p@10": 0.2,
+     "mrr": 0.5,
+     "ndcg@10": 0.22400556151517553,
+     "recall@10": null,
+     "ms": 485.4,
+     "relevant": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "r17",
+   "dataset": "real",
+   "style": "natural",
+   "query": "senior data engineer jobs asking for Kafka and Cassandra",
+   "relevant_in_corpus": 623,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 45.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 0.4,
+     "p@10": 0.3,
+     "mrr": 0.5,
+     "ndcg@10": 0.3222722491219547,
+     "recall@10": null,
+     "ms": 72.4,
+     "relevant": [
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.8553475075669356,
+     "recall@10": null,
+     "ms": 110.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 561.0,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r18",
+   "dataset": "real",
+   "style": "keyword",
+   "query": "azure databricks pyspark",
+   "relevant_in_corpus": 2913,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.933745776545611,
+     "recall@10": null,
+     "ms": 36.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 0.6,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.8048109992093389,
+     "recall@10": null,
+     "ms": 117.9,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 128.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6,
+     "p@10": 0.7,
+     "mrr": 0.5,
+     "ndcg@10": 0.5964984284535196,
+     "recall@10": null,
+     "ms": 547.4,
+     "relevant": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r19",
+   "dataset": "real",
+   "style": "alias",
+   "query": "MS SQL Server and SSIS ETL work",
+   "relevant_in_corpus": 3889,
+   "systems": {
+    "keyword": {
+     "p@5": 0.6,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.6874708847784535,
+     "recall@10": null,
+     "ms": 41.2,
+     "relevant": [
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.905211635630449,
+     "recall@10": null,
+     "ms": 68.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.7788065869851872,
+     "recall@10": null,
+     "ms": 94.8,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 456.8,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r20",
+   "dataset": "real",
+   "style": "natural",
+   "query": "cloud jobs that need Ansible and Linux",
+   "relevant_in_corpus": 296,
+   "systems": {
+    "keyword": {
+     "p@5": 0.8,
+     "p@10": 0.9,
+     "mrr": 0.5,
+     "ndcg@10": 0.7799082337019198,
+     "recall@10": null,
+     "ms": 37.6,
+     "relevant": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 61.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.9305687780632227,
+     "recall@10": null,
+     "ms": 101.4,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 496.6,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r21",
+   "dataset": "real",
+   "style": "keyword",
+   "query": "mongodb elasticsearch",
+   "relevant_in_corpus": 1100,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 37.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 0.2,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.41939799988819815,
+     "recall@10": null,
+     "ms": 62.8,
+     "relevant": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 109.3,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 460.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "r22",
+   "dataset": "real",
+   "style": "natural",
+   "query": "data analyst jobs that use Qlik",
+   "relevant_in_corpus": 2075,
+   "systems": {
+    "keyword": {
+     "p@5": 0.0,
+     "p@10": 0.0,
+     "mrr": 0.0,
+     "ndcg@10": 0.0,
+     "recall@10": null,
+     "ms": 29.0,
+     "relevant": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 0.9216017310213246,
+     "recall@10": null,
+     "ms": 57.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.8,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.7752387368046298,
+     "recall@10": null,
+     "ms": 91.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 1.0,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": null,
+     "ms": 464.3,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "s01",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "someone who configures firewalls, monitors network intrusions and responds to security incidents",
+   "relevant_in_corpus": 6,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.5,
+     "mrr": 1.0,
+     "ndcg@10": 0.8922108454754891,
+     "recall@10": 0.8333333333333334,
+     "ms": 5.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.5,
+     "mrr": 1.0,
+     "ndcg@10": 0.8922108454754891,
+     "recall@10": 0.8333333333333334,
+     "ms": 21.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.5,
+     "mrr": 1.0,
+     "ndcg@10": 0.8922108454754891,
+     "recall@10": 0.8333333333333334,
+     "ms": 32.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 0.5,
+     "mrr": 1.0,
+     "ndcg@10": 0.8922108454754891,
+     "recall@10": 0.8333333333333334,
+     "ms": 915.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s02",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "builds and maintains ETL pipelines and data warehouses",
+   "relevant_in_corpus": 4,
+   "systems": {
+    "keyword": {
+     "p@5": 0.4,
+     "p@10": 0.2,
+     "mrr": 1.0,
+     "ndcg@10": 0.6366824387328317,
+     "recall@10": 0.5,
+     "ms": 8.5,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.787702056960637,
+     "recall@10": 0.75,
+     "ms": 23.7,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.4,
+     "p@10": 0.2,
+     "mrr": 1.0,
+     "ndcg@10": 0.6366824387328317,
+     "recall@10": 0.5,
+     "ms": 54.0,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.787702056960637,
+     "recall@10": 0.75,
+     "ms": 981.0,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s03",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "trains predictive models and deploys machine learning systems",
+   "relevant_in_corpus": 2,
+   "systems": {
+    "keyword": {
+     "p@5": 0.4,
+     "p@10": 0.2,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 8.8,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.4,
+     "p@10": 0.2,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 22.0,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.4,
+     "p@10": 0.2,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 25.1,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.4,
+     "p@10": 0.2,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 906.8,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s04",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "designs responsive user interfaces with HTML, CSS and JavaScript",
+   "relevant_in_corpus": 8,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.9098999913476322,
+     "recall@10": 0.875,
+     "ms": 8.1,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.6193198671454698,
+     "recall@10": 0.5,
+     "ms": 22.1,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.8,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.8874123095371794,
+     "recall@10": 0.875,
+     "ms": 30.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.9851514063429596,
+     "recall@10": 1.0,
+     "ms": 815.2,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "s05",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "writes automated test scripts and checks software quality before release",
+   "relevant_in_corpus": 9,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.8508957228074243,
+     "recall@10": 0.7777777777777778,
+     "ms": 8.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.9258513847149256,
+     "recall@10": 0.8888888888888888,
+     "ms": 22.0,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.7,
+     "mrr": 1.0,
+     "ndcg@10": 0.8550956239938449,
+     "recall@10": 0.7777777777777778,
+     "ms": 34.8,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.9230390249121357,
+     "recall@10": 0.8888888888888888,
+     "ms": 961.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "s06",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "manages CI/CD pipelines, infrastructure automation and cloud deployments",
+   "relevant_in_corpus": 4,
+   "systems": {
+    "keyword": {
+     "p@5": 0.6,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.9176551163528843,
+     "recall@10": 1.0,
+     "ms": 7.9,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8048099750039491,
+     "recall@10": 0.75,
+     "ms": 20.9,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.6,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.9176551163528843,
+     "recall@10": 1.0,
+     "ms": 27.0,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8048099750039491,
+     "recall@10": 0.75,
+     "ms": 997.3,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s07",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "improves website rankings in search engines through keyword research",
+   "relevant_in_corpus": 9,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.8,
+     "mrr": 1.0,
+     "ndcg@10": 0.9292442392789195,
+     "recall@10": 0.8888888888888888,
+     "ms": 15.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 23.5,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 24.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 0.9,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 848.9,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s08",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "maintains databases, tunes queries and handles backups and recovery",
+   "relevant_in_corpus": 6,
+   "systems": {
+    "keyword": {
+     "p@5": 0.6,
+     "p@10": 0.4,
+     "mrr": 0.3333333333333333,
+     "ndcg@10": 0.48977996902119897,
+     "recall@10": 0.6666666666666666,
+     "ms": 10.5,
+     "relevant": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.4,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.5337936505754552,
+     "recall@10": 0.5,
+     "ms": 20.8,
+     "relevant": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.4,
+     "p@10": 0.5,
+     "mrr": 0.5,
+     "ndcg@10": 0.5954037667960949,
+     "recall@10": 0.8333333333333334,
+     "ms": 33.3,
+     "relevant": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.4,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.6281870480351034,
+     "recall@10": 0.6666666666666666,
+     "ms": 867.4,
+     "relevant": [
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "s09",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "builds dashboards and reports to support business decisions",
+   "relevant_in_corpus": 6,
+   "systems": {
+    "keyword": {
+     "p@5": 0.4,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.5107574098602351,
+     "recall@10": 0.5,
+     "ms": 13.1,
+     "relevant": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.9441592263400607,
+     "recall@10": 1.0,
+     "ms": 22.5,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.6,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.6796878192480582,
+     "recall@10": 0.6666666666666666,
+     "ms": 29.1,
+     "relevant": [
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.5842273861585909,
+     "recall@10": 0.5,
+     "ms": 780.2,
+     "relevant": [
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "develops server-side APIs and backend services",
+   "relevant_in_corpus": 7,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.5,
+     "mrr": 1.0,
+     "ndcg@10": 0.8104616303452686,
+     "recall@10": 0.7142857142857143,
+     "ms": 8.3,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.9083745556952363,
+     "recall@10": 0.8571428571428571,
+     "ms": 26.3,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.9083745556952363,
+     "recall@10": 0.8571428571428571,
+     "ms": 26.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.9020870746500321,
+     "recall@10": 0.8571428571428571,
+     "ms": 808.3,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "resolves user hardware and software problems at the help desk",
+   "relevant_in_corpus": 6,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 7.4,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.9838048780283076,
+     "recall@10": 1.0,
+     "ms": 20.1,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 25.6,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.8,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.9838048780283076,
+     "recall@10": 1.0,
+     "ms": 650.3,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "conducts user research and usability testing to improve product experience",
+   "relevant_in_corpus": 7,
+   "systems": {
+    "keyword": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.9083745556952363,
+     "recall@10": 0.8571428571428571,
+     "ms": 5.0,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.889918709778036,
+     "recall@10": 0.8571428571428571,
+     "ms": 18.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true
+     ]
+    },
+    "hybrid": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.9083745556952363,
+     "recall@10": 0.8571428571428571,
+     "ms": 25.8,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 1.0,
+     "p@10": 0.6,
+     "mrr": 1.0,
+     "ndcg@10": 0.9083745556952363,
+     "recall@10": 0.8571428571428571,
+     "ms": 608.1,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s13",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "builds apps for iOS and Android phones",
+   "relevant_in_corpus": 1,
+   "systems": {
+    "keyword": {
+     "p@5": 0.2,
+     "p@10": 0.1,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 6.9,
+     "relevant": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.2,
+     "p@10": 0.1,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 17.2,
+     "relevant": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.2,
+     "p@10": 0.1,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 36.9,
+     "relevant": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.2,
+     "p@10": 0.1,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 704.6,
+     "relevant": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s14",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "administers servers, user accounts and operating systems for an organisation",
+   "relevant_in_corpus": 4,
+   "systems": {
+    "keyword": {
+     "p@5": 0.4,
+     "p@10": 0.2,
+     "mrr": 1.0,
+     "ndcg@10": 0.6366824387328317,
+     "recall@10": 0.5,
+     "ms": 6.0,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8048099750039491,
+     "recall@10": 0.75,
+     "ms": 17.1,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.4,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.7757386182436072,
+     "recall@10": 0.75,
+     "ms": 31.0,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.9709286432396581,
+     "recall@10": 1.0,
+     "ms": 877.7,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s15",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "designs the overall technical architecture of enterprise systems",
+   "relevant_in_corpus": 4,
+   "systems": {
+    "keyword": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8048099750039491,
+     "recall@10": 0.75,
+     "ms": 6.0,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8048099750039491,
+     "recall@10": 0.75,
+     "ms": 23.4,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8318724637288826,
+     "recall@10": 0.75,
+     "ms": 32.8,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8048099750039491,
+     "recall@10": 0.75,
+     "ms": 692.0,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s16",
+   "dataset": "synthetic",
+   "style": "natural",
+   "query": "plans IT projects, manages timelines and coordinates technical teams",
+   "relevant_in_corpus": 5,
+   "systems": {
+    "keyword": {
+     "p@5": 0.4,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.6511857558395008,
+     "recall@10": 0.6,
+     "ms": 9.9,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true
+     ]
+    },
+    "semantic": {
+     "p@5": 0.8,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.8687949224876582,
+     "recall@10": 0.8,
+     "ms": 22.6,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.6,
+     "p@10": 0.5,
+     "mrr": 1.0,
+     "ndcg@10": 0.922123517673256,
+     "recall@10": 1.0,
+     "ms": 30.7,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.4,
+     "p@10": 0.2,
+     "mrr": 1.0,
+     "ndcg@10": 0.5531464700081437,
+     "recall@10": 0.4,
+     "ms": 1025.4,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s17",
+   "dataset": "synthetic",
+   "style": "keyword",
+   "query": "routers switches network design",
+   "relevant_in_corpus": 4,
+   "systems": {
+    "keyword": {
+     "p@5": 0.8,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 1.0,
+     "recall@10": 1.0,
+     "ms": 6.4,
+     "relevant": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.2,
+     "p@10": 0.2,
+     "mrr": 1.0,
+     "ndcg@10": 0.5135312443624667,
+     "recall@10": 0.5,
+     "ms": 21.1,
+     "relevant": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.8,
+     "p@10": 0.4,
+     "mrr": 1.0,
+     "ndcg@10": 0.9828920819566879,
+     "recall@10": 1.0,
+     "ms": 28.6,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.4,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.7668091220635322,
+     "recall@10": 0.75,
+     "ms": 805.3,
+     "relevant": [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "s18",
+   "dataset": "synthetic",
+   "style": "keyword",
+   "query": "statistical analysis python data visualization",
+   "relevant_in_corpus": 4,
+   "systems": {
+    "keyword": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8048099750039491,
+     "recall@10": 0.75,
+     "ms": 6.1,
+     "relevant": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "semantic": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8318724637288826,
+     "recall@10": 0.75,
+     "ms": 17.3,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8318724637288826,
+     "recall@10": 0.75,
+     "ms": 29.1,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "hybrid_rerank": {
+     "p@5": 0.6,
+     "p@10": 0.3,
+     "mrr": 1.0,
+     "ndcg@10": 0.8318724637288826,
+     "recall@10": 0.75,
+     "ms": 676.0,
+     "relevant": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -34,6 +34,18 @@ logger = logging.getLogger(__name__)
 
 NL2SQL_TIMEOUT = "30s"
 UNMAPPED = re.compile(r"\b(countr|compan|employer|job titles?|remote|work type|salar|city|cities|locat)", re.I)
+# The rule generator answers only questions it fully understands. These need data that does not exist
+# (pay, applicants, the future), touch the server, or ask for a change: decline rather than answer another question.
+DECLINE = re.compile(r"\b(delete|drop|insert|update|truncate|alter|grant|revoke|create table|version|current user|"
+                     r"password|pay|wages?|applicants?|candidates?|applied|hired|will|forecast|predict|future)\b", re.I)
+TOP_N = re.compile(r"\b(?:top|first|which|the|show|list)\s+(\d{1,3})\b(?!\s*%)|\b(\d{1,3})\s+(?:most|top|largest|"
+                   r"biggest|leading)\b", re.I)
+
+
+def _limit(question: str, default: int = 15) -> int:
+    m = TOP_N.search(question)
+    n = int(m.group(1) or m.group(2)) if m else default
+    return max(1, min(n, 200))
 
 GEN_SYSTEM = f"""You translate questions about technology job postings into ONE PostgreSQL SELECT query.
 
@@ -95,11 +107,14 @@ def generate_rules(question: str) -> str | None:
     """Local-mode generator built on the assistant's deterministic parser."""
     from backend.rag.query_processor import REAL, parse
 
-    if UNMAPPED.search(question):
-        return None  # country/company/title questions need the LLM; do not answer a different question
+    if UNMAPPED.search(question) or DECLINE.search(question):
+        return None  # needs the LLM, data that does not exist, or a change: do not answer a different question
     pq = parse(question)
     if not pq.in_scope or pq.role_unresolved:
         return None
+    if any(y > 2023 for y in pq.years):
+        return None  # no data after 2023
+    limit = _limit(question)
     ds = "real" if pq.source == REAL else "original_synthetic"
     role = pq.roles[0] if pq.roles else None
 
@@ -122,7 +137,11 @@ def generate_rules(question: str) -> str | None:
         s = q(pq.skills[0])
         return (f"SELECT CASE WHEN skill_a = {s} THEN skill_b ELSE skill_a END AS skill, postings\n"
                 f"FROM skill_pairs\nWHERE dataset = '{ds}' AND (skill_a = {s} OR skill_b = {s})\n"
-                f"ORDER BY postings DESC\nLIMIT 15")
+                f"ORDER BY postings DESC\nLIMIT {limit}")
+    if pq.skills and role and pq.intent in ("skill_demand", "compare_skills"):
+        return (f"SELECT skill, postings, ROUND(100 * share_of_postings_listing_skills, 1) AS pct_of_postings\n"
+                f"FROM skill_stats\nWHERE dataset = '{ds}' AND {role_clause} "
+                f"AND skill IN ({', '.join(q(s) for s in pq.skills[:4])})\nORDER BY postings DESC")
     if pq.skills and not role and pq.intent in ("skill_demand", "compare_skills"):
         return (f"SELECT role, skill, ROUND(100 * share_of_postings_listing_skills, 1) AS pct_of_postings\n"
                 f"FROM skill_stats\nWHERE dataset = '{ds}' AND role IS NOT NULL "
@@ -131,7 +150,7 @@ def generate_rules(question: str) -> str | None:
         view, ycl = ("yearly_skill_stats", f" AND year = {year}") if year else ("skill_stats", "")
         cat = f" AND category = {q(pq.categories[0])}" if pq.categories else ""
         return (f"SELECT skill, postings, ROUND(100 * share_of_postings_listing_skills, 1) AS pct_of_postings\n"
-                f"FROM {view}\nWHERE dataset = '{ds}' AND {role_clause}{ycl}{cat}\nORDER BY postings DESC\nLIMIT 15")
+                f"FROM {view}\nWHERE dataset = '{ds}' AND {role_clause}{ycl}{cat}\nORDER BY postings DESC\nLIMIT {limit}")
     return None
 
 

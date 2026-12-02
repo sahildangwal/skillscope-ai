@@ -20,8 +20,8 @@ resume analysis and career recommendations.
 | 9 | Forecasting: 7 models (baselines, exponential smoothing, ARIMA, Prophet) compared by rolling-origin backtests, empirical intervals ([docs/forecasting.md](docs/forecasting.md), [results](docs/evaluation/forecasting.md)) | ✅ |
 | 10 | Knowledge graph: NetworkX graph, centrality, Louvain communities, learning paths ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
 | 11 | Career recommendations: transparent compatibility score, prioritised roadmap, evidence ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
-| 12 | Streamlit frontend: all 11 pages built (analytics, trends, roles, evidence, assistant, NL2SQL, graph, careers, resume, forecasting, evaluation); final polish with Phase 13 | 🟡 partial |
-| 13 | Evaluation centre | ⏳ |
+| 12 | Streamlit frontend: 11 pages (analytics, trends, roles, evidence, assistant, NL2SQL, graph, careers, resume, forecasting, evaluation) | ✅ |
+| 13 | Evaluation centre: retrieval, NL2SQL, assistant, recommendations, forecasting and skill extraction measured on gold sets and held-out data ([docs/evaluation](docs/evaluation/README.md)) | ✅ |
 | 14 | Docker deployment | ⏳ |
 
 ## Screenshots
@@ -33,6 +33,19 @@ resume analysis and career recommendations.
 | ![Roles](docs/screenshots/roles_compare.png) | ![Evidence](docs/screenshots/evidence.png) |
 | **Forecasting Centre** | **Model evaluation** |
 | ![Forecasting](docs/screenshots/forecasting.png) | ![Evaluation](docs/screenshots/evaluation.png) |
+
+## Measured results
+
+All from scripts in `backend/evaluation/`; methods, baselines and caveats in [docs/evaluation](docs/evaluation/README.md).
+
+| Component | Result |
+|---|---|
+| Skill extraction | F1 0.967 vs 0.133 / 0.241 for the original notebook's methods (labels pending human review) |
+| Evidence retrieval | nDCG@10 0.884 hybrid + reranker vs 0.757 keyword-only (40 queries) |
+| Ask the Data (NL2SQL) | 23/26 correct result tables, 6/6 unsafe or unanswerable questions declined |
+| AI assistant | every answer shown has traceable numbers and valid citations; out-of-scope questions declined |
+| Career recommendations | actual role in the top 3 for 67.6% of held-out postings (majority baseline 28.9%) |
+| Forecasting | exponential smoothing beats the naive baseline on 90% of real skills (~12% lower error) |
 
 ## Datasets
 

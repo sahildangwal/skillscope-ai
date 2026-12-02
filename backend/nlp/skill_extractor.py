@@ -187,6 +187,27 @@ class ContextResolver:
         return kept
 
 
+    def validate_named(self, text: str, cands: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
+        """Looser check for short questions, where people name a skill directly ("How common is Excel?"):
+        no cue word is needed, but the form must still be a noun-like token in its case-sensitive form and
+        not one of the single letters (R, C), which stay strict."""
+        if not cands:
+            return []
+        doc = self.nlp(text)
+        kept = []
+        for start, end, skill in cands:
+            if end - start == 1:
+                continue
+            span = doc.char_span(start, end, alignment_mode="expand")
+            if span is None or not len(span) or span[0].pos_ in POS_REJECT:
+                continue
+            nxt = doc[span.end].lower_ if span.end < len(doc) else ""
+            if nxt in NEGATIVE_NEXT.get(text[start:end], ()):
+                continue
+            kept.append((start, end, skill))
+        return kept
+
+
 def _overlaps(a: tuple[int, int], spans: list[tuple[int, int]]) -> bool:
     return any(a[0] < e and a[1] > s for s, e in spans)
 
