@@ -5,7 +5,7 @@
 into an AI platform: a data pipeline, hybrid NLP skill extraction, RAG, NL2SQL, forecasting, a knowledge graph,
 resume analysis and career recommendations.
 
-> **Status:** all 14 phases are implemented and tested. Measured quality, limitations and how each number
+> **Status:** every phase below is implemented and tested. Measured quality, limitations and how each number
 > was obtained are in [docs/evaluation](docs/evaluation/README.md).
 
 | Phase | Scope | Status |
@@ -23,7 +23,6 @@ resume analysis and career recommendations.
 | 11 | Career recommendations: transparent compatibility score, prioritised roadmap, evidence ([docs](docs/knowledge_graph_and_recommendations.md)) | ✅ |
 | 12 | Streamlit frontend: 11 pages (analytics, trends, roles, evidence, assistant, NL2SQL, graph, careers, resume, forecasting, evaluation) | ✅ |
 | 13 | Evaluation centre: retrieval, NL2SQL, assistant, recommendations, forecasting and skill extraction measured on gold sets and held-out data ([docs/evaluation](docs/evaluation/README.md)) | ✅ |
-| 14 | Docker: one CPU-only image, PostgreSQL + API + dashboard with Compose, health checks, read-only NL2SQL role ([docs/deployment.md](docs/deployment.md)) | ✅ |
 
 ## Screenshots
 
@@ -63,19 +62,6 @@ The original Kaggle dataset is **synthetic**. Each role has one fixed skills and
 measurable change over time. The original notebook's "growing skills" result is also affected by unnormalised partial
 years. See [docs/audit.md](docs/audit.md). SkillScope therefore treats it as one source among several and adds a
 real-world dataset for trend analysis. Every result states which source it comes from.
-
-## Quick start with Docker
-
-```bash
-cp .env.example .env    # set POSTGRES_PASSWORD and SKILLSCOPE_READONLY_PASSWORD; an LLM key is optional
-docker compose up -d --build
-docker compose run --rm api python -m backend.ingestion.pipeline all     # load the data (datasets in data/raw)
-docker compose run --rm api python -m backend.embeddings.indexing all    # build the search indexes
-docker compose restart api
-```
-
-Dashboard: http://localhost:8501 · API docs: http://localhost:8000/docs. Details, configuration and
-operations: [docs/deployment.md](docs/deployment.md).
 
 ## Architecture
 
@@ -146,7 +132,6 @@ backend/            FastAPI app, configuration, database models and migrations
 frontend/           Streamlit dashboard (calls the API only; never the database)
   components/       theme (validated colour palette), API client, chart and UI components
   views/            one file per page
-docker/             container entry point, health check, database role setup
 notebooks/          original_analysis.ipynb: the original notebook, unchanged
 docs/               audit and methodology documentation
 data/raw/           datasets (git-ignored); see data/raw/README.md
